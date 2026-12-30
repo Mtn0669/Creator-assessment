@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creator Soul, Psychological Kink & Niche Discovery Suite (v4)</title>
+    <title>Creator Soul — Creator Style &amp; Compatibility Discovery Suite (v5)</title>
+    <meta name="description" content="Creator Soul is a private, browser-only discovery suite for adult creators: find your signature style, compare compatibility with a partner, plan monetization tiers, and build a boundary &amp; aftercare agreement. No servers, no tracking. 18+ only.">
+    <meta name="theme-color" content="#0e1014">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Creator Soul — Creator Style &amp; Compatibility Discovery Suite">
+    <meta property="og:description" content="A private, browser-only quiz for adult creators: signature style, partner compatibility, monetization tiers, and a boundary &amp; aftercare agreement. 18+ only.">
+    <meta property="og:url" content="https://mtn0669.github.io/Creator-assessment/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Creator Soul — Creator Style &amp; Compatibility Discovery Suite">
+    <meta name="twitter:description" content="A private, browser-only discovery suite for adult creators. No servers, no tracking. 18+ only.">
     <style>
         :root {
             --bg-dark: #0e1014;
@@ -320,17 +329,96 @@
         @media (max-width: 540px) {
             .stepper { grid-template-columns: 1fr; }
         }
+
+        /* v5: age gate, utility bar, share card, history, print */
+        #ageGate {
+            position: fixed; inset: 0; z-index: 1000;
+            background: rgba(8, 9, 12, 0.96);
+            display: none; align-items: center; justify-content: center;
+            padding: 1.25rem;
+        }
+        #ageGate.show { display: flex; }
+        .age-gate-box {
+            background: var(--surface); border: 1px solid var(--primary);
+            border-radius: 16px; padding: 2.2rem 2rem; max-width: 460px; width: 100%;
+            text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        .age-gate-box h2 { font-size: 1.6rem; margin-bottom: 0.6rem; color: #fff; }
+        .age-gate-box p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.4rem; }
+        .age-gate-actions { display: flex; flex-direction: column; gap: 0.65rem; }
+        .utility-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.1rem;
+            font-size: 0.8rem; color: var(--text-muted);
+        }
+        .btn-small { padding: 0.42rem 0.85rem; font-size: 0.8rem; border-radius: 7px; }
+        #resultCardCanvas {
+            width: 100%; max-width: 720px; height: auto; display: block;
+            border-radius: 12px; border: 1px solid var(--border); margin: 0.85rem auto;
+        }
+        .history-item {
+            background: var(--bg-dark); border: 1px solid var(--border);
+            border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.65rem;
+        }
+        .history-item .history-date { font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+        .history-item .history-title { font-weight: 700; color: #f9a8d4; }
+        .history-item .history-detail { font-size: 0.86rem; color: #d1d5db; }
+        .history-item .history-change { font-size: 0.82rem; color: #6ee7b7; margin-top: 0.25rem; }
+        .platform-note { padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; }
+        .platform-note:last-child { border-bottom: none; }
+        .platform-note strong { color: #c4b5fd; }
+        #printArea { display: none; }
+        @media print {
+            body { background: #fff; color: #111; padding: 0; }
+            .container, #ageGate { display: none !important; }
+            #printArea { display: block; font-family: Georgia, "Times New Roman", serif; color: #111; }
+            #printArea h1 { font-size: 1.5rem; -webkit-text-fill-color: #111; background: none; margin-bottom: 0.3rem; }
+            #printArea h2 { font-size: 1.15rem; margin: 1.2rem 0 0.4rem; border-bottom: 1px solid #999; padding-bottom: 0.2rem; }
+            #printArea p, #printArea li { font-size: 0.95rem; line-height: 1.55; }
+            #printArea ul { margin-left: 1.2rem; }
+            #printArea pre { white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.5; }
+            #printArea .print-meta { color: #444; font-size: 0.85rem; }
+            #printArea .page-break { page-break-before: always; }
+        }
     </style>
 </head>
 <body>
+<div id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="age-gate-box">
+        <span class="badge badge-accent">Adults Only · 18+</span>
+        <h2 id="ageGateTitle">Creator Soul</h2>
+        <p>This suite explores adult creator style, compatibility, and boundary-setting. You must be at least 18 years old (or the age of majority where you live) to enter. Everything stays in your browser — no servers, no tracking.</p>
+        <div class="age-gate-actions">
+            <button class="btn btn-cta" onclick="confirmAge()">I am 18 or older — Enter</button>
+            <button class="btn btn-outline" id="ageGateExitBtn" onclick="declineAge()">I am under 18</button>
+        </div>
+        <p id="ageGateDeclined" style="display:none; margin-top:1rem; margin-bottom:0; color:#fca5a5;">Sorry — this suite is for adults only. Please close this tab.</p>
+    </div>
+</div>
+<script>
+    // Show the age gate before first paint if not previously confirmed on this browser.
+    try {
+        if (localStorage.getItem('creatorSoul.ageConfirmed') !== '1') {
+            document.getElementById('ageGate').classList.add('show');
+        }
+    } catch (e) {
+        document.getElementById('ageGate').classList.add('show');
+    }
+</script>
 <div class="container">
     <header>
         <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.75rem;">
-            <span>🔒 100% Private &amp; Browser-Only — Zero Servers, Zero Tracking, Zero Downloads</span>
+            <span>🔒 100% Private &amp; Browser-Only — Zero Servers, Zero Tracking · Answers autosave only in your browser</span>
         </div>
         <h1>Creator Soul, Psychological Kink &amp; Niche Discovery Suite</h1>
         <p class="subtitle">Uncover your natural allure, private solo triggers, untapped psychological kinks, and the exact creator style that sets you apart from everyone else.</p>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Creator Soul v5 · Adults 18+ only</p>
     </header>
+
+    <div class="utility-bar">
+        <span id="autosaveStatus">Progress autosaves in this browser only — refresh-safe, nothing leaves your device.</span>
+        <button class="btn btn-outline btn-small" onclick="resetAll()">↺ Reset / Start Over</button>
+    </div>
 
     <!-- 5-Step Guided Stepper -->
     <nav class="stepper" aria-label="Suite Steps">
@@ -505,7 +593,7 @@
         </div>
 
         <div class="step-footer">
-            <span style="color: var(--text-muted); font-size: 0.88rem;">Your answers stay 100% in this browser tab. Ready to see what sets you apart?</span>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">Your answers autosave in this browser only — refresh and pick up where you left off. Ready to see what sets you apart?</span>
             <button class="btn btn-cta" onclick="calculateAndGoToResults()">
                 Reveal My Signature Style &amp; Hidden Kinks →
             </button>
@@ -573,9 +661,39 @@
                     <h2 style="margin-bottom: 0.2rem;">Compare Your Results With Someone Else</h2>
                     <p style="color: var(--text-muted); font-size: 0.88rem;">Copy your code below and send it to a friend or partner—or paste theirs in Step 3 to see how your personalities and kinks align.</p>
                 </div>
-                <button class="btn btn-outline" id="copyProfileCodeBtn" onclick="copyProfileCode()">Copy My Profile Code</button>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button class="btn btn-outline" id="copyProfileCodeBtn" onclick="copyProfileCode()">Copy My Profile Code</button>
+                    <button class="btn btn-outline" id="copyShareLinkBtn" onclick="copyShareLink()">🔗 Copy Share Link</button>
+                </div>
             </div>
             <div class="code-box" id="myProfileCodeBox"></div>
+            <p style="color: var(--text-muted); font-size: 0.84rem;">The share link carries your profile code in the URL — whoever opens it lands straight on the partner comparison with your code pre-filled. Only send it to people you trust with these answers.</p>
+        </div>
+
+        <!-- Shareable Result Card -->
+        <div class="card">
+            <span class="badge badge-accent">Shareable Result Card</span>
+            <h2>Your Creator Soul Card</h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">A clean, non-explicit summary card — archetype and signature traits only, safe to post anywhere.</p>
+            <canvas id="resultCardCanvas" width="1200" height="630" aria-label="Shareable result card preview"></canvas>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center;">
+                <button class="btn btn-cta" id="shareCardBtn" onclick="shareResultCard()">Share My Card</button>
+                <button class="btn btn-outline" onclick="downloadResultCard()">Download PNG</button>
+                <button class="btn btn-outline" onclick="printSummary()">🖨 Print / Save Summary PDF</button>
+            </div>
+        </div>
+
+        <!-- Retake History -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+                <div>
+                    <span class="badge badge-primary">Your Journey</span>
+                    <h2 style="margin-bottom:0.2rem;">Retake History</h2>
+                    <p style="color: var(--text-muted); font-size: 0.86rem;">Each time you reveal your results, a snapshot is kept in this browser so you can see how your style evolves.</p>
+                </div>
+                <button class="btn btn-outline btn-small" onclick="clearHistory()">Clear History</button>
+            </div>
+            <div id="historyContainer" style="margin-top:0.9rem;"></div>
         </div>
 
         <div class="step-footer">
@@ -697,6 +815,17 @@
 
         <div id="tiersGrid" class="grid-3"></div>
 
+        <div class="card" style="margin-top:1.25rem;">
+            <span class="badge badge-gold">Reality Check</span>
+            <h2>Platform Rules: Where Each Tier Can Actually Live</h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.6rem;">Build tiers your platforms will actually let you sell. General guidance only — platform rules change often, so always check the current Terms of Service, community guidelines, and payment-processor rules before launching.</p>
+            <div class="platform-note"><strong>OnlyFans &amp; Fansly</strong> — Adult-oriented subscription platforms. Explicit content from verified creators is generally permitted, but specific acts, themes, and any content involving other people are restricted: collaborators typically must be verified and documented, and payment processors impose additional limits. Keep consent and ID records for anyone who appears with you.</div>
+            <div class="platform-note"><strong>Patreon</strong> — Not an adult platform. Sexual content is heavily restricted even with 18+ page settings, and many explicit offerings that work on adult sites will be removed here. Best used for non-explicit tiers: journals, voice notes, behind-the-scenes, community.</div>
+            <div class="platform-note"><strong>Instagram &amp; TikTok</strong> — No nudity or sexual content; suggestive content can be limited, age-gated, or removed, and accounts can be banned for directing people to adult content. Treat these purely as a safe-for-work funnel: personality, styling, and lifestyle content only.</div>
+            <div class="platform-note"><strong>X (Twitter)</strong> — Adult content is generally allowed for labeled accounts with the sensitive-media setting enabled, subject to X's adult-content policy. Still no minors, non-consensual, or illegal content, and visibility can be limited for unlabeled posts.</div>
+            <div class="platform-note"><strong>Everywhere</strong> — You must be 18+ and age-verified where required; never involve anyone underage or non-consenting; follow local laws and tax rules for adult income; and remember processors (banks/card networks) can restrict categories even when a platform allows them. When in doubt, read the current ToS or ask the platform before selling a tier.</div>
+        </div>
+
         <div class="step-footer">
             <button class="btn btn-outline" onclick="goToStep(3)">← Back to Partner Chemistry</button>
             <button class="btn btn-cta" onclick="goToStep(5)">Continue to Hard-Limit &amp; Aftercare Builder →</button>
@@ -768,6 +897,7 @@
                     <h2 style="margin-bottom: 0;">Live Agreement Sheet</h2>
                     <div style="display: flex; gap: 0.5rem;">
                         <button class="btn btn-outline" id="copyBtn" onclick="copyProtocol()">Copy Text</button>
+                        <button class="btn btn-outline" onclick="printSummary()">🖨 Print / PDF</button>
                         <button class="btn btn-cta" onclick="downloadProtocolTxt()">Download .TXT</button>
                     </div>
                 </div>
@@ -781,6 +911,8 @@
         </div>
     </section>
 </div>
+
+<div id="printArea" aria-hidden="true"></div>
 
 <script>
     // 1. Psychological & Non-Standard Kink Catalog (14 distinct psychological dynamics)
@@ -982,6 +1114,12 @@
     };
 
     let currentProfile = null;
+    let currentStep = 1;
+    let isBooting = true;
+    let protocolUserEdited = false;
+    const LS_STATE = 'creatorSoul.v5.state';
+    const LS_HISTORY = 'creatorSoul.v5.history';
+    const LS_AGE = 'creatorSoul.ageConfirmed';
 
     function initForms() {
         const levels = [
@@ -1037,11 +1175,13 @@
     }
 
     function goToStep(stepNum) {
+        currentStep = stepNum;
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.step-btn').forEach(el => el.classList.remove('active'));
         document.getElementById(`step-${stepNum}`).classList.add('active');
         document.getElementById(`nav-step-${stepNum}`).classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!isBooting) saveState();
     }
 
     function evaluateQuiz() {
@@ -1118,6 +1258,7 @@
 
     function calculateAndGoToResults() {
         evaluateQuiz();
+        recordHistorySnapshot();
         goToStep(2);
     }
 
@@ -1209,6 +1350,8 @@
             r: p.role, a: p.archetypeKey, al: p.allure, so: p.solo, k: p.kinks
         };
         document.getElementById('myProfileCodeBox').textContent = btoa(unescape(encodeURIComponent(JSON.stringify(sharePayload))));
+        drawResultCard();
+        buildPrintArea();
     }
 
     function copyProfileCode() {
@@ -1341,12 +1484,14 @@
         const p = currentProfile;
         if (!p) return;
 
-        document.getElementById('sceneMeta').value = `${p.handle} & Partner — ${new Date().toLocaleDateString()}`;
+        if (!protocolUserEdited) {
+            document.getElementById('sceneMeta').value = `${p.handle} & Partner — ${new Date().toLocaleDateString()}`;
 
-        const defaultHardText = p.hardNos.length > 0
-            ? `Hard No Dynamics (from profile): ${p.hardNos.join(', ')}. Additional limits: No strikes to face/neck/joints; immediate stop on numbness or discomfort.`
-            : `No strikes to face/neck/joints; no permanent marks; immediate stop on numbness, circulation loss, or verbal/non-verbal signal.`;
-        document.getElementById('hardLimits').value = defaultHardText;
+            const defaultHardText = p.hardNos.length > 0
+                ? `Hard No Dynamics (from profile): ${p.hardNos.join(', ')}. Additional limits: No strikes to face/neck/joints; immediate stop on numbness or discomfort.`
+                : `No strikes to face/neck/joints; no permanent marks; immediate stop on numbness, circulation loss, or verbal/non-verbal signal.`;
+            document.getElementById('hardLimits').value = defaultHardText;
+        }
 
         generateProtocol();
     }
@@ -1395,6 +1540,7 @@ Participant 2: _______________________   Time: __________
 ====================================================================`;
 
         document.getElementById('protocolOutput').textContent = docText;
+        buildPrintArea();
     }
 
     function copyTextFallback(text, btn, successLabel) {
@@ -1434,9 +1580,379 @@ Participant 2: _______________________   Time: __________
         URL.revokeObjectURL(url);
     }
 
+    // ================= v5 additions =================
+
+    function escapeHtml(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function stripTags(html) {
+        const d = document.createElement('div');
+        d.innerHTML = html;
+        return d.textContent || '';
+    }
+
+    // ---- 4. Age gate ----
+    function confirmAge() {
+        try { localStorage.setItem(LS_AGE, '1'); } catch (e) {}
+        document.getElementById('ageGate').classList.remove('show');
+    }
+    function declineAge() {
+        document.getElementById('ageGateDeclined').style.display = 'block';
+        document.getElementById('ageGateExitBtn').textContent = 'Close this tab to exit';
+    }
+
+    // ---- 1. Autosave / restore / reset ----
+    function fieldKey(el) {
+        if (el.id) return 'id:' + el.id;
+        if (el.name) return 'name:' + el.name + ':' + el.value;
+        if (el.classList && el.classList.contains('partner-kink-cb')) return 'partner-kink:' + el.value;
+        const wrap = el.closest('#edgeItems, #aftercareItems');
+        if (wrap) return wrap.id + ':' + el.value;
+        return null;
+    }
+
+    let saveTimer = null;
+    function scheduleSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveState, 350);
+    }
+
+    function saveState() {
+        try {
+            const fields = {};
+            document.querySelectorAll('input, select, textarea').forEach(el => {
+                const key = fieldKey(el);
+                if (!key) return;
+                if (el.type === 'radio' || el.type === 'checkbox') {
+                    fields[key] = { c: !!el.checked };
+                } else {
+                    fields[key] = { v: el.value };
+                }
+            });
+            const state = {
+                v: 5,
+                savedAt: new Date().toISOString(),
+                step: currentStep,
+                protocolUserEdited: protocolUserEdited,
+                importedPartnerKinks: window.importedPartnerKinks || null,
+                fields: fields
+            };
+            localStorage.setItem(LS_STATE, JSON.stringify(state));
+            const status = document.getElementById('autosaveStatus');
+            if (status) status.textContent = '✓ Autosaved in this browser at ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' — nothing leaves your device.';
+        } catch (e) { /* storage unavailable (private mode etc.) — page still works */ }
+    }
+
+    function restoreState() {
+        let state = null;
+        try { state = JSON.parse(localStorage.getItem(LS_STATE) || 'null'); } catch (e) {}
+        if (!state || !state.fields) return 1;
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            const key = fieldKey(el);
+            if (!key || !(key in state.fields)) return;
+            const saved = state.fields[key];
+            if (el.type === 'radio' || el.type === 'checkbox') {
+                el.checked = !!saved.c;
+            } else if (typeof saved.v === 'string') {
+                el.value = saved.v;
+            }
+        });
+        protocolUserEdited = !!state.protocolUserEdited;
+        if (state.importedPartnerKinks) window.importedPartnerKinks = state.importedPartnerKinks;
+        const status = document.getElementById('autosaveStatus');
+        if (status && state.savedAt) {
+            status.textContent = '✓ Restored your autosaved progress from ' + new Date(state.savedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (stored only in this browser).';
+        }
+        return (state.step >= 1 && state.step <= 5) ? state.step : 1;
+    }
+
+    function resetAll() {
+        if (!confirm('Start over? This clears your autosaved answers and retake history from this browser. Your 18+ confirmation is kept.')) return;
+        try {
+            localStorage.removeItem(LS_STATE);
+            localStorage.removeItem(LS_HISTORY);
+        } catch (e) {}
+        const clean = location.href.split('?')[0].split('#')[0];
+        location.replace(clean);
+    }
+
+    // ---- 3. Link-based profile codes ----
+    function buildShareLink() {
+        const code = document.getElementById('myProfileCodeBox').textContent.trim();
+        const base = location.href.split('?')[0].split('#')[0];
+        return base + '?p=' + encodeURIComponent(code);
+    }
+
+    function copyShareLink() {
+        copyTextFallback(buildShareLink(), document.getElementById('copyShareLinkBtn'), 'Link Copied!');
+    }
+
+    function applyPartnerCodeFromUrl() {
+        let code = null;
+        try { code = new URLSearchParams(location.search).get('p'); } catch (e) {}
+        if (!code) return false;
+        document.getElementById('partnerCodeInput').value = code;
+        loadPartnerFromCode();
+        return true;
+    }
+
+    // ---- 2. Shareable result card (canvas, no explicit details) ----
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = String(text).split(/\s+/);
+        let line = '';
+        let lines = 0;
+        for (let i = 0; i < words.length; i++) {
+            const test = line ? line + ' ' + words[i] : words[i];
+            if (ctx.measureText(test).width > maxWidth && line) {
+                ctx.fillText(line, x, y);
+                y += lineHeight;
+                lines++;
+                if (maxLines && lines >= maxLines) return y;
+                line = words[i];
+            } else {
+                line = test;
+            }
+        }
+        if (line) { ctx.fillText(line, x, y); y += lineHeight; }
+        return y;
+    }
+
+    function drawResultCard() {
+        const canvas = document.getElementById('resultCardCanvas');
+        if (!canvas || !currentProfile) return;
+        const ctx = canvas.getContext('2d');
+        const p = currentProfile;
+        const arch = archetypeData[p.archetypeKey];
+        const W = canvas.width, H = canvas.height;
+
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#171a21');
+        grad.addColorStop(0.55, '#241631');
+        grad.addColorStop(1, '#33162a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = 'rgba(139,92,246,0.85)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(26, 26, W - 52, H - 52);
+        ctx.strokeStyle = 'rgba(236,72,153,0.45)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#c4b5fd';
+        ctx.font = '700 30px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        ctx.fillText('✦  C R E A T O R   S O U L  ✦', W / 2, 108);
+
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '400 27px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        ctx.fillText(p.handle + ' is', W / 2, 162);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 64px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        let y = wrapCanvasText(ctx, arch.title, W / 2, 238, W - 220, 72, 2);
+
+        ctx.fillStyle = '#f9a8d4';
+        ctx.font = '600 31px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        y = wrapCanvasText(ctx, arch.niche, W / 2, y + 14, W - 260, 40, 3);
+
+        const allureShort = {
+            restraint: 'Quiet Confidence', vulnerability: 'Raw Honesty', wit: 'Sharp Wit & Teasing Tension',
+            voice: 'Hypnotic Voice', competence: 'Calm Mastery'
+        };
+        const traits = [
+            allureShort[p.allure] || 'Magnetic Presence',
+            p.zodiac.sign + ' · ' + p.zodiac.element + ' Energy',
+            p.role.charAt(0).toUpperCase() + p.role.slice(1) + ' Energy'
+        ];
+        ctx.font = '600 26px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        const pillY = Math.max(y + 26, H - 168);
+        const widths = traits.map(t => ctx.measureText(t).width + 44);
+        const totalW = widths.reduce((a, b) => a + b, 0) + (traits.length - 1) * 18;
+        let px = (W - totalW) / 2;
+        traits.forEach((t, i) => {
+            ctx.fillStyle = 'rgba(139,92,246,0.22)';
+            ctx.strokeStyle = 'rgba(139,92,246,0.8)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(px, pillY - 34, widths[i], 52, 26);
+            else ctx.rect(px, pillY - 34, widths[i], 52);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ede9fe';
+            ctx.fillText(t, px + widths[i] / 2, pillY);
+            px += widths[i] + 18;
+        });
+
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '400 23px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        ctx.fillText('Discover your signature creator style · Private & browser-only · 18+', W / 2, H - 72);
+    }
+
+    function downloadResultCard() {
+        const canvas = document.getElementById('resultCardCanvas');
+        if (!canvas) return;
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'creator-soul-card.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
+    function shareResultCard() {
+        const canvas = document.getElementById('resultCardCanvas');
+        const btn = document.getElementById('shareCardBtn');
+        if (!canvas) return;
+        if (canvas.toBlob && navigator.share) {
+            canvas.toBlob(blob => {
+                if (!blob) { downloadResultCard(); return; }
+                const file = new File([blob], 'creator-soul-card.png', { type: 'image/png' });
+                const shareData = { title: 'My Creator Soul Card', text: 'I discovered my signature creator style with Creator Soul (18+).', files: [file] };
+                if (navigator.canShare && navigator.canShare(shareData)) {
+                    navigator.share(shareData).catch(() => {});
+                } else {
+                    navigator.share({ title: shareData.title, text: shareData.text, url: location.href.split('?')[0] })
+                        .catch(() => downloadResultCard());
+                }
+            }, 'image/png');
+        } else {
+            downloadResultCard();
+            if (btn) {
+                const orig = btn.textContent;
+                btn.textContent = 'Card Downloaded!';
+                setTimeout(() => btn.textContent = orig, 1800);
+            }
+        }
+    }
+
+    // ---- 6. Retake history ----
+    function loadHistory() {
+        try {
+            const h = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]');
+            return Array.isArray(h) ? h : [];
+        } catch (e) { return []; }
+    }
+
+    function recordHistorySnapshot() {
+        if (!currentProfile) return;
+        const p = currentProfile;
+        const arch = archetypeData[p.archetypeKey];
+        const topKinks = kinkCatalog
+            .filter(k => (p.kinks[k.id] || 0) >= 3)
+            .sort((a, b) => (p.kinks[b.id] || 0) - (p.kinks[a.id] || 0))
+            .slice(0, 3)
+            .map(k => k.name.split('/')[0].trim());
+        const snapshot = {
+            date: new Date().toISOString(),
+            handle: p.handle,
+            archetypeKey: p.archetypeKey,
+            archetype: arch.title,
+            niche: arch.niche,
+            role: p.role,
+            zodiac: p.zodiac.sign,
+            topKinks: topKinks
+        };
+        const history = loadHistory();
+        const last = history[history.length - 1];
+        const signature = s => [s.handle, s.archetypeKey, s.role, (s.topKinks || []).join('|')].join('::');
+        if (last && signature(last) === signature(snapshot)) {
+            renderHistory();
+            return; // unchanged retake — don't spam history
+        }
+        history.push(snapshot);
+        try { localStorage.setItem(LS_HISTORY, JSON.stringify(history.slice(-12))); } catch (e) {}
+        renderHistory();
+    }
+
+    function renderHistory() {
+        const box = document.getElementById('historyContainer');
+        if (!box) return;
+        const history = loadHistory();
+        if (!history.length) {
+            box.innerHTML = '<p style="color: var(--text-muted); font-size: 0.88rem;">No snapshots yet — reveal your results in Step 1 and your first snapshot will appear here.</p>';
+            return;
+        }
+        box.innerHTML = history.slice().reverse().map((snap, idx, arr) => {
+            const prev = arr[idx + 1];
+            let change = '';
+            if (prev) {
+                if (prev.archetypeKey !== snap.archetypeKey) {
+                    change = 'Archetype shifted from ' + escapeHtml(prev.archetype) + ' → ' + escapeHtml(snap.archetype) + '.';
+                } else {
+                    const newKinks = (snap.topKinks || []).filter(k => !(prev.topKinks || []).includes(k));
+                    change = newKinks.length
+                        ? 'Same archetype, new top dynamic' + (newKinks.length > 1 ? 's' : '') + ': ' + escapeHtml(newKinks.join(', ')) + '.'
+                        : 'Same archetype and top dynamics as last time — a consistent signature.';
+                }
+            }
+            const when = new Date(snap.date).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+            return '<div class="history-item">' +
+                '<div class="history-date">' + escapeHtml(when) + (idx === 0 ? ' · Latest' : '') + '</div>' +
+                '<div class="history-title">' + escapeHtml(snap.handle) + ': ' + escapeHtml(snap.archetype) + '</div>' +
+                '<div class="history-detail">' + escapeHtml(snap.niche) + '<br>' +
+                escapeHtml(snap.zodiac) + ' · ' + escapeHtml(snap.role) + ' energy' +
+                ((snap.topKinks && snap.topKinks.length) ? ' · Top dynamics: ' + escapeHtml(snap.topKinks.join(', ')) : '') + '</div>' +
+                (change ? '<div class="history-change">↗ ' + change + '</div>' : '') +
+                '</div>';
+        }).join('');
+    }
+
+    function clearHistory() {
+        if (!confirm('Clear your retake history from this browser?')) return;
+        try { localStorage.removeItem(LS_HISTORY); } catch (e) {}
+        renderHistory();
+    }
+
+    // ---- 5. Printable summary + agreement ----
+    function buildPrintArea() {
+        const area = document.getElementById('printArea');
+        if (!area || !currentProfile) return;
+        const p = currentProfile;
+        const arch = archetypeData[p.archetypeKey];
+        const protocol = document.getElementById('protocolOutput').textContent;
+        const ideas = arch.contentIdeas.map(i => '<li>' + escapeHtml(stripTags(i)) + '</li>').join('');
+        const tiers = arch.tiers.map(t =>
+            '<li><strong>' + escapeHtml(t.name) + '</strong> — ' + escapeHtml(t.price) + ' ' + escapeHtml(t.period) +
+            ': ' + escapeHtml(t.perks.join('; ')) + '</li>').join('');
+        area.innerHTML =
+            '<h1>Creator Soul — Results Summary</h1>' +
+            '<p class="print-meta">' + escapeHtml(p.handle) + ' · ' + escapeHtml(p.zodiac.sign) + ' (' + escapeHtml(p.zodiac.element) + ' energy) · Printed ' + escapeHtml(new Date().toLocaleDateString()) + ' · Adults 18+ · Generated privately in-browser</p>' +
+            '<h2>' + escapeHtml(arch.title) + '</h2>' +
+            '<p>' + escapeHtml(arch.summary) + '</p>' +
+            '<p><strong>What separates you:</strong> ' + escapeHtml(arch.differentiator) + '</p>' +
+            '<p><strong>Most comfortable niche:</strong> ' + escapeHtml(arch.niche) + '</p>' +
+            '<h2>Signature Content Concepts</h2><ul>' + ideas + '</ul>' +
+            '<h2>Monetization Tiers</h2><ul>' + tiers + '</ul>' +
+            '<p class="print-meta">Platform reminder: adult tiers belong on adult platforms (e.g. OnlyFans/Fansly) with verified collaborators; Patreon restricts sexual content; Instagram/TikTok are safe-for-work funnels only; X requires adult-content labeling. Always check current platform Terms of Service.</p>' +
+            '<div class="page-break"></div>' +
+            '<h1>Boundary &amp; Aftercare Agreement</h1>' +
+            '<pre>' + escapeHtml(protocol) + '</pre>';
+    }
+
+    function printSummary() {
+        evaluateQuiz();
+        buildPrintArea();
+        window.print();
+    }
+
     // Boot
     initForms();
+    const restoredStep = restoreState();
     evaluateQuiz();
+    renderHistory();
+    const cameFromShareLink = applyPartnerCodeFromUrl();
+    isBooting = false;
+    goToStep(cameFromShareLink ? 3 : restoredStep);
+    window.scrollTo({ top: 0 });
+    document.addEventListener('input', e => {
+        if (e.target && (e.target.id === 'sceneMeta' || e.target.id === 'hardLimits')) protocolUserEdited = true;
+        scheduleSave();
+    });
+    document.addEventListener('change', scheduleSave);
+    window.addEventListener('beforeprint', buildPrintArea);
 </script>
 </body>
 </html>
