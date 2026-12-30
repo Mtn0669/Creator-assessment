@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creator Soul — Creator Style &amp; Compatibility Discovery Suite (v6.1)</title>
+    <title>Creator Soul — Creator Style &amp; Compatibility Discovery Suite (v6.2)</title>
     <meta name="description" content="Creator Soul is a private, browser-only discovery suite for adult creators: explore the psychology behind your desires, find your signature style, compare compatibility with a partner, plan monetization tiers, and build a boundary &amp; aftercare agreement. No servers, no tracking. 18+ only.">
     <meta name="theme-color" content="#0e1014">
     <meta property="og:type" content="website">
@@ -367,6 +367,17 @@
         .platform-note { padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; }
         .platform-note:last-child { border-bottom: none; }
         .platform-note strong { color: #c4b5fd; }
+        /* v6.2: sharing-privacy choice */
+        .share-choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.85rem; margin:0.9rem 0; }
+        @media (max-width:640px){ .share-choice-grid{grid-template-columns:1fr;} }
+        .share-choice { display:block; border:1px solid var(--border); border-radius:12px; padding:1rem; cursor:pointer; background:rgba(255,255,255,0.02); }
+        .share-choice:has(input:checked) { border-color:var(--accent); background:rgba(236,72,153,0.08); }
+        .share-choice input { margin-right:0.45rem; accent-color:var(--accent); }
+        .share-choice strong { font-size:1rem; }
+        .share-choice p { color:var(--text-muted); font-size:0.88rem; margin-top:0.4rem; }
+        .share-anon { display:flex; gap:0.5rem; align-items:center; color:var(--text-muted); font-size:0.9rem; cursor:pointer; }
+        .share-anon input { accent-color:var(--accent); }
+
         /* v6.1: QR badge + scanner */
         .qr-badge-wrap { display:flex; gap:1.1rem; align-items:center; flex-wrap:wrap; margin-top:1rem; }
         #qrBadgeCanvas { width:216px; height:216px; background:#fff; border-radius:12px; border:3px solid #fff; flex:0 0 auto; }
@@ -443,7 +454,7 @@
         </div>
         <h1>Creator Soul, Psychological Kink &amp; Niche Discovery Suite</h1>
         <p class="subtitle">Explore the psychology behind your wants, desires, and kinks — solo or with a partner. Uncover your hidden drivers, your natural allure, and the exact creator style that sets you apart. About 5–7 minutes, half self-discovery, half chemistry.</p>
-        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Creator Soul v6.1 · Adults 18+ only</p>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Creator Soul v6.2 · Adults 18+ only</p>
     </header>
 
     <div class="utility-bar">
@@ -645,6 +656,33 @@
             </div>
         </div>
 
+
+        <!-- Sharing-privacy choice (v6.2): decided BEFORE finishing -->
+        <div class="card" style="border-color: var(--teal, #10b981);">
+            <span class="badge badge-success">Before You Finish: Your Sharing Choice</span>
+            <h2>How Much Should Your Badge Reveal?</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Your results come with a scannable QR badge, share link, and profile code so a partner can compare with you.
+                <strong>You decide what they carry</strong> — pick now, change it any time in Step 2. Nothing is shared until you send or show it.
+            </p>
+            <div class="share-choice-grid" role="radiogroup" aria-label="Sharing privacy choice">
+                <label class="share-choice">
+                    <input type="radio" name="shareMode" value="summary" checked onchange="setShareMode('summary')">
+                    <strong>🔒 Summary only (recommended)</strong>
+                    <p>Badge/link/code carry only your archetype, niche, energy, and signature driver scores.
+                    <strong>No kink ratings, no birthday, no detailed answers</strong> — a partner gets a compatibility estimate, your details stay private.</p>
+                </label>
+                <label class="share-choice">
+                    <input type="radio" name="shareMode" value="full" onchange="setShareMode('full')">
+                    <strong>🔓 Full profile</strong>
+                    <p>Badge/link/code carry your full answers — handle, birthday, every kink rating, and driver scores —
+                    for the deepest compatibility comparison. Anyone who scans or opens it sees all of it.</p>
+                </label>
+            </div>
+            <label class="share-anon"><input type="checkbox" id="shareAnonymous" onchange="setShareMode(getShareMode())"> Hide my handle on the badge (share as “Anonymous”)</label>
+            <p class="fine-print" id="shareModeStatus1">Summary-only is selected by default — sharing is one-way, so full detail is opt-in.</p>
+        </div>
+
         <div class="step-footer">
             <span style="color: var(--text-muted); font-size: 0.88rem;">Your answers autosave in this browser only — refresh and pick up where you left off. Ready to see what sets you apart?</span>
             <button class="btn btn-cta" onclick="calculateAndGoToResults()">
@@ -733,23 +771,36 @@
                     <button class="btn btn-outline" id="copyShareLinkBtn" onclick="copyShareLink()">🔗 Copy Share Link</button>
                 </div>
             </div>
+            <div class="share-choice-grid" role="radiogroup" aria-label="Sharing privacy choice">
+                <label class="share-choice">
+                    <input type="radio" name="shareMode2" value="summary" checked onchange="setShareMode('summary')">
+                    <strong>🔒 Summary only</strong>
+                    <p>Archetype, niche, energy &amp; driver scores only. No kink ratings or birthday.</p>
+                </label>
+                <label class="share-choice">
+                    <input type="radio" name="shareMode2" value="full" onchange="setShareMode('full')">
+                    <strong>🔓 Full profile</strong>
+                    <p>All answers, including kink ratings and birthday, for deep comparison.</p>
+                </label>
+            </div>
+            <label class="share-anon" style="margin-bottom:0.8rem;"><input type="checkbox" id="shareAnonymous2" onchange="document.getElementById('shareAnonymous').checked=this.checked; setShareMode(getShareMode())"> Hide my handle on the badge (share as “Anonymous”)</label>
             <div class="code-box" id="myProfileCodeBox"></div>
             <div class="qr-badge-wrap">
                 <canvas id="qrBadgeCanvas" width="288" height="288" aria-label="QR code linking to your partner comparison profile"></canvas>
                 <div class="qr-badge-copy">
                     <h3 style="margin-bottom:0.35rem;">📷 Your Scannable Badge</h3>
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">Your partner can scan this QR code — on this screen or on your downloaded result card — and land straight on a compatibility comparison with insight into your signature, drivers, and boundaries.</p>
-                    <p class="qr-warning">⚠ Anyone who scans it gets your full profile answers (handle, birthday, kink ratings, driver scores). Share it only with people you trust — it is not just a pretty badge.</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;" id="qrBadgeBlurb"></p>
+                    <p class="qr-warning" id="qrWarning"></p>
                 </div>
             </div>
-            <p style="color: var(--text-muted); font-size: 0.84rem;">The share link and QR code carry a compact version of your profile in the URL — whoever opens it lands straight on the partner comparison with your code pre-filled. Only send it to people you trust with these answers.</p>
+            <p style="color: var(--text-muted); font-size: 0.84rem;" id="shareLinkNote"></p>
         </div>
 
         <!-- Shareable Result Card -->
         <div class="card">
             <span class="badge badge-accent">Shareable Result Card</span>
             <h2>Your Creator Soul Card</h2>
-            <p style="color: var(--text-muted); font-size: 0.88rem;">Your archetype and signature traits, plus a scannable QR badge. Heads-up: anyone who scans the QR gets your full profile answers, so post the card only where you're comfortable with that.</p>
+            <p style="color: var(--text-muted); font-size: 0.88rem;" id="resultCardNote"></p>
             <canvas id="resultCardCanvas" width="1200" height="630" aria-label="Shareable result card preview"></canvas>
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center;">
                 <button class="btn btn-cta" id="shareCardBtn" onclick="shareResultCard()">Share My Card</button>
@@ -1752,13 +1803,9 @@
 
         renderSignature();
 
-        // Shareable Profile Code
-        const sharePayload = {
-            h: p.handle, m: p.month, d: p.day, y: p.year,
-            r: p.role, a: p.archetypeKey, al: p.allure, so: p.solo, k: p.kinks,
-            dv: p.drivers ? p.drivers.scores : null, v: 6
-        };
-        document.getElementById('myProfileCodeBox').textContent = btoa(unescape(encodeURIComponent(JSON.stringify(sharePayload))));
+        // Shareable Profile Code — respects the sharing-privacy choice (v6.2)
+        document.getElementById('myProfileCodeBox').textContent = buildCompactProfileCode(p);
+        updateShareCopy();
         drawResultCard();
         buildPrintArea();
     }
@@ -1776,14 +1823,22 @@
         if (!decoded) return false; // wait for a complete code/link
         if (decoded.h) document.getElementById('partnerHandle').value = decoded.h;
         if (decoded.r) document.getElementById('partnerRole').value = decoded.r;
-        if (decoded.m) document.getElementById('partnerMonth').value = decoded.m;
-        if (decoded.d) document.getElementById('partnerDay').value = decoded.d;
-        if (decoded.y) document.getElementById('partnerYear').value = decoded.y;
-        if (decoded.k) {
-            document.querySelectorAll('.partner-kink-cb').forEach(cb => {
-                cb.checked = (decoded.k[cb.value] || 0) >= 2;
-            });
-            window.importedPartnerKinks = decoded.k;
+        if (decoded.summary) {
+            // Summary badge: no kink ratings / birthday exist in the payload at all.
+            window.importedPartnerKinks = null;
+            window.importedPartnerSummary = { archetypeKey: decoded.a || null, role: decoded.r || null, handle: decoded.h || 'Partner' };
+            document.querySelectorAll('.partner-kink-cb').forEach(cb => { cb.checked = false; });
+        } else {
+            window.importedPartnerSummary = null;
+            if (decoded.m) document.getElementById('partnerMonth').value = decoded.m;
+            if (decoded.d) document.getElementById('partnerDay').value = decoded.d;
+            if (decoded.y) document.getElementById('partnerYear').value = decoded.y;
+            if (decoded.k) {
+                document.querySelectorAll('.partner-kink-cb').forEach(cb => {
+                    cb.checked = (decoded.k[cb.value] || 0) >= 2;
+                });
+                window.importedPartnerKinks = decoded.k;
+            }
         }
         window.importedPartnerDrivers = decoded.dv || null;
         runCompatibilityMatch();
@@ -1793,6 +1848,32 @@
     function runCompatibilityMatch() {
         if (!currentProfile) evaluateQuiz();
         const p1 = currentProfile;
+
+        // Summary badge (v6.2): driver-only compatibility estimate, details kept private.
+        if (window.importedPartnerSummary && window.importedPartnerDrivers && p1.drivers) {
+            const sum = window.importedPartnerSummary;
+            const p2HandleS = sum.handle || 'Partner';
+            const p2DrvS = partnerDrivers(null, sum.role, window.importedPartnerDrivers);
+            const avgDiff = driverKeys.reduce((a, k) => a + Math.abs(p1.drivers.scores[k] - p2DrvS.scores[k]), 0) / driverKeys.length;
+            const estScore = Math.max(18, Math.min(99, Math.round(100 - avgDiff * 0.9)));
+            const archS = sum.archetypeKey && archetypeData[sum.archetypeKey] ? archetypeData[sum.archetypeKey] : null;
+            document.getElementById('matchHeaderTitle').textContent = `${p1.handle} × ${p2HandleS}`;
+            document.getElementById('matchScoreText').textContent = `${estScore}%`;
+            document.getElementById('matchMeterFill').style.width = `${estScore}%`;
+            document.getElementById('matchVerdictText').textContent =
+                `Summary badge — details kept private. This is a compatibility estimate from signature drivers only; ${p2HandleS} chose not to share kink ratings or personal details.`;
+            document.getElementById('matchAstroRoleText').textContent = archS
+                ? `${p2HandleS} is ${archS.title} — ${archS.niche}. Top drivers: ${p2DrvS.top.map(k => driverData[k].name).join(' · ')}.`
+                : `${p2HandleS}'s top drivers: ${p2DrvS.top.map(k => driverData[k].name).join(' · ')}.`;
+            document.getElementById('sharedKinksBox').innerHTML =
+                p2DrvS.top.map(k => `<span class="tag-pill tag-match">✦ Their signature: ${driverData[k].short} ${p2DrvS.scores[k]}%</span>`).join('');
+            document.getElementById('conflictKinksBox').innerHTML =
+                `<span class="tag-pill">🔒 Summary badge — kink-level detail not shared. Ask them for a full-profile badge if you both want the deep comparison.</span>`;
+            renderDriverFit(p1, p2HandleS, p2DrvS);
+            document.getElementById('collabConceptText').textContent =
+                `Why You Might Work Together (estimate): ${p1.handle}'s ${archetypeData[p1.archetypeKey].title} signature against ${p2HandleS}'s ${archS ? archS.title : 'summary'} drivers suggests starting with conversation about your shared drivers below — the detail is theirs to share when they're ready.`;
+            return;
+        }
 
         const p2Handle = document.getElementById('partnerHandle').value.trim() || "Partner";
         const p2Role = document.getElementById('partnerRole').value;
@@ -2049,6 +2130,7 @@ Participant 2: _______________________   Time: __________
                 protocolUserEdited: protocolUserEdited,
                 importedPartnerKinks: window.importedPartnerKinks || null,
                 importedPartnerDrivers: window.importedPartnerDrivers || null,
+                importedPartnerSummary: window.importedPartnerSummary || null,
                 fields: fields
             };
             localStorage.setItem(LS_STATE, JSON.stringify(state));
@@ -2074,6 +2156,7 @@ Participant 2: _______________________   Time: __________
         protocolUserEdited = !!state.protocolUserEdited;
         if (state.importedPartnerKinks) window.importedPartnerKinks = state.importedPartnerKinks;
         if (state.importedPartnerDrivers) window.importedPartnerDrivers = state.importedPartnerDrivers;
+        if (state.importedPartnerSummary) window.importedPartnerSummary = state.importedPartnerSummary;
         const status = document.getElementById('autosaveStatus');
         if (status && state.savedAt) {
             status.textContent = '✓ Restored your autosaved progress from ' + new Date(state.savedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (stored only in this browser).';
@@ -2131,7 +2214,112 @@ Participant 2: _______________________   Time: __________
         for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
         return out;
     }
+    // ---- v6.2: sharing-privacy choice ----
+    // Default is summary-only: sharing is irreversible, so full detail is opt-in.
+    function getShareMode() {
+        const el = document.querySelector('input[name="shareMode"]:checked');
+        return el && el.value === 'full' ? 'full' : 'summary';
+    }
+    function shareAnonymous() {
+        const el = document.getElementById('shareAnonymous');
+        return !!(el && el.checked);
+    }
+    function setShareMode(mode) {
+        document.querySelectorAll('input[name="shareMode"], input[name="shareMode2"]').forEach(r => { r.checked = (r.value === mode); });
+        const anon = shareAnonymous();
+        const anon2 = document.getElementById('shareAnonymous2');
+        if (anon2) anon2.checked = anon;
+        updateShareCopy();
+        if (currentProfile) {
+            document.getElementById('myProfileCodeBox').textContent = buildCompactProfileCode(currentProfile);
+            drawResultCard(); // redraws card + QR badge with the new payload
+        }
+        scheduleSave();
+    }
+    function updateShareCopy() {
+        const full = getShareMode() === 'full';
+        const warn = document.getElementById('qrWarning');
+        if (warn) warn.textContent = full
+            ? '⚠ Full-profile badge: anyone who scans it gets your full answers (handle, birthday, kink ratings, driver scores). Share it only with people you trust.'
+            : '🔒 Summary badge: scanning reveals only your archetype, niche, energy, and driver scores — no kink ratings, no birthday, no detailed answers.';
+        const blurb = document.getElementById('qrBadgeBlurb');
+        if (blurb) blurb.textContent = full
+            ? 'Your partner can scan this QR code — on this screen or on your downloaded result card — and land straight on a full compatibility comparison with insight into your signature, drivers, and boundaries.'
+            : 'Your partner can scan this QR code — on this screen or on your downloaded result card — and get a summary compatibility estimate from your signature drivers. Your detailed answers stay private.';
+        const note = document.getElementById('shareLinkNote');
+        if (note) note.textContent = full
+            ? 'The share link, QR code, and profile code carry your full profile — whoever opens it lands on the partner comparison with everything pre-filled. Only send it to people you trust with these answers.'
+            : 'The share link, QR code, and profile code carry a summary only (archetype, niche, energy, driver scores) — whoever opens it gets a driver-based compatibility estimate, never your kink ratings or birthday.';
+        const card = document.getElementById('resultCardNote');
+        if (card) card.textContent = full
+            ? 'Your archetype and signature traits, plus a scannable QR badge. Heads-up: this is a full-profile badge — anyone who scans the QR gets your full answers, so post the card only where you\'re comfortable with that.'
+            : 'Your archetype and signature traits, plus a scannable summary QR badge. Scanning reveals only your archetype and driver signature — safe to post; your detailed answers stay private.';
+        const st = document.getElementById('shareModeStatus1');
+        if (st) st.textContent = full
+            ? 'Full profile selected — your badge, link, and code will carry all of your answers. You can switch back any time before sharing.'
+            : 'Summary-only is selected by default — sharing is one-way, so full detail is opt-in.';
+    }
+    const ARCHETYPE_KEYS = Object.keys(archetypeData);
+    function packBitsToBytes(bits) {
+        while (bits.length % 8) bits.push(0);
+        const bytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            bytes.push(b);
+        }
+        return bytes;
+    }
+    function appendHandleBytes(bytes, handle) {
+        let handleBytes = Array.from(new TextEncoder().encode(String(handle || 'Creator')));
+        if (handleBytes.length > 48) {
+            handleBytes = handleBytes.slice(0, 48);
+            while (handleBytes.length && (handleBytes[handleBytes.length - 1] & 0xC0) === 0x80) handleBytes.pop();
+            if (handleBytes.length && handleBytes[handleBytes.length - 1] >= 0xC0) handleBytes.pop();
+        }
+        bytes.push(handleBytes.length);
+        return bytes.concat(handleBytes);
+    }
+    // Summary code "q2.": archetype + role + 7 driver scores + handle ONLY.
+    // Kink ratings and birthday are never written into the payload.
+    function buildSummaryProfileCode(p) {
+        const bits = [];
+        const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        push(2, 4); // summary format version
+        push(Math.max(0, ARCHETYPE_KEYS.indexOf(p.archetypeKey)), 3);
+        push(Math.max(0, QR_ROLES.indexOf(p.role)), 3);
+        const scores = (p.drivers && p.drivers.scores) || {};
+        driverKeys.forEach(k => push(Math.min(100, Math.max(0, Math.round(scores[k] || 0))), 7));
+        const bytes = packBitsToBytes(bits);
+        return 'q2.' + base64UrlEncodeBytes(new Uint8Array(appendHandleBytes(bytes, shareAnonymous() ? 'Anonymous' : p.handle)));
+    }
+    function decodeSummaryProfileCode(code) {
+        const bytes = base64UrlDecodeBytes(code.slice(3));
+        let pos = 0;
+        const read = n => {
+            let v = 0;
+            for (let i = 0; i < n; i++) {
+                const byte = bytes[Math.floor(pos / 8)];
+                if (byte === undefined) throw new Error('short');
+                v = (v << 1) | ((byte >> (7 - (pos % 8))) & 1);
+                pos++;
+            }
+            return v;
+        };
+        if (read(4) !== 2) throw new Error('version');
+        const archetypeKey = ARCHETYPE_KEYS[read(3)] || ARCHETYPE_KEYS[0];
+        const role = QR_ROLES[read(3)] || 'switch';
+        const dv = {};
+        driverKeys.forEach(k => dv[k] = read(7));
+        pos = Math.ceil(pos / 8) * 8;
+        const handleLen = bytes[pos / 8];
+        if (handleLen === undefined || bytes.length < pos / 8 + 1 + handleLen) throw new Error('handle');
+        const handle = new TextDecoder().decode(bytes.slice(pos / 8 + 1, pos / 8 + 1 + handleLen));
+        return { h: handle, r: role, a: archetypeKey, dv: dv, summary: true, v: 6.2, compact: true };
+    }
+
     function buildCompactProfileCode(p) {
+        if (getShareMode() !== 'full') return buildSummaryProfileCode(p);
         const bits = [];
         const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
         push(1, 4); // compact format version
@@ -2151,7 +2339,7 @@ Participant 2: _______________________   Time: __________
             for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
             bytes.push(b);
         }
-        let handleBytes = Array.from(new TextEncoder().encode(String(p.handle || 'Creator')));
+        let handleBytes = Array.from(new TextEncoder().encode(String(shareAnonymous() ? 'Anonymous' : (p.handle || 'Creator'))));
         if (handleBytes.length > 48) { // keep QR scannable; trim on a UTF-8 boundary
             handleBytes = handleBytes.slice(0, 48);
             while (handleBytes.length && (handleBytes[handleBytes.length - 1] & 0xC0) === 0x80) handleBytes.pop();
@@ -2201,6 +2389,7 @@ Participant 2: _______________________   Time: __________
         if (!code) return null;
         try {
             if (code.startsWith('q1.')) return decodeCompactProfileCode(code);
+            if (code.startsWith('q2.')) return decodeSummaryProfileCode(code);
             return JSON.parse(decodeURIComponent(escape(atob(code))));
         } catch (e) { return null; }
     }
@@ -2218,7 +2407,7 @@ Participant 2: _______________________   Time: __________
             stopQrScanner();
             goToStep(3);
             const st = document.getElementById('qrScanStatus');
-            if (st) st.textContent = '✓ Badge scanned — showing your compatibility with ' + (decoded.h || 'your partner') + ' below.';
+            if (st) st.textContent = '✓ Badge scanned — showing your compatibility with ' + (decoded.h || 'your partner') + ' below.' + (decoded.summary ? ' (Summary badge — their details stay private; estimate from drivers only.)' : '');
             saveState();
         }
         return ok;
@@ -2531,7 +2720,7 @@ Participant 2: _______________________   Time: __________
         }
     }
     // Test hooks (harmless in production)
-    window.__creatorSoulTest = { qrEncodeText, buildCompactProfileCode, parseProfileCode, extractProfileCode, handleScannedText, buildShareLink };
+    window.__creatorSoulTest = { qrEncodeText, buildCompactProfileCode, buildSummaryProfileCode, parseProfileCode, extractProfileCode, handleScannedText, buildShareLink, getShareMode, setShareMode };
 
     // ---- 2. Shareable result card (canvas, no explicit details) ----
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
@@ -2647,7 +2836,7 @@ Participant 2: _______________________   Time: __________
             ctx.fillText('Scan to compare', qx + box / 2, qy + box + 52);
             ctx.fillStyle = '#9ca3af';
             ctx.font = '400 20px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-            ctx.fillText('compatibility + insight', qx + box / 2, qy + box + 82);
+            ctx.fillText(getShareMode() === 'full' ? 'full profile + insight' : 'summary · details private', qx + box / 2, qy + box + 82);
         } catch (e) { /* card still valid without QR */ }
         drawQrBadge();
     }
@@ -2808,6 +2997,7 @@ Participant 2: _______________________   Time: __________
     // Boot
     initForms();
     const restoredStep = restoreState();
+    setShareMode(getShareMode()); // sync Step 1/2 choice + copy from autosave (default: summary)
     updatePsyProgress();
     evaluateQuiz();
     renderHistory();
