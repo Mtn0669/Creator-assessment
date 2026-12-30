@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creator Soul — Creator Style &amp; Compatibility Discovery Suite (v6)</title>
+    <title>Creator Soul — Creator Style &amp; Compatibility Discovery Suite (v6.1)</title>
     <meta name="description" content="Creator Soul is a private, browser-only discovery suite for adult creators: explore the psychology behind your desires, find your signature style, compare compatibility with a partner, plan monetization tiers, and build a boundary &amp; aftercare agreement. No servers, no tracking. 18+ only.">
     <meta name="theme-color" content="#0e1014">
     <meta property="og:type" content="website">
@@ -367,6 +367,15 @@
         .platform-note { padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; }
         .platform-note:last-child { border-bottom: none; }
         .platform-note strong { color: #c4b5fd; }
+        /* v6.1: QR badge + scanner */
+        .qr-badge-wrap { display:flex; gap:1.1rem; align-items:center; flex-wrap:wrap; margin-top:1rem; }
+        #qrBadgeCanvas { width:216px; height:216px; background:#fff; border-radius:12px; border:3px solid #fff; flex:0 0 auto; }
+        .qr-badge-copy { flex:1 1 260px; }
+        .qr-warning { color:#fbbf24; font-size:0.86rem; margin-top:0.5rem; }
+        #qrScannerVideo { width:100%; max-width:420px; aspect-ratio:1/1; object-fit:cover; background:#000; border-radius:12px; border:1px solid var(--border); display:none; margin:0.75rem auto; }
+        #qrScannerVideo.show { display:block; }
+        .scan-status { font-size:0.88rem; color:var(--text-muted); margin-top:0.65rem; min-height:1.2em; }
+        .scan-actions { display:flex; gap:0.55rem; flex-wrap:wrap; margin-top:0.65rem; }
         /* v6: psychological drivers */
         .psy-progress-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
         .psy-progress-track { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 999px; height: 14px; overflow: hidden; margin: 0.5rem 0; }
@@ -434,7 +443,7 @@
         </div>
         <h1>Creator Soul, Psychological Kink &amp; Niche Discovery Suite</h1>
         <p class="subtitle">Explore the psychology behind your wants, desires, and kinks — solo or with a partner. Uncover your hidden drivers, your natural allure, and the exact creator style that sets you apart. About 5–7 minutes, half self-discovery, half chemistry.</p>
-        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Creator Soul v6 · Adults 18+ only</p>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Creator Soul v6.1 · Adults 18+ only</p>
     </header>
 
     <div class="utility-bar">
@@ -725,14 +734,22 @@
                 </div>
             </div>
             <div class="code-box" id="myProfileCodeBox"></div>
-            <p style="color: var(--text-muted); font-size: 0.84rem;">The share link carries your profile code in the URL — whoever opens it lands straight on the partner comparison with your code pre-filled. Only send it to people you trust with these answers.</p>
+            <div class="qr-badge-wrap">
+                <canvas id="qrBadgeCanvas" width="288" height="288" aria-label="QR code linking to your partner comparison profile"></canvas>
+                <div class="qr-badge-copy">
+                    <h3 style="margin-bottom:0.35rem;">📷 Your Scannable Badge</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Your partner can scan this QR code — on this screen or on your downloaded result card — and land straight on a compatibility comparison with insight into your signature, drivers, and boundaries.</p>
+                    <p class="qr-warning">⚠ Anyone who scans it gets your full profile answers (handle, birthday, kink ratings, driver scores). Share it only with people you trust — it is not just a pretty badge.</p>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.84rem;">The share link and QR code carry a compact version of your profile in the URL — whoever opens it lands straight on the partner comparison with your code pre-filled. Only send it to people you trust with these answers.</p>
         </div>
 
         <!-- Shareable Result Card -->
         <div class="card">
             <span class="badge badge-accent">Shareable Result Card</span>
             <h2>Your Creator Soul Card</h2>
-            <p style="color: var(--text-muted); font-size: 0.88rem;">A clean, non-explicit summary card — archetype and signature traits only, safe to post anywhere.</p>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Your archetype and signature traits, plus a scannable QR badge. Heads-up: anyone who scans the QR gets your full profile answers, so post the card only where you're comfortable with that.</p>
             <canvas id="resultCardCanvas" width="1200" height="630" aria-label="Shareable result card preview"></canvas>
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center;">
                 <button class="btn btn-cta" id="shareCardBtn" onclick="shareResultCard()">Share My Card</button>
@@ -772,16 +789,31 @@
                 <span class="badge badge-accent">Partner Comparison Input</span>
                 <h2>Compare With a Partner or Friend</h2>
                 <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
-                    Paste someone else's <strong>Profile Code</strong> from Step 2—or enter their birthday, energy, and top psychological kinks below to see how you match.
+                    Scan a partner's <strong>QR badge</strong>, paste their <strong>Profile Code</strong> from Step 2—or enter their birthday, energy, and top psychological kinks below to see how you match.
                 </p>
 
                 <div class="form-group">
-                    <label>Option A: Paste Their Profile Code</label>
+                    <label>Option A: Scan a Partner's Badge 📷</label>
+                    <p style="color: var(--text-muted); font-size: 0.86rem;">Point your camera at their QR badge (on their screen or result card), or upload a photo/screenshot of it. Scanning happens entirely in your browser — nothing is uploaded.</p>
+                    <video id="qrScannerVideo" playsinline muted></video>
+                    <div class="scan-actions">
+                        <button class="btn btn-cta btn-small" id="qrScanStartBtn" onclick="startQrScanner()">Start Camera Scan</button>
+                        <button class="btn btn-outline btn-small" id="qrScanStopBtn" onclick="stopQrScanner()" style="display:none;">Stop Camera</button>
+                        <button class="btn btn-outline btn-small" onclick="document.getElementById('qrUploadInput').click()">Upload Badge Photo</button>
+                        <input type="file" id="qrUploadInput" accept="image/*" style="display:none;" onchange="decodeQrUpload(this)">
+                    </div>
+                    <div class="scan-status" id="qrScanStatus" role="status" aria-live="polite"></div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 1.1rem 0;">
+
+                <div class="form-group">
+                    <label>Option B: Paste Their Profile Code or Share Link</label>
                     <textarea id="partnerCodeInput" rows="3" placeholder="Paste partner's profile code here..." oninput="loadPartnerFromCode()"></textarea>
                 </div>
 
                 <hr style="border: 0; border-top: 1px solid var(--border); margin: 1.1rem 0;">
-                <div style="font-size: 0.85rem; font-weight: 700; color: #c4b5fd; margin-bottom: 0.75rem;">Option B: Or Enter Their Details Manually</div>
+                <div style="font-size: 0.85rem; font-weight: 700; color: #c4b5fd; margin-bottom: 0.75rem;">Option C: Or Enter Their Details Manually</div>
 
                 <div class="form-row">
                     <div>
@@ -1546,6 +1578,7 @@
     }
 
     function goToStep(stepNum) {
+        if (stepNum !== 3 && typeof stopQrScanner === 'function') stopQrScanner();
         currentStep = stepNum;
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.step-btn').forEach(el => el.classList.remove('active'));
@@ -1738,25 +1771,23 @@
 
     function loadPartnerFromCode() {
         const raw = document.getElementById('partnerCodeInput').value.trim();
-        if (!raw) return;
-        try {
-            const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
-            if (decoded.h) document.getElementById('partnerHandle').value = decoded.h;
-            if (decoded.r) document.getElementById('partnerRole').value = decoded.r;
-            if (decoded.m) document.getElementById('partnerMonth').value = decoded.m;
-            if (decoded.d) document.getElementById('partnerDay').value = decoded.d;
-            if (decoded.y) document.getElementById('partnerYear').value = decoded.y;
-            if (decoded.k) {
-                document.querySelectorAll('.partner-kink-cb').forEach(cb => {
-                    cb.checked = (decoded.k[cb.value] || 0) >= 2;
-                });
-                window.importedPartnerKinks = decoded.k;
-            }
-            window.importedPartnerDrivers = decoded.dv || null;
-            runCompatibilityMatch();
-        } catch (e) {
-            // Wait for complete Base64 string
+        if (!raw) return false;
+        const decoded = parseProfileCode(raw);
+        if (!decoded) return false; // wait for a complete code/link
+        if (decoded.h) document.getElementById('partnerHandle').value = decoded.h;
+        if (decoded.r) document.getElementById('partnerRole').value = decoded.r;
+        if (decoded.m) document.getElementById('partnerMonth').value = decoded.m;
+        if (decoded.d) document.getElementById('partnerDay').value = decoded.d;
+        if (decoded.y) document.getElementById('partnerYear').value = decoded.y;
+        if (decoded.k) {
+            document.querySelectorAll('.partner-kink-cb').forEach(cb => {
+                cb.checked = (decoded.k[cb.value] || 0) >= 2;
+            });
+            window.importedPartnerKinks = decoded.k;
         }
+        window.importedPartnerDrivers = decoded.dv || null;
+        runCompatibilityMatch();
+        return true;
     }
 
     function runCompatibilityMatch() {
@@ -2062,8 +2093,10 @@ Participant 2: _______________________   Time: __________
 
     // ---- 3. Link-based profile codes ----
     function buildShareLink() {
-        const code = document.getElementById('myProfileCodeBox').textContent.trim();
-        const base = location.href.split('?')[0].split('#')[0];
+        const code = currentProfile ? buildCompactProfileCode(currentProfile)
+            : document.getElementById('myProfileCodeBox').textContent.trim();
+        let base = location.href.split('?')[0].split('#')[0];
+        if (!/^https?:\/\//i.test(base)) base = 'https://mtn0669.github.io/Creator-assessment/';
         return base + '?p=' + encodeURIComponent(code);
     }
 
@@ -2079,6 +2112,426 @@ Participant 2: _______________________   Time: __________
         loadPartnerFromCode();
         return true;
     }
+
+
+    // ---- v6.1: compact profile codes, QR badge, partner scanner ----
+    // Compact code: "q1." + base64url(bit-packed profile). Keeps QR links short
+    // (~90 chars) while ?p= decoding stays backward compatible with legacy codes.
+    const QR_ROLES = ['dominant', 'submissive', 'switch', 'brat', 'primal'];
+    function base64UrlEncodeBytes(bytes) {
+        let bin = '';
+        bytes.forEach(b => bin += String.fromCharCode(b));
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function base64UrlDecodeBytes(str) {
+        let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+    }
+    function buildCompactProfileCode(p) {
+        const bits = [];
+        const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        push(1, 4); // compact format version
+        push(Math.max(0, QR_ROLES.indexOf(p.role)), 3);
+        push(Math.min(12, Math.max(1, p.month || 1)), 4);
+        push(Math.min(31, Math.max(1, p.day || 1)), 5);
+        push(Math.min(127, Math.max(0, (p.year || 1990) - 1940)), 7);
+        kinkCatalog.forEach(k => push(Math.min(4, Math.max(0, (p.kinks && p.kinks[k.id]) || 0)), 3));
+        const driverKeys = Object.keys(driverData);
+        const hasDrivers = !!(p.drivers && p.drivers.scores);
+        push(hasDrivers ? 1 : 0, 1);
+        if (hasDrivers) driverKeys.forEach(k => push(Math.min(100, Math.max(0, Math.round(p.drivers.scores[k] || 0))), 7));
+        while (bits.length % 8) bits.push(0);
+        const bytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            bytes.push(b);
+        }
+        let handleBytes = Array.from(new TextEncoder().encode(String(p.handle || 'Creator')));
+        if (handleBytes.length > 48) { // keep QR scannable; trim on a UTF-8 boundary
+            handleBytes = handleBytes.slice(0, 48);
+            while (handleBytes.length && (handleBytes[handleBytes.length - 1] & 0xC0) === 0x80) handleBytes.pop();
+            if (handleBytes.length && handleBytes[handleBytes.length - 1] >= 0xC0) handleBytes.pop();
+        }
+        bytes.push(handleBytes.length);
+        return 'q1.' + base64UrlEncodeBytes(new Uint8Array(bytes.concat(handleBytes)));
+    }
+    function decodeCompactProfileCode(code) {
+        const bytes = base64UrlDecodeBytes(code.slice(3));
+        let pos = 0;
+        const read = n => {
+            let v = 0;
+            for (let i = 0; i < n; i++) {
+                const byte = bytes[Math.floor(pos / 8)];
+                if (byte === undefined) throw new Error('short');
+                v = (v << 1) | ((byte >> (7 - (pos % 8))) & 1);
+                pos++;
+            }
+            return v;
+        };
+        if (read(4) !== 1) throw new Error('version');
+        const role = QR_ROLES[read(3)] || 'switch';
+        const month = read(4), day = read(5), year = 1940 + read(7);
+        const kinks = {};
+        kinkCatalog.forEach(k => kinks[k.id] = read(3));
+        let dv = null;
+        if (read(1)) {
+            dv = {};
+            Object.keys(driverData).forEach(k => dv[k] = read(7));
+        }
+        pos = Math.ceil(pos / 8) * 8;
+        const handleLen = bytes[pos / 8];
+        if (handleLen === undefined || bytes.length < pos / 8 + 1 + handleLen) throw new Error('handle');
+        const handle = new TextDecoder().decode(bytes.slice(pos / 8 + 1, pos / 8 + 1 + handleLen));
+        return { h: handle, m: month, d: day, y: year, r: role, k: kinks, dv: dv, v: 6, compact: true };
+    }
+    function extractProfileCode(raw) {
+        let text = String(raw || '').trim();
+        if (!text) return '';
+        const m = text.match(/[?&]p=([^&\s#]+)/);
+        if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+        return text;
+    }
+    function parseProfileCode(raw) {
+        const code = extractProfileCode(raw);
+        if (!code) return null;
+        try {
+            if (code.startsWith('q1.')) return decodeCompactProfileCode(code);
+            return JSON.parse(decodeURIComponent(escape(atob(code))));
+        } catch (e) { return null; }
+    }
+    function handleScannedText(text) {
+        const code = extractProfileCode(text);
+        const decoded = parseProfileCode(code);
+        const status = document.getElementById('qrScanStatus');
+        if (!decoded) {
+            if (status) status.textContent = 'That QR code is not a Creator Soul badge — try again, or paste their code/link below.';
+            return false;
+        }
+        document.getElementById('partnerCodeInput').value = code;
+        const ok = loadPartnerFromCode();
+        if (ok) {
+            stopQrScanner();
+            goToStep(3);
+            const st = document.getElementById('qrScanStatus');
+            if (st) st.textContent = '✓ Badge scanned — showing your compatibility with ' + (decoded.h || 'your partner') + ' below.';
+            saveState();
+        }
+        return ok;
+    }
+
+    // Pure-JS QR encoder: byte mode, error-correction level M, versions 1-10.
+    const QR_EC_M = {1:[[1,26,16]],2:[[1,44,28]],3:[[1,70,44]],4:[[2,50,32]],5:[[2,67,43]],
+        6:[[4,43,27]],7:[[4,49,31]],8:[[2,60,38],[2,61,39]],9:[[3,58,36],[2,59,37]],10:[[4,69,43],[1,70,44]]};
+    const QR_ALIGN = {2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+    const QR_REMAINDER = [0,0,7,7,7,7,7,0,0,0,0];
+    const QR_GF_EXP = new Array(512), QR_GF_LOG = new Array(256);
+    (function () {
+        let x = 1;
+        for (let i = 0; i < 255; i++) { QR_GF_EXP[i] = x; QR_GF_LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+        for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    })();
+    function qrGfMul(a, b) { return (a && b) ? QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]] : 0; }
+    function qrRsDivisor(degree) {
+        const result = new Array(degree).fill(0);
+        result[degree - 1] = 1;
+        let root = 1;
+        for (let i = 0; i < degree; i++) {
+            for (let j = 0; j < result.length; j++) {
+                result[j] = qrGfMul(result[j], root);
+                if (j + 1 < result.length) result[j] ^= result[j + 1];
+            }
+            root = qrGfMul(root, 0x02);
+        }
+        return result;
+    }
+    function qrRsRemainder(data, divisor) {
+        const result = new Array(divisor.length).fill(0);
+        data.forEach(b => {
+            const factor = b ^ result.shift();
+            result.push(0);
+            divisor.forEach((coef, i) => result[i] ^= qrGfMul(coef, factor));
+        });
+        return result;
+    }
+    function qrDataCapacity(version) {
+        return QR_EC_M[version].reduce((a, g) => a + g[0] * g[2], 0);
+    }
+    function qrEncodeText(text) {
+        const bytes = Array.from(new TextEncoder().encode(String(text)));
+        let version = 0;
+        for (let v = 1; v <= 10; v++) {
+            const headerBits = 4 + (v <= 9 ? 8 : 16);
+            if (headerBits + bytes.length * 8 <= qrDataCapacity(v) * 8) { version = v; break; }
+        }
+        if (!version) throw new Error('QR payload too long');
+        const bits = [];
+        const push = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        push(0x4, 4);
+        push(bytes.length, version <= 9 ? 8 : 16);
+        bytes.forEach(b => push(b, 8));
+        const capBits = qrDataCapacity(version) * 8;
+        push(0, Math.min(4, capBits - bits.length));
+        while (bits.length % 8) bits.push(0);
+        for (let pad = 0xEC; bits.length < capBits; pad ^= 0xEC ^ 0x11) push(pad, 8);
+        const dataCw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            dataCw.push(b);
+        }
+        // Split into blocks, compute ECC, interleave.
+        const blocks = [];
+        let offset = 0;
+        QR_EC_M[version].forEach(([count, total, dataLen]) => {
+            const ecLen = total - dataLen;
+            const divisor = qrRsDivisor(ecLen);
+            for (let i = 0; i < count; i++) {
+                const block = dataCw.slice(offset, offset + dataLen);
+                offset += dataLen;
+                blocks.push({ data: block, ecc: qrRsRemainder(block, divisor) });
+            }
+        });
+        const resultBits = [];
+        const maxData = Math.max(...blocks.map(b => b.data.length));
+        for (let i = 0; i < maxData; i++) blocks.forEach(b => { if (i < b.data.length) resultBits.push(...byteBits(b.data[i])); });
+        const maxEcc = Math.max(...blocks.map(b => b.ecc.length));
+        for (let i = 0; i < maxEcc; i++) blocks.forEach(b => { if (i < b.ecc.length) resultBits.push(...byteBits(b.ecc[i])); });
+        for (let i = 0; i < QR_REMAINDER[version]; i++) resultBits.push(0);
+        function byteBits(b) { const a = []; for (let i = 7; i >= 0; i--) a.push((b >> i) & 1); return a; }
+
+        const size = version * 4 + 17;
+        let best = null, bestPenalty = Infinity;
+        for (let mask = 0; mask < 8; mask++) {
+            const modules = qrBuildMatrix(version, resultBits, mask);
+            const penalty = qrPenalty(modules);
+            if (penalty < bestPenalty) { bestPenalty = penalty; best = { version, size, mask, modules }; }
+        }
+        return best;
+    }
+    function qrBuildMatrix(version, dataBits, mask) {
+        const size = version * 4 + 17;
+        const modules = Array.from({ length: size }, () => new Array(size).fill(false));
+        const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
+        const set = (x, y, dark) => {
+            if (x >= 0 && x < size && y >= 0 && y < size) { modules[y][x] = !!dark; isFunc[y][x] = true; }
+        };
+        // Timing
+        for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+        // Finders + separators
+        const finder = (cx, cy) => {
+            for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+                const dist = Math.max(Math.abs(dx), Math.abs(dy));
+                set(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+            }
+        };
+        finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+        // Alignment
+        const aligns = QR_ALIGN[version] || [];
+        aligns.forEach((ay, yi) => aligns.forEach((ax, xi) => {
+            if ((xi === 0 && yi === 0) || (xi === 0 && yi === aligns.length - 1) || (xi === aligns.length - 1 && yi === 0)) return;
+            for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++)
+                set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+        }));
+        // Reserve format info areas
+        for (let i = 0; i < 6; i++) set(8, i, false);
+        set(8, 7, false); set(8, 8, false); set(7, 8, false);
+        for (let i = 9; i < 15; i++) set(14 - i, 8, false);
+        for (let i = 0; i < 8; i++) set(size - 1 - i, 8, false);
+        for (let i = 8; i < 15; i++) set(8, size - 15 + i, false);
+        set(8, size - 8, true); // dark module
+        // Version info
+        if (version >= 7) {
+            let rem = version;
+            for (let i = 0; i < 12; i++) rem = (rem << 1) ^ (((rem >> 11) & 1) * 0x1F25);
+            const bits = (version << 12) | (rem & 0xFFF);
+            for (let i = 0; i < 18; i++) {
+                const dark = ((bits >> i) & 1) !== 0;
+                set(size - 11 + (i % 3), Math.floor(i / 3), dark);
+                set(Math.floor(i / 3), size - 11 + (i % 3), dark);
+            }
+        }
+        // Data placement (zigzag, upward first, skip column 6)
+        let bitIdx = 0;
+        for (let right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (let vert = 0; vert < size; vert++) {
+                for (let j = 0; j < 2; j++) {
+                    const x = right - j;
+                    const upward = ((right + 1) & 2) === 0;
+                    const y = upward ? size - 1 - vert : vert;
+                    if (!isFunc[y][x]) {
+                        let dark = bitIdx < dataBits.length ? dataBits[bitIdx++] === 1 : false;
+                        if (qrMaskBit(mask, x, y)) dark = !dark;
+                        modules[y][x] = dark;
+                    }
+                }
+            }
+        }
+        // Format info (EC level M = 00)
+        const formatData = mask;
+        let rem = formatData;
+        for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >> 9) & 1) * 0x537);
+        const formatBits = ((formatData << 10) | (rem & 0x3FF)) ^ 0x5412;
+        const getBit = i => ((formatBits >> i) & 1) !== 0;
+        for (let i = 0; i < 6; i++) set(8, i, getBit(i));
+        set(8, 7, getBit(6)); set(8, 8, getBit(7)); set(7, 8, getBit(8));
+        for (let i = 9; i < 15; i++) set(14 - i, 8, getBit(i));
+        for (let i = 0; i < 8; i++) set(size - 1 - i, 8, getBit(i));
+        for (let i = 8; i < 15; i++) set(8, size - 15 + i, getBit(i));
+        set(8, size - 8, true);
+        return modules;
+    }
+    function qrMaskBit(mask, x, y) {
+        switch (mask) {
+            case 0: return (x + y) % 2 === 0;
+            case 1: return y % 2 === 0;
+            case 2: return x % 3 === 0;
+            case 3: return (x + y) % 3 === 0;
+            case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+            case 5: return ((x * y) % 2) + ((x * y) % 3) === 0;
+            case 6: return (((x * y) % 2) + ((x * y) % 3)) % 2 === 0;
+            case 7: return (((x + y) % 2) + ((x * y) % 3)) % 2 === 0;
+        }
+        return false;
+    }
+    function qrPenalty(m) {
+        const size = m.length;
+        let penalty = 0;
+        const runPenalty = line => {
+            let p = 0, runColor = line[0], runLen = 1;
+            for (let i = 1; i <= line.length; i++) {
+                if (i < line.length && line[i] === runColor) runLen++;
+                else {
+                    if (runLen >= 5) p += 3 + (runLen - 5);
+                    if (i < line.length) { runColor = line[i]; runLen = 1; }
+                }
+            }
+            return p;
+        };
+        for (let y = 0; y < size; y++) {
+            penalty += runPenalty(m[y]);
+            penalty += runPenalty(m.map(row => row[y]));
+        }
+        for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++)
+            if (m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) penalty += 3;
+        const pattern1 = [true,false,true,true,true,false,true,false,false,false,false];
+        const pattern2 = [false,false,false,false,true,false,true,true,true,false,true];
+        const matchAt = (line, i, pat) => pat.every((v, j) => line[i + j] === v);
+        for (let y = 0; y < size; y++) {
+            const col = m.map(row => row[y]);
+            for (let i = 0; i + 11 <= size; i++) {
+                if (matchAt(m[y], i, pattern1) || matchAt(m[y], i, pattern2)) penalty += 40;
+                if (matchAt(col, i, pattern1) || matchAt(col, i, pattern2)) penalty += 40;
+            }
+        }
+        let dark = 0;
+        m.forEach(row => row.forEach(v => { if (v) dark++; }));
+        const percent = dark * 100 / (size * size);
+        penalty += Math.floor(Math.abs(percent - 50) / 5) * 10;
+        return penalty;
+    }
+    function drawQrModules(ctx, qr, x, y, boxSize) {
+        const total = qr.size + 8; // 4-module quiet zone each side
+        const scale = boxSize / total;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x, y, boxSize, boxSize);
+        ctx.fillStyle = '#000000';
+        for (let row = 0; row < qr.size; row++) for (let col = 0; col < qr.size; col++) {
+            if (qr.modules[row][col]) {
+                ctx.fillRect(x + (col + 4) * scale, y + (row + 4) * scale, Math.ceil(scale), Math.ceil(scale));
+            }
+        }
+    }
+    function drawQrBadge() {
+        const canvas = document.getElementById('qrBadgeCanvas');
+        if (!canvas || !currentProfile) return;
+        try {
+            const ctx = canvas.getContext('2d');
+            const qr = qrEncodeText(buildShareLink());
+            drawQrModules(ctx, qr, 0, 0, canvas.width);
+            canvas.title = 'QR badge — version ' + qr.version + ', ' + qr.size + '×' + qr.size + ' modules';
+        } catch (e) {}
+    }
+
+    // Scanner: BarcodeDetector (camera + uploaded image), paste fallback.
+    let qrStream = null, qrScanTimer = null;
+    function qrDetector() {
+        if (!('BarcodeDetector' in window)) return null;
+        try { return new BarcodeDetector({ formats: ['qr_code'] }); }
+        catch (e) { try { return new BarcodeDetector(); } catch (e2) { return null; } }
+    }
+    async function startQrScanner() {
+        const status = document.getElementById('qrScanStatus');
+        const detector = qrDetector();
+        if (!detector) {
+            status.textContent = 'Camera QR scanning is not supported in this browser. Use your phone camera app to scan their badge (it opens the link), upload a badge photo if supported, or paste their code/link below.';
+            return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            status.textContent = 'No camera access here — upload a badge photo or paste their code/link below.';
+            return;
+        }
+        try {
+            qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+        } catch (e) {
+            status.textContent = 'Camera permission was denied or unavailable — upload a badge photo or paste their code/link below.';
+            return;
+        }
+        const video = document.getElementById('qrScannerVideo');
+        video.srcObject = qrStream;
+        video.classList.add('show');
+        document.getElementById('qrScanStartBtn').style.display = 'none';
+        document.getElementById('qrScanStopBtn').style.display = '';
+        status.textContent = 'Scanning… point your camera at their QR badge.';
+        try { await video.play(); } catch (e) {}
+        const tick = async () => {
+            if (!qrStream) return;
+            try {
+                const codes = await detector.detect(video);
+                if (codes && codes.length && codes[0].rawValue) {
+                    if (handleScannedText(codes[0].rawValue)) return;
+                }
+            } catch (e) {}
+            qrScanTimer = setTimeout(tick, 300);
+        };
+        tick();
+    }
+    function stopQrScanner() {
+        if (qrScanTimer) { clearTimeout(qrScanTimer); qrScanTimer = null; }
+        if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
+        const video = document.getElementById('qrScannerVideo');
+        if (video) { video.srcObject = null; video.classList.remove('show'); }
+        const startBtn = document.getElementById('qrScanStartBtn');
+        const stopBtn = document.getElementById('qrScanStopBtn');
+        if (startBtn) startBtn.style.display = '';
+        if (stopBtn) stopBtn.style.display = 'none';
+    }
+    async function decodeQrUpload(input) {
+        const status = document.getElementById('qrScanStatus');
+        const file = input.files && input.files[0];
+        input.value = '';
+        if (!file) return;
+        const detector = qrDetector();
+        if (!detector) {
+            status.textContent = 'Photo QR decoding is not supported in this browser. Scan the badge with your phone camera app instead, or paste their code/link below.';
+            return;
+        }
+        try {
+            const bitmap = await createImageBitmap(file);
+            const codes = await detector.detect(bitmap);
+            if (codes && codes.length && codes[0].rawValue) handleScannedText(codes[0].rawValue);
+            else status.textContent = 'No QR code found in that photo — try a closer, sharper shot of the badge, or paste their code/link below.';
+        } catch (e) {
+            status.textContent = 'Could not read that photo — try another image, or paste their code/link below.';
+        }
+    }
+    // Test hooks (harmless in production)
+    window.__creatorSoulTest = { qrEncodeText, buildCompactProfileCode, parseProfileCode, extractProfileCode, handleScannedText, buildShareLink };
 
     // ---- 2. Shareable result card (canvas, no explicit details) ----
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
@@ -2108,6 +2561,7 @@ Participant 2: _______________________   Time: __________
         const p = currentProfile;
         const arch = archetypeData[p.archetypeKey];
         const W = canvas.width, H = canvas.height;
+        const CX = 452; // text column centre; QR badge occupies the right side
 
         const grad = ctx.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, '#171a21');
@@ -2126,19 +2580,19 @@ Participant 2: _______________________   Time: __________
         ctx.textAlign = 'center';
         ctx.fillStyle = '#c4b5fd';
         ctx.font = '700 30px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-        ctx.fillText('✦  C R E A T O R   S O U L  ✦', W / 2, 108);
+        ctx.fillText('✦  C R E A T O R   S O U L  ✦', CX, 108);
 
         ctx.fillStyle = '#9ca3af';
         ctx.font = '400 27px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-        ctx.fillText(p.handle + ' is', W / 2, 162);
+        ctx.fillText(p.handle + ' is', CX, 162);
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 64px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-        let y = wrapCanvasText(ctx, arch.title, W / 2, 238, W - 220, 72, 2);
+        ctx.font = '800 58px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        let y = wrapCanvasText(ctx, arch.title, CX, 234, 740, 66, 2);
 
         ctx.fillStyle = '#f9a8d4';
-        ctx.font = '600 31px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-        y = wrapCanvasText(ctx, arch.niche, W / 2, y + 14, W - 260, 40, 3);
+        ctx.font = '600 29px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        y = wrapCanvasText(ctx, arch.niche, CX, y + 12, 720, 38, 3);
 
         const allureShort = {
             restraint: 'Quiet Confidence', vulnerability: 'Raw Honesty', wit: 'Sharp Wit & Teasing Tension',
@@ -2151,27 +2605,51 @@ Participant 2: _______________________   Time: __________
                 p.zodiac.sign + ' · ' + p.zodiac.element + ' Energy',
                 p.role.charAt(0).toUpperCase() + p.role.slice(1) + ' Energy'
             ];
-        ctx.font = '600 26px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-        const pillY = Math.max(y + 26, H - 168);
-        const widths = traits.map(t => ctx.measureText(t).width + 44);
-        const totalW = widths.reduce((a, b) => a + b, 0) + (traits.length - 1) * 18;
-        let px = (W - totalW) / 2;
+        let pillFont = 24;
+        ctx.font = '600 ' + pillFont + 'px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        while (traits.reduce((a, t) => a + ctx.measureText(t).width + 40, 0) + (traits.length - 1) * 16 > 756 && pillFont > 16) {
+            pillFont -= 2;
+            ctx.font = '600 ' + pillFont + 'px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        }
+        const pillY = Math.max(y + 24, H - 168);
+        const widths = traits.map(t => ctx.measureText(t).width + 40);
+        const totalW = widths.reduce((a, b) => a + b, 0) + (traits.length - 1) * 16;
+        let px = CX - totalW / 2;
         traits.forEach((t, i) => {
             ctx.fillStyle = 'rgba(139,92,246,0.22)';
             ctx.strokeStyle = 'rgba(139,92,246,0.8)';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(px, pillY - 34, widths[i], 52, 26);
-            else ctx.rect(px, pillY - 34, widths[i], 52);
+            if (ctx.roundRect) ctx.roundRect(px, pillY - 32, widths[i], 50, 25);
+            else ctx.rect(px, pillY - 32, widths[i], 50);
             ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#ede9fe';
             ctx.fillText(t, px + widths[i] / 2, pillY);
-            px += widths[i] + 18;
+            px += widths[i] + 16;
         });
 
         ctx.fillStyle = '#9ca3af';
-        ctx.font = '400 23px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-        ctx.fillText('Discover the psychology behind your desires · Private & browser-only · 18+', W / 2, H - 72);
+        ctx.font = '400 22px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        ctx.fillText('Discover the psychology behind your desires · Private & browser-only · 18+', CX, H - 72);
+
+        // QR badge (right side): encodes the compact share link.
+        try {
+            const qr = qrEncodeText(buildShareLink());
+            const box = 272, qx = W - box - 72, qy = 150;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(qx - 10, qy - 10, box + 20, box + 20, 18);
+            else ctx.rect(qx - 10, qy - 10, box + 20, box + 20);
+            ctx.fill();
+            drawQrModules(ctx, qr, qx, qy, box);
+            ctx.fillStyle = '#f9a8d4';
+            ctx.font = '700 25px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+            ctx.fillText('Scan to compare', qx + box / 2, qy + box + 52);
+            ctx.fillStyle = '#9ca3af';
+            ctx.font = '400 20px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+            ctx.fillText('compatibility + insight', qx + box / 2, qy + box + 82);
+        } catch (e) { /* card still valid without QR */ }
+        drawQrBadge();
     }
 
     function downloadResultCard() {
