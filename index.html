@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Archetype, Kink Compatibility & Negotiation Suite (v3)</title>
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --surface: #181b21;
+            --surface-hover: #21252d;
+            --border: #2d323e;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --accent: #ec4899;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 1.5rem 1rem 3rem;
+        }
+        .container { max-width: 1140px; margin: 0 auto; }
+
+        header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+        h1 { font-size: 2rem; margin-bottom: 0.35rem; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* 5-Step Progress Navigation */
+        .stepper {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.6rem;
+            margin-bottom: 1.75rem;
+        }
+        .step-btn {
+            background: var(--surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.75rem 0.85rem;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .step-btn:hover { background: var(--surface-hover); color: var(--text-main); border-color: #3f4656; }
+        .step-btn.active {
+            background: rgba(139, 92, 246, 0.14);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+        .step-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+        .step-btn.active .step-num { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .step-label { font-weight: 600; font-size: 0.88rem; display: block; line-height: 1.2; }
+        .step-sub { font-size: 0.74rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards & Grids */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.25rem; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.4rem;
+            margin-bottom: 1.25rem;
+        }
+        .card h2 { font-size: 1.22rem; margin-bottom: 0.55rem; color: #fff; }
+        .card h3 { font-size: 1.02rem; margin: 0.85rem 0 0.45rem; color: var(--primary); }
+        .badge {
+            display: inline-block;
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.6rem;
+        }
+        .badge-primary { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+        .badge-accent { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
+        .badge-success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .badge-warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+        /* Form Inputs & Sliders */
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+        input[type="text"], input[type="number"], select, textarea {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.6rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            width: 100%;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+        /* Radio Pill Groups */
+        .pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .pill-option { cursor: pointer; }
+        .pill-option input { display: none; }
+        .pill-option span {
+            display: inline-block;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 0.48rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            transition: all 0.18s;
+        }
+        .pill-option:hover span { border-color: var(--primary); color: var(--text-main); }
+        .pill-option input:checked + span {
+            background: rgba(139, 92, 246, 0.22);
+            border-color: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Kink Interest Spectrum Table */
+        .kink-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.65rem 0.75rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 0.55rem;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .kink-label { font-weight: 600; font-size: 0.9rem; flex: 1; min-width: 200px; }
+        .kink-sub { font-size: 0.78rem; color: var(--text-muted); display: block; font-weight: 400; }
+        .kink-levels { display: flex; gap: 0.35rem; }
+        .kink-levels label { cursor: pointer; margin: 0; }
+        .kink-levels input { display: none; }
+        .kink-levels span {
+            display: inline-block;
+            padding: 0.32rem 0.62rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+        .kink-levels input[value="0"]:checked + span { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); color: #fca5a5; }
+        .kink-levels input[value="1"]:checked + span { background: rgba(156, 163, 175, 0.2); border-color: #9ca3af; color: #f3f4f6; }
+        .kink-levels input[value="2"]:checked + span { background: rgba(245, 158, 11, 0.22); border-color: var(--warning); color: #fcd34d; }
+        .kink-levels input[value="3"]:checked + span { background: rgba(139, 92, 246, 0.28); border-color: var(--primary); color: #ddd6fe; }
+        .kink-levels input[value="4"]:checked + span { background: rgba(236, 72, 153, 0.28); border-color: var(--accent); color: #fbcfe8; }
+
+        /* Lists & Tiers */
+        ul.styled-list { list-style: none; }
+        ul.styled-list li {
+            padding: 0.45rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.92rem;
+        }
+        ul.styled-list li:last-child { border-bottom: none; }
+        ul.styled-list li::before { content: "→"; color: var(--accent); font-weight: bold; }
+        .tier-price { font-size: 1.65rem; font-weight: 800; color: #fff; margin: 0.35rem 0; }
+        .tier-price span { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+
+        /* Compatibility & Code Boxes */
+        .code-box {
+            background: var(--bg-dark);
+            border: 1px dashed var(--primary);
+            border-radius: 8px;
+            padding: 0.85rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            word-break: break-all;
+            color: #c4b5fd;
+            margin: 0.65rem 0;
+        }
+        .match-meter {
+            background: var(--bg-dark);
+            border-radius: 999px;
+            height: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin: 0.6rem 0;
+        }
+        .match-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.4s ease;
+        }
+        .tag-pill {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin: 0.2rem;
+            font-weight: 600;
+        }
+        .tag-match { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--success); color: #6ee7b7; }
+        .tag-clash { background: rgba(239, 68, 68, 0.18); border: 1px solid var(--danger); color: #fca5a5; }
+        .tag-explore { background: rgba(245, 158, 11, 0.18); border: 1px solid var(--warning); color: #fcd34d; }
+
+        /* Checkbox Grid for Negotiation */
+        .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.55rem; }
+        .checkbox-item {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .checkbox-item input[type="checkbox"] { accent-color: var(--primary); width: 15px; height: 15px; }
+
+        .output-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.1rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84rem;
+            white-space: pre-wrap;
+            color: #e5e7eb;
+            min-height: 280px;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+
+        /* Footer Bar & Buttons */
+        .step-footer {
+            margin-top: 1.5rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0.78rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .btn:hover { background: var(--primary-hover); }
+        .btn-cta {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            padding: 0.85rem 1.7rem;
+            font-size: 0.96rem;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+        }
+        .btn-cta:hover { opacity: 0.93; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { background: var(--surface-hover); }
+
+        @media (max-width: 900px) {
+            .stepper { grid-template-columns: 1fr 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 540px) {
+            .stepper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.75rem;">
+            <span>🔒 100% Client-Side &amp; Private — Zero Servers, Zero Tracking, Zero Downloads Required</span>
+        </div>
+        <h1>Creator Archetype, Kink Compatibility & Negotiation Suite</h1>
+        <p class="subtitle">Personality & Birthday Profiler → Ideal Creator Niche & Style → Partner Compatibility Matcher → Edge-Play Protocol</p>
+    </header>
+
+    <!-- 5-Step Guided Stepper -->
+    <nav class="stepper" aria-label="Suite Steps">
+        <button class="step-btn active" id="nav-step-1" onclick="goToStep(1)">
+            <span class="step-num">1</span>
+            <div>
+                <span class="step-label">Personality & Kinks</span>
+                <span class="step-sub">Birthday, vibe & kink spectrum</span>
+            </div>
+        </button>
+        <button class="step-btn" id="nav-step-2" onclick="goToStep(2)">
+            <span class="step-num">2</span>
+            <div>
+                <span class="step-label">Your Creator Results</span>
+                <span class="step-sub">Best archetype, niche & rig</span>
+            </div>
+        </button>
+        <button class="step-btn" id="nav-step-3" onclick="goToStep(3)">
+            <span class="step-num">3</span>
+            <div>
+                <span class="step-label">Partner Match</span>
+                <span class="step-sub">Compare & check compatibility</span>
+            </div>
+        </button>
+        <button class="step-btn" id="nav-step-4" onclick="goToStep(4)">
+            <span class="step-num">4</span>
+            <div>
+                <span class="step-label">Monetization Tiers</span>
+                <span class="step-sub">Tailored pricing funnel</span>
+            </div>
+        </button>
+        <button class="step-btn" id="nav-step-5" onclick="goToStep(5)">
+            <span class="step-num">5</span>
+            <div>
+                <span class="step-label">Edge & Aftercare</span>
+                <span class="step-sub">Hard-limit builder & .TXT</span>
+            </div>
+        </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- STEP 1: PERSONALITY, BIRTHDAY & KINK SPECTRUM QUIZ                  -->
+    <!-- =================================================================== -->
+    <section id="step-1" class="tab-content active">
+        <div class="grid-2">
+            <!-- Left Column: Identity, Birthday & Creator Temperament -->
+            <div class="card">
+                <span class="badge badge-primary">Part A: Identity & Personality</span>
+                <h2>Birthdate & Core Creator Temperament</h2>
+
+                <div class="form-group">
+                    <label>Your Name / Creator Handle</label>
+                    <input type="text" id="userHandle" placeholder="e.g., @Swizzle or Alex" value="Creator">
+                </div>
+
+                <div class="form-group">
+                    <label>Birthday (Month / Day / Year — used for Zodiac & Compatibility)</label>
+                    <div class="form-row" style="grid-template-columns: 1.4fr 1fr 1.2fr; margin-bottom: 0;">
+                        <select id="birthMonth">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4" selected>April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        <input type="number" id="birthDay" min="1" max="31" value="18" placeholder="Day">
+                        <input type="number" id="birthYear" min="1940" max="2008" value="1983" placeholder="Year">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>1. Primary Power / Relational Dynamic</label>
+                    <div class="pill-group">
+                        <label class="pill-option"><input type="radio" name="q_role" value="dominant" checked><span>Dominant / Top / Rigger</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="submissive"><span>Submissive / Bottom / Rope Bunny</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="switch"><span>Switch / Vers / Fluid</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="brat"><span>Brat / Brat Tamer</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="primal"><span>Primal Hunter / Prey</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>2. On-Camera Comfort & Privacy Style</label>
+                    <div class="pill-group">
+                        <label class="pill-option"><input type="radio" name="q_camera" value="cinematic" checked><span>Curated / Moody / Artistic Angles</span></label>
+                        <label class="pill-option"><input type="radio" name="q_camera" value="live"><span>High-Energy / Live Chat / Spontaneous</span></label>
+                        <label class="pill-option"><input type="radio" name="q_camera" value="pov"><span>Faceless / Voice-First / Close POV</span></label>
+                        <label class="pill-option"><input type="radio" name="q_camera" value="educational"><span>Instructional / Gear & Technique Focus</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>3. How Do You Recharge After High-Intensity Scenes?</label>
+                    <div class="pill-group">
+                        <label class="pill-option"><input type="radio" name="q_recharge" value="quiet" checked><span>Quiet solitude, blankets & music</span></label>
+                        <label class="pill-option"><input type="radio" name="q_recharge" value="cuddles"><span>Physical closeness & verbal praise</span></label>
+                        <label class="pill-option"><input type="radio" name="q_recharge" value="debrief"><span>Analytical debrief & reviewing footage</span></label>
+                        <label class="pill-option"><input type="radio" name="q_recharge" value="banter"><span>Laughing, snacks & playful banter</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>4. Pacing & Psychological Style</label>
+                    <div class="pill-group">
+                        <label class="pill-option"><input type="radio" name="q_pace" value="ritual" checked><span>Slow-burn ritual & aesthetic control</span></label>
+                        <label class="pill-option"><input type="radio" name="q_pace" value="chaos"><span>Fast escalation, dares & gamification</span></label>
+                        <label class="pill-option"><input type="radio" name="q_pace" value="intimate"><span>Whispered tension & emotional immersion</span></label>
+                        <label class="pill-option"><input type="radio" name="q_pace" value="technical"><span>Precision, endurance & calculated edge</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Comprehensive Kink Interest Spectrum -->
+            <div class="card">
+                <span class="badge badge-accent">Part B: Full Kink Interest Matrix</span>
+                <h2>Rate Your Interest Across Core & Edge Kinks</h2>
+                <p style="color: var(--text-muted); font-size: 0.84rem; margin-bottom: 0.9rem;">
+                    <strong>Hard No</strong> = Auto-added to Hard Limits | <strong>Soft/Curious</strong> = Negotiable | <strong>Into It / Core</strong> = Shapes your ideal niche & partner match.
+                </p>
+
+                <div id="kinkMatrixContainer">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <div class="step-footer">
+            <span style="color: var(--text-muted); font-size: 0.88rem;">Complete your profile & kink ratings to generate your personalized Creator Archetype & Match Code.</span>
+            <button class="btn btn-cta" onclick="calculateAndGoToResults()">
+                Calculate My Creator Results & Niche →
+            </button>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 2: PERSONALIZED CREATOR ARCHETYPE & NICHE RESULTS              -->
+    <!-- =================================================================== -->
+    <section id="step-2" class="tab-content">
+        <div class="card" style="border-color: var(--primary); background: linear-gradient(135deg, rgba(139,92,246,0.14), rgba(236,72,153,0.08));">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <span class="badge badge-primary" id="resZodiacBadge">Zodiac & Element</span>
+                    <h2 id="resArchetypeTitle" style="font-size: 1.7rem; margin-bottom: 0.35rem;">Your Ideal Creator Archetype</h2>
+                    <p id="resArchetypeSummary" style="color: #e5e7eb; max-width: 780px; font-size: 0.98rem;"></p>
+                </div>
+                <div style="background: var(--bg-dark); padding: 0.9rem 1.1rem; border-radius: 10px; border: 1px solid var(--border); min-width: 240px;">
+                    <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Most Comfortable Niche & Style</div>
+                    <div id="resComfortableNiche" style="font-size: 1.05rem; font-weight: 700; color: #f9a8d4; margin-top: 0.2rem;"></div>
+                    <div id="resRoleSummary" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <span class="badge badge-accent">Tailored Content Blueprint</span>
+                <h2>Best Content Formats & Series For Your Personality</h2>
+                <ul class="styled-list" id="resContentIdeas"></ul>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-primary">Comfort-First Production Rig</span>
+                <h2>Recommended Filming & Audio Setup</h2>
+                <ul class="styled-list" id="resFilmingSetup"></ul>
+            </div>
+        </div>
+
+        <!-- Shareable Profile Code Card -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                <div>
+                    <span class="badge badge-success">Shareable Result Code</span>
+                    <h2 style="margin-bottom: 0.2rem;">Your Creator & Kink Profile Code</h2>
+                    <p style="color: var(--text-muted); font-size: 0.88rem;">Copy this code to compare compatibility with a partner or co-creator in Step 3.</p>
+                </div>
+                <button class="btn btn-outline" id="copyProfileCodeBtn" onclick="copyProfileCode()">Copy My Profile Code</button>
+            </div>
+            <div class="code-box" id="myProfileCodeBox"></div>
+        </div>
+
+        <div class="step-footer">
+            <button class="btn btn-outline" onclick="goToStep(1)">← Edit Personality & Kinks</button>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="btn btn-outline" onclick="goToStep(4)">Skip to Monetization Tiers →</button>
+                <button class="btn btn-cta" onclick="goToStep(3)">Compare Results With Someone Else →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 3: PARTNER / CO-CREATOR COMPATIBILITY MATCHER                  -->
+    <!-- =================================================================== -->
+    <section id="step-3" class="tab-content">
+        <div class="grid-2">
+            <!-- Input Partner Code or Quick-Enter Partner Profile -->
+            <div class="card">
+                <span class="badge badge-accent">Partner Comparison Input</span>
+                <h2>Compare With a Partner or Co-Creator</h2>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
+                    Paste someone else's <strong>Profile Code</strong> below—or enter their birthday, role, and top kinks directly to run a live compatibility check.
+                </p>
+
+                <div class="form-group">
+                    <label>Option A: Paste Partner's Profile Code</label>
+                    <textarea id="partnerCodeInput" rows="3" placeholder="Paste partner's JSON/Base64 profile code here..." oninput="loadPartnerFromCode()"></textarea>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 1.1rem 0;">
+                <div style="font-size: 0.85rem; font-weight: 700; color: #c4b5fd; margin-bottom: 0.75rem;">Option B: Or Enter Partner Details Manually</div>
+
+                <div class="form-row">
+                    <div>
+                        <label style="font-size: 0.84rem;">Partner Name / Handle</label>
+                        <input type="text" id="partnerHandle" value="@Partner" oninput="runCompatibilityMatch()">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.84rem;">Partner Dynamic / Role</label>
+                        <select id="partnerRole" onchange="runCompatibilityMatch()">
+                            <option value="submissive" selected>Submissive / Bottom / Rope Bunny</option>
+                            <option value="dominant">Dominant / Top / Rigger</option>
+                            <option value="switch">Switch / Vers / Fluid</option>
+                            <option value="brat">Brat / Brat Tamer</option>
+                            <option value="primal">Primal Hunter / Prey</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-size: 0.84rem;">Partner Birthday (Month / Day / Year)</label>
+                    <div class="form-row" style="grid-template-columns: 1.4fr 1fr 1.2fr; margin-bottom: 0;">
+                        <select id="partnerMonth" onchange="runCompatibilityMatch()">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8" selected>August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        <input type="number" id="partnerDay" min="1" max="31" value="22" onchange="runCompatibilityMatch()">
+                        <input type="number" id="partnerYear" min="1940" max="2008" value="1986" onchange="runCompatibilityMatch()">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label style="font-size: 0.84rem;">Partner Core Kinks (Check their favorites)</label>
+                    <div class="checkbox-grid" id="partnerQuickKinks">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Compatibility Results -->
+            <div class="card">
+                <span class="badge badge-success">Compatibility Breakdown</span>
+                <h2 id="matchHeaderTitle">Compatibility Analysis</h2>
+                
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.5rem;">
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Overall Chemistry & Scene Score</span>
+                    <span id="matchScoreText" style="font-size: 1.8rem; font-weight: 800; color: #fff;">0%</span>
+                </div>
+                <div class="match-meter"><div class="match-fill" id="matchMeterFill" style="width: 0%;"></div></div>
+                <p id="matchVerdictText" style="font-size: 0.92rem; color: #e5e7eb; margin-bottom: 1rem;"></p>
+
+                <h3>1. Role & Zodiac / Age Synergy</h3>
+                <p id="matchAstroRoleText" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.85rem;"></p>
+
+                <h3>2. Shared High-Chemistry Kinks</h3>
+                <div id="sharedKinksBox" style="margin-bottom: 0.85rem;"></div>
+
+                <h3>3. Hard-Limit Conflicts & Caution Zones</h3>
+                <div id="conflictKinksBox" style="margin-bottom: 0.85rem;"></div>
+
+                <h3>4. Best Co-Creation / Scene Concept Together</h3>
+                <p id="collabConceptText" style="font-size: 0.88rem; color: #e5e7eb; background: var(--bg-dark); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);"></p>
+            </div>
+        </div>
+
+        <div class="step-footer">
+            <button class="btn btn-outline" onclick="goToStep(2)">← Back to Your Creator Results</button>
+            <button class="btn btn-cta" onclick="goToStep(4)">Continue to Monetization Tiers →</button>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 4: MONETIZATION TIERS                                          -->
+    <!-- =================================================================== -->
+    <section id="step-4" class="tab-content">
+        <div class="card">
+            <span class="badge badge-accent">Step 4: Revenue Architecture</span>
+            <h2 id="tierHeaderTitle">Monetization Funnel</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Pricing tiers calibrated to your generated Creator Archetype, comfort boundaries, and kink niche.</p>
+        </div>
+
+        <div id="tiersGrid" class="grid-3"></div>
+
+        <div class="step-footer">
+            <button class="btn btn-outline" onclick="goToStep(3)">← Back to Partner Compatibility</button>
+            <button class="btn btn-cta" onclick="goToStep(5)">Continue to Hard-Limit & Aftercare Builder →</button>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STEP 5: HARD-LIMIT & AFTERCARE NEGOTIATION BUILDER                  -->
+    <!-- =================================================================== -->
+    <section id="step-5" class="tab-content">
+        <div class="card" style="border-left: 4px solid var(--warning); background: rgba(245, 158, 11, 0.08);">
+            <strong style="color: #fcd34d;">Auto-Populated From Your Quiz:</strong>
+            <span style="font-size: 0.9rem; color: #e5e7eb;">Any kink you rated <strong>"Hard No"</strong> in Step 1 is automatically pre-loaded into your Hard Limits below, and your preferred aftercare style is pre-selected.</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Scene & Boundary Parameters</h2>
+                
+                <div class="form-group">
+                    <label>Participant / Collaborator Handle(s) & Scene Date</label>
+                    <input type="text" id="sceneMeta" placeholder="e.g., @Creator & @Partner — Dec 29, 2026" oninput="generateProtocol()">
+                </div>
+
+                <div class="form-group">
+                    <label>1. Extreme / Edge Play Elements Included</label>
+                    <div class="checkbox-grid" id="edgeItems">
+                        <label class="checkbox-item"><input type="checkbox" value="Breath / Choking / Airway Restriction" onchange="generateProtocol()"> Breath / Airway Control</label>
+                        <label class="checkbox-item"><input type="checkbox" value="Heavy Impact / Marks / Bruising" onchange="generateProtocol()"> Heavy Impact / Marks</label>
+                        <label class="checkbox-item"><input type="checkbox" value="Suspension / Complex Rigging" onchange="generateProtocol()"> Suspension / Rigging</label>
+                        <label class="checkbox-item"><input type="checkbox" value="Sensory Deprivation (Hoods/Blindfolds/Earplugs)" onchange="generateProtocol()"> Sensory Deprivation</label>
+                        <label class="checkbox-item"><input type="checkbox" value="Electro / Temperature / Wax Play" onchange="generateProtocol()"> Electro / Temp / Wax</label>
+                        <label class="checkbox-item"><input type="checkbox" value="Intense Psychological / Humiliation / CNC" onchange="generateProtocol()"> Psychological / CNC</label>
+                        <label class="checkbox-item"><input type="checkbox" value="Predicament / Endurance Bondage" onchange="generateProtocol()"> Predicament / Endurance</label>
+                        <label class="checkbox-item"><input type="checkbox" value="Fluid / Messy / Wet Play" onchange="generateProtocol()"> Fluid / Messy Play</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>2. Hard Limits (Absolute Non-Negotiables — Auto-Synced + Custom)</label>
+                    <textarea id="hardLimits" rows="3" oninput="generateProtocol()"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>3. Safewords & Non-Verbal Signals</label>
+                    <input type="text" id="safewords" value="Verbal: RED (Full Stop) / YELLOW (Slow/Check-in) | Non-Verbal: 3 rapid taps on floor/body or dropping held object" oninput="generateProtocol()">
+                </div>
+
+                <div class="form-group">
+                    <label>4. Health, Medical & Filming Safety Checks</label>
+                    <textarea id="safetyNotes" rows="2" placeholder="e.g., EMT shears within arm's reach; circulation check every 3 mins; raw footage review before upload..." oninput="generateProtocol()"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>5. Required Aftercare Protocol</label>
+                    <div class="checkbox-grid" id="aftercareItems">
+                        <label class="checkbox-item"><input type="checkbox" id="ac_blanket" value="Immediate Warm Blanket & Hydration/Electrolytes" checked onchange="generateProtocol()"> Blanket & Electrolytes</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_quiet" value="15-Min Quiet Decompression (No Cameras/Phones)" checked onchange="generateProtocol()"> 15-Min Camera-Free Quiet</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_firstaid" value="Physical Check-In & First Aid / Arnica / Ice" checked onchange="generateProtocol()"> Physical & First-Aid Check</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_snack" value="High-Protein / Sugar Recovery Snack" onchange="generateProtocol()"> Recovery Snack / Meal</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_verbal" value="Verbal Affirmation & Emotional Grounding" onchange="generateProtocol()"> Verbal Grounding</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_drop" value="24-Hour & 72-Hour Sub-Drop Follow-Up Text" checked onchange="generateProtocol()"> 24h / 72h Drop Check-in</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; gap: 0.5rem; flex-wrap: wrap;">
+                    <h2 style="margin-bottom: 0;">Live Agreement Sheet</h2>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-outline" id="copyBtn" onclick="copyProtocol()">Copy Text</button>
+                        <button class="btn btn-cta" onclick="downloadProtocolTxt()">Download .TXT</button>
+                    </div>
+                </div>
+                <div id="protocolOutput" class="output-box" style="flex-grow: 1;"></div>
+            </div>
+        </div>
+
+        <div class="step-footer">
+            <button class="btn btn-outline" onclick="goToStep(4)">← Back to Monetization Tiers</button>
+            <button class="btn btn-outline" onclick="goToStep(1)">↺ Return to Step 1 (Quiz)</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    // 1. Kink Spectrum Items (Core + Edge)
+    const kinkCatalog = [
+        { id: "bondage", name: "Bondage & Rope Rigging", desc: "Shibari, cuffs, leather restraints, predicament ties", edge: true, defaultVal: 3 },
+        { id: "impact", name: "Impact Play (Spanking / Flogging / Paddles)", desc: "Thuddy or stingy impact, marking, rhythmic warm-ups", edge: true, defaultVal: 3 },
+        { id: "sensory", name: "Sensory Deprivation & Control", desc: "Blindfolds, hoods, noise-canceling headphones, ice/wax", edge: true, defaultVal: 4 },
+        { id: "breath", name: "Breath Play / Choking / Airway Edge", desc: "High-risk edge play requiring strict non-verbal signals", edge: true, defaultVal: 2 },
+        { id: "psych", name: "Psychological Dominance / Praise & Degradation", desc: "Mindgames, verbal humiliation, strict protocol, worship", edge: false, defaultVal: 4 },
+        { id: "cnc", name: "CNC / Primal Chase & Restraint", desc: "Consensual non-consent scenes, primal wrestling & capture", edge: true, defaultVal: 2 },
+        { id: "electro", name: "Electro / Violet Wand / Temp Play", desc: "E-stim, nerve stimulation, hot wax, cryo/ice play", edge: true, defaultVal: 2 },
+        { id: "service", name: "Service / Protocol / Domestic Training", desc: "Tasks, posture training, rituals, collar/leash dynamics", edge: false, defaultVal: 3 },
+        { id: "exhibition", name: "Exhibitionism / Voyeurism / Live Control", desc: "Being watched, tip-controlled toys, public-edge thrills", edge: false, defaultVal: 3 },
+        { id: "petplay", name: "Pet Play / Kitten / Pup / Pony Dynamics", desc: "Headspace immersion, gear, non-verbal vocalizations", edge: false, defaultVal: 1 },
+        { id: "orgasm", name: "Orgasm Control / Edging / Denial", desc: "Forced orgasm, ruined climax, chastity & endurance", edge: false, defaultVal: 4 },
+        { id: "suspension", name: "Partial / Full Suspension Rigging", desc: "Load-bearing hardpoints, circulation monitoring, safety shears", edge: true, defaultVal: 1 }
+    ];
+
+    // 2. Archetype Blueprints
+    const archetypeData = {
+        "dark-architect": {
+            title: "The Dark Aesthetic Architect",
+            niche: "Cinematic Alt-BDSM, Ritual Bondage & High-Contrast Visuals",
+            summary: "Your personality blends deliberate control, visual storytelling, and structured ritual. You thrive best when you control lighting, pacing, and mood—turning scenes into high-art cinema rather than rushed clips.",
+            contentIdeas: [
+                "<strong>The 'Before & After' Ritual Series:</strong> High-contrast monochrome setup showing meticulous preparation, gear layout, and post-scene decompression.",
+                "<strong>Shadow & Silhouette Studies:</strong> 4K 60fps slow-motion sequences using single-source rim lighting to highlight form, tension, and restraint.",
+                "<strong>Themed Mini-Episodes (3-Part Arcs):</strong> Story-driven 12-minute features with custom sound design, released weekly to drive retention.",
+                "<strong>Director's Cut Commentary Track:</strong> Picture-in-picture breakdown discussing lighting, scene psychology, and boundary negotiation."
+            ],
+            filmingSetup: [
+                "<strong>Primary Camera:</strong> Full-frame mirrorless (Sony A7S III / FX3) with 35mm f/1.4 prime lens for shallow depth of field.",
+                "<strong>Lighting Rig:</strong> 2x Bi-color COB LED lights (Amaran 200x) with softboxes + 1x RGB tube light for moody rim separation.",
+                "<strong>Audio Chain:</strong> Shotgun mic on boom arm just out of frame + hidden lavalier recorder for crisp breath/ambient detail.",
+                "<strong>Framing & Rigging:</strong> Overhead C-stand rig for top-down symmetry shots + heavy-duty fluid head tripod."
+            ],
+            tiers: [
+                { name: "Tier 1: The Gallery Pass", price: "$12", period: "/ month", badge: "Core Feed", perks: ["Weekly 4K photo sets & cinematic teasers", "Behind-the-scenes lighting & set breakdowns", "Community polls for upcoming aesthetic themes", "Standard DM priority"] },
+                { name: "Tier 2: The Director's Vault", price: "$35", period: "/ month", badge: "Most Popular", perks: ["Full-length unedited 10–20 min 4K episodes", "Director's commentary & raw audio tracks", "Monthly Q&A livestream & set walkthrough", "20% discount on custom commissions"] },
+                { name: "Tier 3: Executive Patron", price: "$120+", period: "/ custom", badge: "High-Ticket", perks: ["Bespoke 5–8 min scripted custom video", "Personalized wardrobe, lighting & pacing selection", "Signed physical Polaroid / print from set", "Direct 1-on-1 pre-production consultation"] }
+            ]
+        },
+        "interactive-brat": {
+            title: "The Interactive Chaos Director",
+            niche: "Live Gamified Control, Brat/Primal Challenges & Tip-Driven Endurance",
+            summary: "You are quick-witted, spontaneous, and energized by real-time feedback. Rather than rigid scripts, your most comfortable style uses live audience polls, tip-activated mechanics, and playful power struggles.",
+            contentIdeas: [
+                "<strong>Wheel of Escalation Livestreams:</strong> Audience tips spin a physical or digital wheel dictating intensity, timer extensions, or new props.",
+                "<strong>Endurance Timer Challenges:</strong> Viewer-funded countdowns where specific tip milestones add minutes or lock in stricter parameters.",
+                "<strong>'Chat Controls the Script' Sessions:</strong> Live polls every 5 minutes deciding between two escalating paths.",
+                "<strong>Highlight Vault & Meltdown Compilations:</strong> Tightly edited 8-minute supercuts of the best live reactions sold as PPV bundles."
+            ],
+            filmingSetup: [
+                "<strong>Multi-Cam Stream Rig:</strong> Dual-camera setup (wide room view + close-up reaction cam) routed through an ATEM Mini Pro switcher.",
+                "<strong>Interactive Overlay & Triggers:</strong> OBS Studio integrated with tip-vibe APIs, live countdown widgets, and automated sound alerts.",
+                "<strong>Lighting Setup:</strong> Dual diffused key lights + DMX-controlled RGB backlights that flash on big tips.",
+                "<strong>Audio:</strong> Cardioid condenser mic on a low-profile boom arm with noise-gate filter to prevent clipping."
+            ],
+            tiers: [
+                { name: "Tier 1: Chaos Club", price: "$10", period: "/ month", badge: "Entry", perks: ["Access to stream VOD archive & highlight clips", "Voting rights on weekly stream challenge themes", "Custom chat badge & Discord role", "Weekly photo drops"] },
+                { name: "Tier 2: Control Room VIP", price: "$30", period: "/ month", badge: "Best Value", perks: ["Full uncut multi-angle stream recordings", "Free spin on the monthly VIP wheel", "Pre-stream private warm-up broadcast access", "Priority request queue during live shows"] },
+                { name: "Tier 3: Game Master", price: "$150+", period: "/ session", badge: "Interactive", perks: ["15-minute private 1-on-1 interactive control session", "Custom rule-set or endurance challenge design", "Dedicated shoutout & custom recorded aftermath clip", "Direct private messaging line"] }
+            ]
+        },
+        "sensual-storyteller": {
+            title: "The Intimate Audio/Visual Storyteller",
+            niche: "Faceless/POV Immersion, Binaural ASMR & Psychological Praise/Degradation",
+            summary: "You excel at vocal tone, emotional atmosphere, and close-up sensory intimacy. You don't need loud theatrics—your strongest niche leverages binaural audio, eye-level POV, and slow psychological tension.",
+            contentIdeas: [
+                "<strong>Binaural Whisper & Boundary Check-Ins:</strong> Close-mic ASMR roleplays focusing on tension, praise/degradation, and guided breath.",
+                "<strong>First-Person POV Immersion:</strong> Eye-level camera work creating an intimate, unhurried 1-on-1 atmosphere.",
+                "<strong>Late-Night Audio Diaries:</strong> Audio-only 15-minute lossless WAV/MP3 tracks designed for headphones.",
+                "<strong>Textural Close-Ups:</strong> Macro lens focus on skin, fabric, leather, and subtle physical reactions."
+            ],
+            filmingSetup: [
+                "<strong>Binaural Audio Core:</strong> 3Dio FS XLR or dual matched small-diaphragm condensers positioned at ear width for 3D spatial sound.",
+                "<strong>Camera & Lens:</strong> Mirrorless body with 24mm f/1.4 lens on a weighted table tripod for natural eye-level POV.",
+                "<strong>Warm Practical Lighting:</strong> Warm tungsten Edison bulbs (2700K) + soft lantern diffuser for flattering skin tones.",
+                "<strong>Acoustic Treatment:</strong> Heavy blackout curtains and acoustic panels off-camera to eliminate room echo."
+            ],
+            tiers: [
+                { name: "Tier 1: The Whisper Room", price: "$15", period: "/ month", badge: "Audio + Photo", perks: ["Weekly binaural audio tracks (downloadable)", "Intimate photo sets & personal journal notes", "Early access to new POV releases", "Monthly listener request poll"] },
+                { name: "Tier 2: Inner Circle POV", price: "$40", period: "/ month", badge: "Full Immersion", perks: ["Full-length 4K binaural POV videos (no PPV paywalls)", "Extended unedited ASMR & aftercare tracks", "Bi-weekly private voice-note updates", "15% off custom audio/video scripts"] },
+                { name: "Tier 3: Bespoke Muse", price: "$100+", period: "/ custom", badge: "Personalized", perks: ["Custom 5-minute binaural audio or POV video using your name/scenario", "Pre-scene script & tone alignment check", "High-bitrate lossless audio file included", "48-hour priority turnaround"] }
+            ]
+        },
+        "technical-rigger": {
+            title: "The Technical Craft & Edge Specialist",
+            niche: "Skill-Driven Rigging, Impact Precision, Safety Tutorials & Documentary Edge Logs",
+            summary: "Your analytical, detail-oriented mindset makes technical execution your superpower. Audiences trust you for authentic skill, transparent consent negotiation, and high-intensity edge play done right.",
+            contentIdeas: [
+                "<strong>Full Scene Breakdown (Negotiation → Execution → Aftercare):</strong> Documentary-style release showing real pre-scene checklists and post-scene care.",
+                "<strong>Gear & Rigging Tutorials:</strong> Step-by-step instructional videos on tension, hardware load ratings, and safe placement.",
+                "<strong>Edge Play Endurance Logs:</strong> Timestamped multi-angle documentation of high-intensity scenes with physiological safety notes.",
+                "<strong>Gear Reviews & Load-Testing:</strong> Honest stress-tests of cuffs, ropes, paddles, and specialty equipment."
+            ],
+            filmingSetup: [
+                "<strong>Multi-Angle Rig:</strong> 1x wide tripod cam (full body/rig geometry) + 1x handheld/gimbal cam for knot/impact detail.",
+                "<strong>Crisp Daylight Lighting:</strong> 5600K daylight-balanced LED panels with high CRI (96+) for clear visibility of skin color/circulation.",
+                "<strong>Audio:</strong> Dual wireless lavaliers (one on each participant) so verbal check-ins and safewords are 100% audible.",
+                "<strong>Safety On-Set Kit:</strong> Visible quick-release carabiners, EMT shears, pulse oximeter, and first-aid station."
+            ],
+            tiers: [
+                { name: "Tier 1: The Workshop", price: "$18", period: "/ month", badge: "Learn & Watch", perks: ["Access to gear reviews, safety guides & edited clips", "Downloadable negotiation & rigging diagrams", "Community Q&A forum access", "Behind-the-scenes prep logs"] },
+                { name: "Tier 2: Full Lab Archive", price: "$45", period: "/ month", badge: "Uncut & Educational", perks: ["Full uncut scenes including pre-scene negotiation & aftercare", "Step-by-step technical tutorials & multi-angle views", "Monthly live workshop & Q&A", "Discounted 1-on-1 coaching/consults"] },
+                { name: "Tier 3: Private Consult / Custom", price: "$180+", period: "/ project", badge: "Pro Tier", perks: ["Custom technical demonstration or edge-play commission", "1-on-1 virtual rigging/safety setup review", "Full raw multi-angle download option", "Custom negotiation template review"] }
+            ]
+        }
+    };
+
+    let currentProfile = null;
+
+    // Build Kink Matrix & Partner Quick-Kinks on load
+    function initForms() {
+        const levels = [
+            { val: 0, label: "Hard No" },
+            { val: 1, label: "Soft / Maybe" },
+            { val: 2, label: "Curious" },
+            { val: 3, label: "Into It" },
+            { val: 4, label: "Core Kink" }
+        ];
+
+        const matrixHTML = kinkCatalog.map(k => `
+            <div class="kink-row">
+                <div class="kink-label">
+                    ${k.name}
+                    <span class="kink-sub">${k.desc}</span>
+                </div>
+                <div class="kink-levels">
+                    ${levels.map(l => `
+                        <label>
+                            <input type="radio" name="kink_${k.id}" value="${l.val}" ${l.val === k.defaultVal ? 'checked' : ''}>
+                            <span>${l.label}</span>
+                        </label>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('kinkMatrixContainer').innerHTML = matrixHTML;
+
+        const partnerQuickHTML = kinkCatalog.slice(0, 8).map(k => `
+            <label class="checkbox-item">
+                <input type="checkbox" class="partner-kink-cb" value="${k.id}" ${['bondage','impact','sensory','psych','orgasm'].includes(k.id) ? 'checked' : ''} onchange="runCompatibilityMatch()">
+                ${k.name.split('(')[0].trim()}
+            </label>
+        `).join('');
+        document.getElementById('partnerQuickKinks').innerHTML = partnerQuickHTML;
+    }
+
+    function getZodiac(month, day) {
+        const m = parseInt(month, 10);
+        const d = parseInt(day, 10);
+        if ((m == 3 && d >= 21) || (m == 4 && d <= 19)) return { sign: "Aries", element: "Fire", trait: "Bold, pioneering & high-voltage intensity" };
+        if ((m == 4 && d >= 20) || (m == 5 && d <= 20)) return { sign: "Taurus", element: "Earth", trait: "Sensual, tactile, patient & endurance-focused" };
+        if ((m == 5 && d >= 21) || (m == 6 && d <= 20)) return { sign: "Gemini", element: "Air", trait: "Playful, verbal, witty & dual-natured" };
+        if ((m == 6 && d >= 21) || (m == 7 && d <= 22)) return { sign: "Cancer", element: "Water", trait: "Intuitive, protective, deeply emotional & aftercare-rich" };
+        if ((m == 7 && d >= 23) || (m == 8 && d <= 22)) return { sign: "Leo", element: "Fire", trait: "Commanding, theatrical, confident & magnetic" };
+        if ((m == 8 && d >= 23) || (m == 9 && d <= 22)) return { sign: "Virgo", element: "Earth", trait: "Precision-driven, observant, service & craft-oriented" };
+        if ((m == 9 && d >= 23) || (m == 10 && d <= 22)) return { sign: "Libra", element: "Air", trait: "Aesthetic, balanced, seductive & visually curated" };
+        if ((m == 10 && d >= 23) || (m == 11 && d <= 21)) return { sign: "Scorpio", element: "Water", trait: "Magnetic, psychological, taboo-embracing & transformative" };
+        if ((m == 11 && d >= 22) || (m == 12 && d <= 21)) return { sign: "Sagittarius", element: "Fire", trait: "Adventurous, boundary-pushing, candid & uninhibited" };
+        if ((m == 12 && d >= 22) || (m == 1 && d <= 19)) return { sign: "Capricorn", element: "Earth", trait: "Authoritative, disciplined, structured & high-status" };
+        if ((m == 1 && d >= 20) || (m == 2 && d <= 18)) return { sign: "Aquarius", element: "Air", trait: "Experimental, unconventional, tech-savvy & avant-garde" };
+        return { sign: "Pisces", element: "Water", trait: "Immersive, fantasy-driven, hypnotic & empathetic" };
+    }
+
+    function goToStep(stepNum) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.step-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(`step-${stepNum}`).classList.add('active');
+        document.getElementById(`nav-step-${stepNum}`).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function evaluateQuiz() {
+        const handle = document.getElementById('userHandle').value.trim() || "Creator";
+        const month = parseInt(document.getElementById('birthMonth').value, 10) || 1;
+        const day = parseInt(document.getElementById('birthDay').value, 10) || 1;
+        const year = parseInt(document.getElementById('birthYear').value, 10) || 1990;
+        const zodiac = getZodiac(month, day);
+
+        const role = document.querySelector('input[name="q_role"]:checked').value;
+        const camera = document.querySelector('input[name="q_camera"]:checked').value;
+        const recharge = document.querySelector('input[name="q_recharge"]:checked').value;
+        const pace = document.querySelector('input[name="q_pace"]:checked').value;
+
+        const kinks = {};
+        const hardNos = [];
+        const coreKinks = [];
+        kinkCatalog.forEach(k => {
+            const val = parseInt(document.querySelector(`input[name="kink_${k.id}"]:checked`).value, 10);
+            kinks[k.id] = val;
+            if (val === 0) hardNos.push(k.name);
+            if (val >= 3) coreKinks.push(k.id);
+        });
+
+        // Score the 4 Archetypes
+        const scores = {
+            "dark-architect": 0,
+            "interactive-brat": 0,
+            "sensual-storyteller": 0,
+            "technical-rigger": 0
+        };
+
+        // Camera & Pace weights
+        if (camera === "cinematic") scores["dark-architect"] += 4;
+        if (camera === "live") scores["interactive-brat"] += 4;
+        if (camera === "pov") scores["sensual-storyteller"] += 4;
+        if (camera === "educational") scores["technical-rigger"] += 4;
+
+        if (pace === "ritual") scores["dark-architect"] += 3;
+        if (pace === "chaos") scores["interactive-brat"] += 3;
+        if (pace === "intimate") scores["sensual-storyteller"] += 3;
+        if (pace === "technical") scores["technical-rigger"] += 3;
+
+        // Kink weights
+        scores["dark-architect"] += (kinks.bondage || 0) + (kinks.service || 0);
+        scores["interactive-brat"] += (kinks.exhibition || 0) * 1.5 + (kinks.cnc || 0);
+        scores["sensual-storyteller"] += (kinks.psych || 0) * 1.5 + (kinks.sensory || 0) + (kinks.orgasm || 0);
+        scores["technical-rigger"] += (kinks.suspension || 0) * 1.5 + (kinks.impact || 0) + (kinks.electro || 0) + (kinks.breath || 0);
+
+        // Element nudge
+        if (zodiac.element === "Fire") scores["interactive-brat"] += 1;
+        if (zodiac.element === "Earth") scores["technical-rigger"] += 1;
+        if (zodiac.element === "Water") scores["sensual-storyteller"] += 1;
+        if (zodiac.element === "Air") scores["dark-architect"] += 1;
+
+        const bestArchetypeKey = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+
+        currentProfile = {
+            handle, month, day, year, zodiac, role, camera, recharge, pace, kinks, hardNos, coreKinks, archetypeKey: bestArchetypeKey
+        };
+
+        renderResults();
+        syncProtocolFromProfile();
+        runCompatibilityMatch();
+    }
+
+    function calculateAndGoToResults() {
+        evaluateQuiz();
+        goToStep(2);
+    }
+
+    function renderResults() {
+        const p = currentProfile;
+        const arch = archetypeData[p.archetypeKey];
+
+        document.getElementById('resZodiacBadge').textContent = `${p.zodiac.sign} (${p.zodiac.element} Sign) • Born ${p.month}/${p.day}/${p.year}`;
+        document.getElementById('resArchetypeTitle').textContent = `${p.handle}: ${arch.title}`;
+        document.getElementById('resArchetypeSummary').textContent = `${arch.summary} With your ${p.zodiac.sign} energy (${p.zodiac.trait.toLowerCase()}), your natural edge comes from combining ${p.role} dynamics with a ${p.pace} pacing style.`;
+        document.getElementById('resComfortableNiche').textContent = arch.niche;
+
+        const topKinkNames = p.coreKinks.slice(0, 4).map(id => kinkCatalog.find(k => k.id === id).name.split('(')[0].trim());
+        document.getElementById('resRoleSummary').textContent = `Dynamic: ${p.role.toUpperCase()} | Top Kinks: ${topKinkNames.join(', ') || 'Custom Exploration'}`;
+
+        document.getElementById('resContentIdeas').innerHTML = arch.contentIdeas.map(i => `<li><span>${i}</span></li>`).join('');
+        document.getElementById('resFilmingSetup').innerHTML = arch.filmingSetup.map(i => `<li><span>${i}</span></li>`).join('');
+
+        // Update Step 4 Tiers
+        document.getElementById('tierHeaderTitle').textContent = `Monetization Funnel: ${arch.title}`;
+        document.getElementById('tiersGrid').innerHTML = arch.tiers.map(tier => `
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 0;">
+                <div>
+                    <span class="badge badge-primary">${tier.badge}</span>
+                    <h2>${tier.name}</h2>
+                    <div class="tier-price">${tier.price} <span>${tier.period}</span></div>
+                    <ul class="styled-list" style="margin-top: 0.85rem;">
+                        ${tier.perks.map(pk => `<li><span>${pk}</span></li>`).join('')}
+                    </ul>
+                </div>
+            </div>
+        `).join('');
+
+        // Encode shareable profile code
+        const sharePayload = {
+            h: p.handle, m: p.month, d: p.day, y: p.year,
+            r: p.role, a: p.archetypeKey, k: p.kinks
+        };
+        document.getElementById('myProfileCodeBox').textContent = btoa(unescape(encodeURIComponent(JSON.stringify(sharePayload))));
+    }
+
+    function copyProfileCode() {
+        const code = document.getElementById('myProfileCodeBox').textContent;
+        const btn = document.getElementById('copyProfileCodeBtn');
+        copyTextFallback(code, btn, "Copied Code!");
+    }
+
+    function loadPartnerFromCode() {
+        const raw = document.getElementById('partnerCodeInput').value.trim();
+        if (!raw) return;
+        try {
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+            if (decoded.h) document.getElementById('partnerHandle').value = decoded.h;
+            if (decoded.r) document.getElementById('partnerRole').value = decoded.r;
+            if (decoded.m) document.getElementById('partnerMonth').value = decoded.m;
+            if (decoded.d) document.getElementById('partnerDay').value = decoded.d;
+            if (decoded.y) document.getElementById('partnerYear').value = decoded.y;
+            if (decoded.k) {
+                document.querySelectorAll('.partner-kink-cb').forEach(cb => {
+                    cb.checked = (decoded.k[cb.value] || 0) >= 3;
+                });
+                window.importedPartnerKinks = decoded.k;
+            }
+            runCompatibilityMatch();
+        } catch (e) {
+            // Wait until valid complete code is pasted
+        }
+    }
+
+    function runCompatibilityMatch() {
+        if (!currentProfile) evaluateQuiz();
+        const p1 = currentProfile;
+
+        const p2Handle = document.getElementById('partnerHandle').value.trim() || "@Partner";
+        const p2Role = document.getElementById('partnerRole').value;
+        const p2Month = parseInt(document.getElementById('partnerMonth').value, 10) || 1;
+        const p2Day = parseInt(document.getElementById('partnerDay').value, 10) || 1;
+        const p2Year = parseInt(document.getElementById('partnerYear').value, 10) || 1990;
+        const p2Zodiac = getZodiac(p2Month, p2Day);
+
+        // Build partner kink map
+        const p2Kinks = window.importedPartnerKinks ? { ...window.importedPartnerKinks } : {};
+        if (!window.importedPartnerKinks) {
+            kinkCatalog.forEach(k => p2Kinks[k.id] = 1);
+            document.querySelectorAll('.partner-kink-cb:checked').forEach(cb => {
+                p2Kinks[cb.value] = 4;
+            });
+        }
+
+        // 1. Role Compatibility (max 35 pts)
+        let roleScore = 18;
+        let roleNote = "Flexible / exploratory dynamic.";
+        const pair = `${p1.role}-${p2Role}`;
+        if (["dominant-submissive", "submissive-dominant", "brat-dominant", "dominant-brat", "primal-primal"].includes(pair)) {
+            roleScore = 35;
+            roleNote = `High-polarity natural lock (${p1.role} + ${p2Role}).`;
+        } else if (p1.role === "switch" || p2Role === "switch") {
+            roleScore = 30;
+            roleNote = `Adaptable switch synergy allowing reciprocal scene switching.`;
+        } else if (p1.role === p2Role) {
+            roleScore = 16;
+            roleNote = `Same-pole dynamic (${p1.role} + ${p2Role}) — works best for co-topping a third or bratty power struggles.`;
+        }
+
+        // 2. Zodiac & Age Synergy (max 20 pts)
+        const compatibleElements = {
+            "Fire": ["Fire", "Air"],
+            "Air": ["Air", "Fire"],
+            "Earth": ["Earth", "Water"],
+            "Water": ["Water", "Earth"]
+        };
+        let astroScore = compatibleElements[p1.zodiac.element].includes(p2Zodiac.element) ? 18 : 12;
+        const ageDiff = Math.abs(p1.year - p2Year);
+        const ageNote = ageDiff === 0 ? "Same birth year" : `${ageDiff} year${ageDiff === 1 ? '' : 's'} apart`;
+
+        // 3. Kink Alignment & Hard-Limit Conflicts (max 45 pts)
+        let kinkScore = 20;
+        const shared = [];
+        const conflicts = [];
+
+        kinkCatalog.forEach(k => {
+            const v1 = p1.kinks[k.id] || 0;
+            const v2 = p2Kinks[k.id] || 0;
+            if (v1 >= 3 && v2 >= 3) {
+                shared.push(k.name.split('(')[0].trim());
+                kinkScore += 5;
+            } else if ((v1 === 0 && v2 >= 3) || (v2 === 0 && v1 >= 3)) {
+                conflicts.push(k.name.split('(')[0].trim());
+                kinkScore -= 8;
+            }
+        });
+
+        const totalScore = Math.max(15, Math.min(99, roleScore + astroScore + kinkScore));
+
+        document.getElementById('matchHeaderTitle').textContent = `${p1.handle} × ${p2Handle}`;
+        document.getElementById('matchScoreText').textContent = `${totalScore}%`;
+        document.getElementById('matchMeterFill').style.width = `${totalScore}%`;
+
+        let verdict = "Strong creative & erotic synergy with clear overlap in pacing and kinks.";
+        if (totalScore >= 82) verdict = "Elite Match: High polarity, strong kink overlap, and natural on-camera chemistry.";
+        else if (totalScore < 55) verdict = "Proceed With Structured Negotiation: Divergent dynamic poles or hard-limit differences require clear scene boundaries.";
+        document.getElementById('matchVerdictText').textContent = verdict;
+
+        document.getElementById('matchAstroRoleText').textContent =
+            `${p1.zodiac.sign} (${p1.zodiac.element}) + ${p2Zodiac.sign} (${p2Zodiac.element}) • ${ageNote}. ${roleNote}`;
+
+        document.getElementById('sharedKinksBox').innerHTML = shared.length
+            ? shared.map(s => `<span class="tag-pill tag-match">✓ ${s}</span>`).join('')
+            : `<span style="font-size: 0.85rem; color: var(--text-muted);">No overlapping Level 3–4 kinks selected yet.</span>`;
+
+        document.getElementById('conflictKinksBox').innerHTML = conflicts.length
+            ? conflicts.map(c => `<span class="tag-pill tag-clash">⚠ Hard-Limit Mismatch: ${c}</span>`).join('')
+            : `<span class="tag-pill tag-match">Zero Hard-Limit Conflicts Detected</span>`;
+
+        const topShared = shared.slice(0, 2).join(" & ") || "Sensory & Power Exchange";
+        document.getElementById('collabConceptText').textContent =
+            `Recommended Collab Concept: A 2-part "${topShared}" feature blending ${p1.handle}'s ${archetypeData[p1.archetypeKey].title} framing with ${p2Handle}'s ${p2Role} energy—complete with a filmed pre-scene boundary check-in.`;
+    }
+
+    function syncProtocolFromProfile() {
+        const p = currentProfile;
+        if (!p) return;
+
+        document.getElementById('sceneMeta').value = `${p.handle} & Collaborator — ${new Date().toLocaleDateString()}`;
+
+        const defaultHardText = p.hardNos.length > 0
+            ? `Hard No Kinks (from profile): ${p.hardNos.join(', ')}. Additional limits: No strikes to face/neck/joints; immediate stop on numbness.`
+            : `No strikes to face/neck/joints; no permanent scarring; immediate stop on numbness or circulation loss.`;
+        document.getElementById('hardLimits').value = defaultHardText;
+
+        // Pre-check aftercare based on recharge preference
+        document.getElementById('ac_quiet').checked = (p.recharge === "quiet" || p.recharge === "cuddles");
+        document.getElementById('ac_verbal').checked = (p.recharge === "cuddles" || p.recharge === "debrief");
+        document.getElementById('ac_snack').checked = (p.recharge === "banter");
+
+        generateProtocol();
+    }
+
+    function generateProtocol() {
+        const meta = document.getElementById('sceneMeta').value.trim() || "[Enter Participant Handles & Date]";
+        const hardLimits = document.getElementById('hardLimits').value.trim() || "[Specify absolute hard limits]";
+        const safewords = document.getElementById('safewords').value.trim();
+        const safetyNotes = document.getElementById('safetyNotes').value.trim() || "[EMT shears within arm's reach; circulation check every 3 mins; raw footage review before upload]";
+
+        const selectedEdge = Array.from(document.querySelectorAll('#edgeItems input:checked')).map(cb => `  [x] ${cb.value}`);
+        const edgeSection = selectedEdge.length > 0 ? selectedEdge.join('\n') : "  [ ] No extreme edge-play items checked above";
+
+        const selectedAftercare = Array.from(document.querySelectorAll('#aftercareItems input:checked')).map(cb => `  [x] ${cb.value}`);
+        const aftercareSection = selectedAftercare.length > 0 ? selectedAftercare.join('\n') : "  [ ] No aftercare items checked above";
+
+        const archTitle = currentProfile ? archetypeData[currentProfile.archetypeKey].title : "Creator Archetype";
+
+        const docText = `====================================================================
+PRE-SCENE EXTREME / EDGE PLAY NEGOTIATION & AFTERCARE PROTOCOL
+====================================================================
+PARTICIPANTS & DATE: ${meta}
+CREATOR ARCHETYPE:   ${archTitle}
+
+1. AGREED EDGE / EXTREME PLAY ELEMENTS IN SCOPE:
+${edgeSection}
+
+2. HARD LIMITS (ABSOLUTE NON-NEGOTIABLES — ZERO TOLERANCE):
+${hardLimits}
+
+3. SAFEWORD & NON-VERBAL STOP SIGNALS:
+${safewords}
+* Rule: Any participant (or camera operator) calling RED or giving the non-verbal stop signal halts all action and recording immediately without question.
+
+4. HEALTH, SAFETY & CONTENT CONSENT PARAMETERS:
+${safetyNotes}
+* Filming & Distribution Check: All participants retain the right to review raw edge-play footage prior to publication and request cuts if any boundary or unexpected reaction occurred.
+
+5. MANDATORY POST-SCENE AFTERCARE PLAN:
+${aftercareSection}
+
+--------------------------------------------------------------------
+CONSENT ACKNOWLEDGMENT (Sign / Initial Before Filming):
+Participant 1: _______________________   Time: __________
+Participant 2: _______________________   Time: __________
+====================================================================`;
+
+        document.getElementById('protocolOutput').textContent = docText;
+    }
+
+    function copyTextFallback(text, btn, successLabel) {
+        const orig = btn.textContent;
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = successLabel;
+                setTimeout(() => btn.textContent = orig, 1800);
+            });
+        } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            btn.textContent = successLabel;
+            setTimeout(() => btn.textContent = orig, 1800);
+        }
+    }
+
+    function copyProtocol() {
+        const text = document.getElementById('protocolOutput').textContent;
+        copyTextFallback(text, document.getElementById('copyBtn'), "Copied!");
+    }
+
+    function downloadProtocolTxt() {
+        const text = document.getElementById('protocolOutput').textContent;
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Edge_Play_Negotiation_Aftercare_Protocol.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    // Boot
+    initForms();
+    evaluateQuiz();
+</script>
+</body>
+</html>
