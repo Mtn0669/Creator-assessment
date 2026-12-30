@@ -3,40 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creator Archetype, Kink Compatibility & Negotiation Suite (v3)</title>
+    <title>Creator Soul, Psychological Kink & Niche Discovery Suite (v4)</title>
     <style>
         :root {
-            --bg-dark: #0f1115;
-            --surface: #181b21;
-            --surface-hover: #21252d;
-            --border: #2d323e;
+            --bg-dark: #0e1014;
+            --surface: #171a21;
+            --surface-hover: #20242e;
+            --border: #2b303d;
             --primary: #8b5cf6;
             --primary-hover: #7c3aed;
             --accent: #ec4899;
+            --gold: #f59e0b;
+            --teal: #10b981;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
             --danger: #ef4444;
-            --success: #10b981;
-            --warning: #f59e0b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 1.5rem 1rem 3rem;
+            line-height: 1.65;
+            padding: 1.5rem 1rem 3.5rem;
         }
-        .container { max-width: 1140px; margin: 0 auto; }
+        .container { max-width: 1160px; margin: 0 auto; }
 
         header {
             text-align: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.25rem;
+            margin-bottom: 1.6rem;
+            padding-bottom: 1.35rem;
             border-bottom: 1px solid var(--border);
         }
-        h1 { font-size: 2rem; margin-bottom: 0.35rem; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .subtitle { color: var(--text-muted); font-size: 0.95rem; }
+        h1 { font-size: 2.05rem; margin-bottom: 0.4rem; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--text-muted); font-size: 0.96rem; max-width: 780px; margin: 0 auto; }
 
         /* 5-Step Progress Navigation */
         .stepper {
@@ -49,7 +49,7 @@
             background: var(--surface);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            padding: 0.75rem 0.85rem;
+            padding: 0.78rem 0.85rem;
             border-radius: 10px;
             cursor: pointer;
             text-align: left;
@@ -87,20 +87,20 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Cards & Grids */
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.25rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.25rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 1.25rem; }
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 1.4rem;
+            padding: 1.45rem;
             margin-bottom: 1.25rem;
         }
-        .card h2 { font-size: 1.22rem; margin-bottom: 0.55rem; color: #fff; }
-        .card h3 { font-size: 1.02rem; margin: 0.85rem 0 0.45rem; color: var(--primary); }
+        .card h2 { font-size: 1.25rem; margin-bottom: 0.5rem; color: #fff; }
+        .card h3 { font-size: 1.04rem; margin: 0.9rem 0 0.45rem; color: #c4b5fd; }
         .badge {
             display: inline-block;
-            padding: 0.22rem 0.6rem;
+            padding: 0.22rem 0.65rem;
             border-radius: 999px;
             font-size: 0.72rem;
             font-weight: 700;
@@ -111,17 +111,18 @@
         .badge-primary { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
         .badge-accent { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
         .badge-success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-        .badge-warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+        .badge-gold { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
 
-        /* Form Inputs & Sliders */
+        /* Form Inputs */
         .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
-        .form-group { margin-bottom: 1.1rem; }
-        .form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.92rem; color: #f3f4f6; }
+        .helper-text { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem; display: block; }
         input[type="text"], input[type="number"], select, textarea {
             background: var(--bg-dark);
             color: var(--text-main);
             border: 1px solid var(--border);
-            padding: 0.6rem 0.85rem;
+            padding: 0.62rem 0.85rem;
             border-radius: 8px;
             font-size: 0.92rem;
             width: 100%;
@@ -136,43 +137,43 @@
             display: inline-block;
             background: var(--bg-dark);
             border: 1px solid var(--border);
-            padding: 0.48rem 0.85rem;
+            padding: 0.5rem 0.88rem;
             border-radius: 8px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
             transition: all 0.18s;
         }
         .pill-option:hover span { border-color: var(--primary); color: var(--text-main); }
         .pill-option input:checked + span {
-            background: rgba(139, 92, 246, 0.22);
+            background: rgba(139, 92, 246, 0.24);
             border-color: var(--primary);
             color: #fff;
             font-weight: 600;
         }
 
-        /* Kink Interest Spectrum Table */
+        /* Psychological Kink Matrix */
         .kink-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.65rem 0.75rem;
+            padding: 0.72rem 0.85rem;
             background: var(--bg-dark);
             border: 1px solid var(--border);
             border-radius: 8px;
-            margin-bottom: 0.55rem;
-            gap: 0.75rem;
+            margin-bottom: 0.6rem;
+            gap: 0.8rem;
             flex-wrap: wrap;
         }
-        .kink-label { font-weight: 600; font-size: 0.9rem; flex: 1; min-width: 200px; }
-        .kink-sub { font-size: 0.78rem; color: var(--text-muted); display: block; font-weight: 400; }
-        .kink-levels { display: flex; gap: 0.35rem; }
+        .kink-label { font-weight: 600; font-size: 0.91rem; flex: 1; min-width: 230px; }
+        .kink-sub { font-size: 0.79rem; color: var(--text-muted); display: block; font-weight: 400; margin-top: 2px; }
+        .kink-levels { display: flex; gap: 0.35rem; flex-wrap: wrap; }
         .kink-levels label { cursor: pointer; margin: 0; }
         .kink-levels input { display: none; }
         .kink-levels span {
             display: inline-block;
             padding: 0.32rem 0.62rem;
             border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             font-weight: 600;
             background: var(--surface);
             border: 1px solid var(--border);
@@ -180,22 +181,34 @@
         }
         .kink-levels input[value="0"]:checked + span { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); color: #fca5a5; }
         .kink-levels input[value="1"]:checked + span { background: rgba(156, 163, 175, 0.2); border-color: #9ca3af; color: #f3f4f6; }
-        .kink-levels input[value="2"]:checked + span { background: rgba(245, 158, 11, 0.22); border-color: var(--warning); color: #fcd34d; }
+        .kink-levels input[value="2"]:checked + span { background: rgba(245, 158, 11, 0.22); border-color: var(--gold); color: #fcd34d; }
         .kink-levels input[value="3"]:checked + span { background: rgba(139, 92, 246, 0.28); border-color: var(--primary); color: #ddd6fe; }
         .kink-levels input[value="4"]:checked + span { background: rgba(236, 72, 153, 0.28); border-color: var(--accent); color: #fbcfe8; }
+
+        /* Hidden Desire & Justification Cards */
+        .discovery-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 1.1rem 1.2rem;
+            margin-bottom: 0.85rem;
+        }
+        .discovery-title { font-size: 1.04rem; font-weight: 700; color: #f9a8d4; margin-bottom: 0.3rem; }
+        .discovery-why { font-size: 0.88rem; color: #d1d5db; }
 
         /* Lists & Tiers */
         ul.styled-list { list-style: none; }
         ul.styled-list li {
-            padding: 0.45rem 0;
+            padding: 0.48rem 0;
             border-bottom: 1px solid rgba(255,255,255,0.05);
             display: flex;
             align-items: flex-start;
-            gap: 0.5rem;
-            font-size: 0.92rem;
+            gap: 0.55rem;
+            font-size: 0.93rem;
         }
         ul.styled-list li:last-child { border-bottom: none; }
-        ul.styled-list li::before { content: "→"; color: var(--accent); font-weight: bold; }
+        ul.styled-list li::before { content: "✦"; color: var(--accent); font-weight: bold; }
         .tier-price { font-size: 1.65rem; font-weight: 800; color: #fff; margin: 0.35rem 0; }
         .tier-price span { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
 
@@ -206,7 +219,7 @@
             border-radius: 8px;
             padding: 0.85rem;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             word-break: break-all;
             color: #c4b5fd;
             margin: 0.65rem 0;
@@ -232,12 +245,11 @@
             margin: 0.2rem;
             font-weight: 600;
         }
-        .tag-match { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--success); color: #6ee7b7; }
+        .tag-match { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--teal); color: #6ee7b7; }
         .tag-clash { background: rgba(239, 68, 68, 0.18); border: 1px solid var(--danger); color: #fca5a5; }
-        .tag-explore { background: rgba(245, 158, 11, 0.18); border: 1px solid var(--warning); color: #fcd34d; }
 
-        /* Checkbox Grid for Negotiation */
-        .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.55rem; }
+        /* Checkbox Grid */
+        .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 0.55rem; }
         .checkbox-item {
             background: var(--bg-dark);
             border: 1px solid var(--border);
@@ -314,10 +326,10 @@
 <div class="container">
     <header>
         <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.75rem;">
-            <span>🔒 100% Client-Side &amp; Private — Zero Servers, Zero Tracking, Zero Downloads Required</span>
+            <span>🔒 100% Private &amp; Browser-Only — Zero Servers, Zero Tracking, Zero Downloads</span>
         </div>
-        <h1>Creator Archetype, Kink Compatibility & Negotiation Suite</h1>
-        <p class="subtitle">Personality & Birthday Profiler → Ideal Creator Niche & Style → Partner Compatibility Matcher → Edge-Play Protocol</p>
+        <h1>Creator Soul, Psychological Kink &amp; Niche Discovery Suite</h1>
+        <p class="subtitle">Uncover your natural allure, private solo triggers, untapped psychological kinks, and the exact creator style that sets you apart from everyone else.</p>
     </header>
 
     <!-- 5-Step Guided Stepper -->
@@ -325,57 +337,57 @@
         <button class="step-btn active" id="nav-step-1" onclick="goToStep(1)">
             <span class="step-num">1</span>
             <div>
-                <span class="step-label">Personality & Kinks</span>
-                <span class="step-sub">Birthday, vibe & kink spectrum</span>
+                <span class="step-label">Deep Psyche &amp; Kinks</span>
+                <span class="step-sub">Solo habits, allure &amp; psyche</span>
             </div>
         </button>
         <button class="step-btn" id="nav-step-2" onclick="goToStep(2)">
             <span class="step-num">2</span>
             <div>
-                <span class="step-label">Your Creator Results</span>
-                <span class="step-sub">Best archetype, niche & rig</span>
+                <span class="step-label">Your Signature Niche</span>
+                <span class="step-sub">Magnetic traits &amp; hidden kinks</span>
             </div>
         </button>
         <button class="step-btn" id="nav-step-3" onclick="goToStep(3)">
             <span class="step-num">3</span>
             <div>
-                <span class="step-label">Partner Match</span>
-                <span class="step-sub">Compare & check compatibility</span>
+                <span class="step-label">Partner Chemistry</span>
+                <span class="step-sub">Compare &amp; match dynamics</span>
             </div>
         </button>
         <button class="step-btn" id="nav-step-4" onclick="goToStep(4)">
             <span class="step-num">4</span>
             <div>
                 <span class="step-label">Monetization Tiers</span>
-                <span class="step-sub">Tailored pricing funnel</span>
+                <span class="step-sub">Tailored fan experience</span>
             </div>
         </button>
         <button class="step-btn" id="nav-step-5" onclick="goToStep(5)">
             <span class="step-num">5</span>
             <div>
-                <span class="step-label">Edge & Aftercare</span>
-                <span class="step-sub">Hard-limit builder & .TXT</span>
+                <span class="step-label">Edge &amp; Aftercare</span>
+                <span class="step-sub">Boundary &amp; care agreement</span>
             </div>
         </button>
     </nav>
 
     <!-- =================================================================== -->
-    <!-- STEP 1: PERSONALITY, BIRTHDAY & KINK SPECTRUM QUIZ                  -->
+    <!-- STEP 1: DEEP PSYCHOLOGICAL, SOLO HABIT & KINK PROFILER              -->
     <!-- =================================================================== -->
     <section id="step-1" class="tab-content active">
+        <!-- Section 1: Identity, Birthday & Core Energy -->
         <div class="grid-2">
-            <!-- Left Column: Identity, Birthday & Creator Temperament -->
             <div class="card">
-                <span class="badge badge-primary">Part A: Identity & Personality</span>
-                <h2>Birthdate & Core Creator Temperament</h2>
+                <span class="badge badge-primary">Part 1: Identity &amp; Core Energy</span>
+                <h2>Who You Are Behind Closed Doors</h2>
 
                 <div class="form-group">
-                    <label>Your Name / Creator Handle</label>
-                    <input type="text" id="userHandle" placeholder="e.g., @Swizzle or Alex" value="Creator">
+                    <label>Your Name or Creator Alias</label>
+                    <input type="text" id="userHandle" placeholder="e.g., Alex or @Alias" value="Creator">
                 </div>
 
                 <div class="form-group">
-                    <label>Birthday (Month / Day / Year — used for Zodiac & Compatibility)</label>
+                    <label>Birthday (Month / Day / Year — Zodiac &amp; Life-Stage Resonance)</label>
                     <div class="form-row" style="grid-template-columns: 1.4fr 1fr 1.2fr; margin-bottom: 0;">
                         <select id="birthMonth">
                             <option value="1">January</option>
@@ -397,98 +409,158 @@
                 </div>
 
                 <div class="form-group">
-                    <label>1. Primary Power / Relational Dynamic</label>
+                    <label>1. Your Natural Relational Energy</label>
                     <div class="pill-group">
-                        <label class="pill-option"><input type="radio" name="q_role" value="dominant" checked><span>Dominant / Top / Rigger</span></label>
-                        <label class="pill-option"><input type="radio" name="q_role" value="submissive"><span>Submissive / Bottom / Rope Bunny</span></label>
-                        <label class="pill-option"><input type="radio" name="q_role" value="switch"><span>Switch / Vers / Fluid</span></label>
-                        <label class="pill-option"><input type="radio" name="q_role" value="brat"><span>Brat / Brat Tamer</span></label>
-                        <label class="pill-option"><input type="radio" name="q_role" value="primal"><span>Primal Hunter / Prey</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="dominant" checked><span>Guiding / Taking Charge / Leading</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="submissive"><span>Surrendering / Receiving / Devoted</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="switch"><span>Fluid / Reading the Room &amp; Adapting</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="brat"><span>Provoking / Teasing / Testing Limits</span></label>
+                        <label class="pill-option"><input type="radio" name="q_role" value="primal"><span>Instinctual / Untamed / Raw Tension</span></label>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>2. On-Camera Comfort & Privacy Style</label>
+                    <label>2. Who Do You Prefer Creating With?</label>
                     <div class="pill-group">
-                        <label class="pill-option"><input type="radio" name="q_camera" value="cinematic" checked><span>Curated / Moody / Artistic Angles</span></label>
-                        <label class="pill-option"><input type="radio" name="q_camera" value="live"><span>High-Energy / Live Chat / Spontaneous</span></label>
-                        <label class="pill-option"><input type="radio" name="q_camera" value="pov"><span>Faceless / Voice-First / Close POV</span></label>
-                        <label class="pill-option"><input type="radio" name="q_camera" value="educational"><span>Instructional / Gear & Technique Focus</span></label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>3. How Do You Recharge After High-Intensity Scenes?</label>
-                    <div class="pill-group">
-                        <label class="pill-option"><input type="radio" name="q_recharge" value="quiet" checked><span>Quiet solitude, blankets & music</span></label>
-                        <label class="pill-option"><input type="radio" name="q_recharge" value="cuddles"><span>Physical closeness & verbal praise</span></label>
-                        <label class="pill-option"><input type="radio" name="q_recharge" value="debrief"><span>Analytical debrief & reviewing footage</span></label>
-                        <label class="pill-option"><input type="radio" name="q_recharge" value="banter"><span>Laughing, snacks & playful banter</span></label>
+                        <label class="pill-option"><input type="radio" name="q_social" value="solo" checked><span>Solo — Total control over my own pace &amp; mood</span></label>
+                        <label class="pill-option"><input type="radio" name="q_social" value="duo"><span>Intimate 1-on-1 — Deep chemistry with one partner</span></label>
+                        <label class="pill-option"><input type="radio" name="q_social" value="group"><span>Ensemble / Group — Multiple dynamics &amp; energy</span></label>
+                        <label class="pill-option"><input type="radio" name="q_social" value="audience"><span>Live Audience — Feeding off viewer reactions</span></label>
                     </div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 0;">
-                    <label>4. Pacing & Psychological Style</label>
+                    <label>3. What Naturally Makes Someone Sexy, Alluring &amp; Compelling to You?</label>
+                    <span class="helper-text">What you find magnetic in others is usually your own strongest hidden asset.</span>
                     <div class="pill-group">
-                        <label class="pill-option"><input type="radio" name="q_pace" value="ritual" checked><span>Slow-burn ritual & aesthetic control</span></label>
-                        <label class="pill-option"><input type="radio" name="q_pace" value="chaos"><span>Fast escalation, dares & gamification</span></label>
-                        <label class="pill-option"><input type="radio" name="q_pace" value="intimate"><span>Whispered tension & emotional immersion</span></label>
-                        <label class="pill-option"><input type="radio" name="q_pace" value="technical"><span>Precision, endurance & calculated edge</span></label>
+                        <label class="pill-option"><input type="radio" name="q_allure" value="restraint" checked><span>Quiet confidence &amp; effortless self-restraint</span></label>
+                        <label class="pill-option"><input type="radio" name="q_allure" value="vulnerability"><span>Unfiltered honesty, trembling &amp; raw vulnerability</span></label>
+                        <label class="pill-option"><input type="radio" name="q_allure" value="wit"><span>Sharp wit, dangerous eye contact &amp; teasing banter</span></label>
+                        <label class="pill-option"><input type="radio" name="q_allure" value="voice"><span>A hypnotic voice, breath control &amp; emotional depth</span></label>
+                        <label class="pill-option"><input type="radio" name="q_allure" value="competence"><span>Mastery, focus &amp; knowing exactly how to handle someone</span></label>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column: Comprehensive Kink Interest Spectrum -->
+            <!-- Section 2: Solo Pleasure, Viewing Habits & Creator Cravings -->
             <div class="card">
-                <span class="badge badge-accent">Part B: Full Kink Interest Matrix</span>
-                <h2>Rate Your Interest Across Core & Edge Kinks</h2>
-                <p style="color: var(--text-muted); font-size: 0.84rem; margin-bottom: 0.9rem;">
-                    <strong>Hard No</strong> = Auto-added to Hard Limits | <strong>Soft/Curious</strong> = Negotiable | <strong>Into It / Core</strong> = Shapes your ideal niche & partner match.
-                </p>
+                <span class="badge badge-accent">Part 2: Solo Pleasure &amp; Viewing Psychology</span>
+                <h2>What Turns You On When You Are Completely Alone</h2>
 
-                <div id="kinkMatrixContainer">
-                    <!-- Populated by JS -->
+                <div class="form-group">
+                    <label>4. When You Masturbate or Fantasize Alone, What Drives the Build-Up?</label>
+                    <div class="pill-group">
+                        <label class="pill-option"><input type="radio" name="q_solo" value="edging" checked><span>Slow edging, holding back &amp; prolonging tension</span></label>
+                        <label class="pill-option"><input type="radio" name="q_solo" value="scenario"><span>Vivid mental stories, power shifts &amp; forbidden scenarios</span></label>
+                        <label class="pill-option"><input type="radio" name="q_solo" value="sensory"><span>Specific textures, sounds, breath &amp; physical sensations</span></label>
+                        <label class="pill-option"><input type="radio" name="q_solo" value="watched"><span>Imagining being secretly watched, evaluated, or directed</span></label>
+                        <label class="pill-option"><input type="radio" name="q_solo" value="release"><span>Intense, overwhelmed release until my mind goes blank</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>5. What Kind of Videos Do You Actually Gravitate Toward Watching?</label>
+                    <div class="pill-group">
+                        <label class="pill-option"><input type="radio" name="q_watch" value="authentic" checked><span>Unscripted, real-reaction moments that feel genuine</span></label>
+                        <label class="pill-option"><input type="radio" name="q_watch" value="pov_voice"><span>Close-up POV where the creator talks directly to me</span></label>
+                        <label class="pill-option"><input type="radio" name="q_watch" value="moody_art"><span>Moody, slow-burn aesthetic scenes with heavy atmosphere</span></label>
+                        <label class="pill-option"><input type="radio" name="q_watch" value="power_play"><span>Psychological control, dares, tasks &amp; teasing denial</span></label>
+                        <label class="pill-option"><input type="radio" name="q_watch" value="skill_edge"><span>Deep technical skill, endurance &amp; intense sensation</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>6. When You Watch a Creator, What Makes You Stay &amp; Subscribe?</label>
+                    <div class="pill-group">
+                        <label class="pill-option"><input type="radio" name="q_creator_want" value="intimacy" checked><span>Feeling like I'm seeing a private side nobody else gets</span></label>
+                        <label class="pill-option"><input type="radio" name="q_creator_want" value="tension"><span>Unresolved sexual &amp; psychological tension that lingers</span></label>
+                        <label class="pill-option"><input type="radio" name="q_creator_want" value="playful"><span>Playful unpredictability—never knowing what they'll dare next</span></label>
+                        <label class="pill-option"><input type="radio" name="q_creator_want" value="trust"><span>Calm authority, clear boundaries &amp; genuine aftercare</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>7. How Do You Feel Most Comfortable Expressing Yourself?</label>
+                    <div class="pill-group">
+                        <label class="pill-option"><input type="radio" name="q_comfort" value="mysterious" checked><span>Mysterious / partial reveal — letting mood &amp; body speak</span></label>
+                        <label class="pill-option"><input type="radio" name="q_comfort" value="conversational"><span>Warm, candid &amp; conversational — like late-night pillow talk</span></label>
+                        <label class="pill-option"><input type="radio" name="q_comfort" value="commanding"><span>Poised, intentional &amp; commanding — every move deliberate</span></label>
+                        <label class="pill-option"><input type="radio" name="q_comfort" value="interactive"><span>Spontaneous &amp; interactive — bouncing off people or tech/toys</span></label>
+                    </div>
                 </div>
             </div>
         </div>
 
+        <!-- Section 3: Non-Standard Psychological Kink Spectrum -->
+        <div class="card">
+            <span class="badge badge-gold">Part 3: Psychological &amp; Unconventional Kink Spectrum</span>
+            <h2>Beyond the Basics: Rate Your Curiosity Across Psychological &amp; Niche Dynamics</h2>
+            <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1rem;">
+                Be honest with yourself—even <strong>"Secretly Curious"</strong> helps uncover psychological niches you haven't explored yet. Anything marked <strong>"Hard No"</strong> is automatically locked into your Step 5 boundaries.
+            </p>
+
+            <div id="kinkMatrixContainer">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
         <div class="step-footer">
-            <span style="color: var(--text-muted); font-size: 0.88rem;">Complete your profile & kink ratings to generate your personalized Creator Archetype & Match Code.</span>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">Your answers stay 100% in this browser tab. Ready to see what sets you apart?</span>
             <button class="btn btn-cta" onclick="calculateAndGoToResults()">
-                Calculate My Creator Results & Niche →
+                Reveal My Signature Style &amp; Hidden Kinks →
             </button>
         </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- STEP 2: PERSONALIZED CREATOR ARCHETYPE & NICHE RESULTS              -->
+    <!-- STEP 2: PERSONALIZED CREATOR STYLE, NICHE & HIDDEN KINK DISCOVERY   -->
     <!-- =================================================================== -->
     <section id="step-2" class="tab-content">
-        <div class="card" style="border-color: var(--primary); background: linear-gradient(135deg, rgba(139,92,246,0.14), rgba(236,72,153,0.08));">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
-                <div>
-                    <span class="badge badge-primary" id="resZodiacBadge">Zodiac & Element</span>
-                    <h2 id="resArchetypeTitle" style="font-size: 1.7rem; margin-bottom: 0.35rem;">Your Ideal Creator Archetype</h2>
-                    <p id="resArchetypeSummary" style="color: #e5e7eb; max-width: 780px; font-size: 0.98rem;"></p>
+        <!-- Hero Archetype & Signature Edge -->
+        <div class="card" style="border-color: var(--primary); background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(236,72,153,0.09));">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.25rem;">
+                <div style="flex: 1; min-width: 280px;">
+                    <span class="badge badge-primary" id="resZodiacBadge">Zodiac &amp; Element</span>
+                    <h2 id="resArchetypeTitle" style="font-size: 1.75rem; margin-bottom: 0.45rem;">Your Signature Creator Identity</h2>
+                    <p id="resArchetypeSummary" style="color: #f3f4f6; font-size: 0.98rem; margin-bottom: 0.85rem;"></p>
+                    <div style="background: rgba(14, 16, 20, 0.65); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; border-radius: 6px;">
+                        <strong style="color: #f9a8d4; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.04em;">What Separates You From Everyone Else:</strong>
+                        <p id="resDifferentiator" style="font-size: 0.92rem; color: #e5e7eb; margin-top: 0.2rem;"></p>
+                    </div>
                 </div>
-                <div style="background: var(--bg-dark); padding: 0.9rem 1.1rem; border-radius: 10px; border: 1px solid var(--border); min-width: 240px;">
-                    <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Most Comfortable Niche & Style</div>
-                    <div id="resComfortableNiche" style="font-size: 1.05rem; font-weight: 700; color: #f9a8d4; margin-top: 0.2rem;"></div>
-                    <div id="resRoleSummary" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;"></div>
+                <div style="background: var(--bg-dark); padding: 1.05rem 1.2rem; border-radius: 10px; border: 1px solid var(--border); min-width: 260px; max-width: 340px;">
+                    <div style="font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Most Comfortable Niche &amp; Format</div>
+                    <div id="resComfortableNiche" style="font-size: 1.08rem; font-weight: 700; color: #f9a8d4; margin-top: 0.25rem;"></div>
+                    <hr style="border: 0; border-top: 1px solid var(--border); margin: 0.75rem 0;">
+                    <div style="font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Your Magnetic Allure Trait</div>
+                    <div id="resMagneticTrait" style="font-size: 0.9rem; color: #e5e7eb; margin-top: 0.2rem;"></div>
                 </div>
             </div>
         </div>
 
+        <!-- Untapped / Hidden Kinks With Psychological Justification -->
+        <div class="card">
+            <span class="badge badge-gold">Psychological Deep-Dive</span>
+            <h2>Untapped Kinks &amp; Niches You May Not Realize You Crave (And Why)</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                Based on how your solo habits, what you find alluring in others, and your curiosity ratings connect, here are the psychological dynamics that validate your deeper instincts:
+            </p>
+            <div id="hiddenKinksContainer">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Tailored Content Ideas & Natural Atmosphere -->
         <div class="grid-2">
             <div class="card">
-                <span class="badge badge-accent">Tailored Content Blueprint</span>
-                <h2>Best Content Formats & Series For Your Personality</h2>
+                <span class="badge badge-accent">Signature Content Concepts</span>
+                <h2>Content Ideas Built Around Your Natural Vibe</h2>
                 <ul class="styled-list" id="resContentIdeas"></ul>
             </div>
 
             <div class="card">
-                <span class="badge badge-primary">Comfort-First Production Rig</span>
-                <h2>Recommended Filming & Audio Setup</h2>
+                <span class="badge badge-primary">Atmosphere &amp; Staging (Low-Friction)</span>
+                <h2>How to Capture Your Vibe Without Overcomplicating It</h2>
                 <ul class="styled-list" id="resFilmingSetup"></ul>
             </div>
         </div>
@@ -497,9 +569,9 @@
         <div class="card">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
                 <div>
-                    <span class="badge badge-success">Shareable Result Code</span>
-                    <h2 style="margin-bottom: 0.2rem;">Your Creator & Kink Profile Code</h2>
-                    <p style="color: var(--text-muted); font-size: 0.88rem;">Copy this code to compare compatibility with a partner or co-creator in Step 3.</p>
+                    <span class="badge badge-success">Shareable Compatibility Code</span>
+                    <h2 style="margin-bottom: 0.2rem;">Compare Your Results With Someone Else</h2>
+                    <p style="color: var(--text-muted); font-size: 0.88rem;">Copy your code below and send it to a friend or partner—or paste theirs in Step 3 to see how your personalities and kinks align.</p>
                 </div>
                 <button class="btn btn-outline" id="copyProfileCodeBtn" onclick="copyProfileCode()">Copy My Profile Code</button>
             </div>
@@ -507,9 +579,9 @@
         </div>
 
         <div class="step-footer">
-            <button class="btn btn-outline" onclick="goToStep(1)">← Edit Personality & Kinks</button>
+            <button class="btn btn-outline" onclick="goToStep(1)">← Refine My Answers</button>
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                <button class="btn btn-outline" onclick="goToStep(4)">Skip to Monetization Tiers →</button>
+                <button class="btn btn-outline" onclick="goToStep(4)">View Monetization Tiers →</button>
                 <button class="btn btn-cta" onclick="goToStep(3)">Compare Results With Someone Else →</button>
             </div>
         </div>
@@ -520,41 +592,40 @@
     <!-- =================================================================== -->
     <section id="step-3" class="tab-content">
         <div class="grid-2">
-            <!-- Input Partner Code or Quick-Enter Partner Profile -->
             <div class="card">
                 <span class="badge badge-accent">Partner Comparison Input</span>
-                <h2>Compare With a Partner or Co-Creator</h2>
+                <h2>Compare With a Partner or Friend</h2>
                 <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
-                    Paste someone else's <strong>Profile Code</strong> below—or enter their birthday, role, and top kinks directly to run a live compatibility check.
+                    Paste someone else's <strong>Profile Code</strong> from Step 2—or enter their birthday, energy, and top psychological kinks below to see how you match.
                 </p>
 
                 <div class="form-group">
-                    <label>Option A: Paste Partner's Profile Code</label>
-                    <textarea id="partnerCodeInput" rows="3" placeholder="Paste partner's JSON/Base64 profile code here..." oninput="loadPartnerFromCode()"></textarea>
+                    <label>Option A: Paste Their Profile Code</label>
+                    <textarea id="partnerCodeInput" rows="3" placeholder="Paste partner's profile code here..." oninput="loadPartnerFromCode()"></textarea>
                 </div>
 
                 <hr style="border: 0; border-top: 1px solid var(--border); margin: 1.1rem 0;">
-                <div style="font-size: 0.85rem; font-weight: 700; color: #c4b5fd; margin-bottom: 0.75rem;">Option B: Or Enter Partner Details Manually</div>
+                <div style="font-size: 0.85rem; font-weight: 700; color: #c4b5fd; margin-bottom: 0.75rem;">Option B: Or Enter Their Details Manually</div>
 
                 <div class="form-row">
                     <div>
-                        <label style="font-size: 0.84rem;">Partner Name / Handle</label>
-                        <input type="text" id="partnerHandle" value="@Partner" oninput="runCompatibilityMatch()">
+                        <label style="font-size: 0.84rem;">Their Name / Alias</label>
+                        <input type="text" id="partnerHandle" value="Partner" oninput="runCompatibilityMatch()">
                     </div>
                     <div>
-                        <label style="font-size: 0.84rem;">Partner Dynamic / Role</label>
+                        <label style="font-size: 0.84rem;">Their Relational Energy</label>
                         <select id="partnerRole" onchange="runCompatibilityMatch()">
-                            <option value="submissive" selected>Submissive / Bottom / Rope Bunny</option>
-                            <option value="dominant">Dominant / Top / Rigger</option>
-                            <option value="switch">Switch / Vers / Fluid</option>
-                            <option value="brat">Brat / Brat Tamer</option>
-                            <option value="primal">Primal Hunter / Prey</option>
+                            <option value="submissive" selected>Surrendering / Receiving / Devoted</option>
+                            <option value="dominant">Guiding / Taking Charge / Leading</option>
+                            <option value="switch">Fluid / Reading the Room &amp; Adapting</option>
+                            <option value="brat">Provoking / Teasing / Testing Limits</option>
+                            <option value="primal">Instinctual / Untamed / Raw Tension</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label style="font-size: 0.84rem;">Partner Birthday (Month / Day / Year)</label>
+                    <label style="font-size: 0.84rem;">Their Birthday (Month / Day / Year)</label>
                     <div class="form-row" style="grid-template-columns: 1.4fr 1fr 1.2fr; margin-bottom: 0;">
                         <select id="partnerMonth" onchange="runCompatibilityMatch()">
                             <option value="1">January</option>
@@ -576,41 +647,40 @@
                 </div>
 
                 <div class="form-group" style="margin-bottom: 0;">
-                    <label style="font-size: 0.84rem;">Partner Core Kinks (Check their favorites)</label>
+                    <label style="font-size: 0.84rem;">Their Core Psychological Kinks (Check what draws them in)</label>
                     <div class="checkbox-grid" id="partnerQuickKinks">
                         <!-- Populated by JS -->
                     </div>
                 </div>
             </div>
 
-            <!-- Live Compatibility Results -->
             <div class="card">
-                <span class="badge badge-success">Compatibility Breakdown</span>
+                <span class="badge badge-success">Compatibility &amp; Chemistry Report</span>
                 <h2 id="matchHeaderTitle">Compatibility Analysis</h2>
                 
                 <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.5rem;">
-                    <span style="font-size: 0.9rem; color: var(--text-muted);">Overall Chemistry & Scene Score</span>
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Personality &amp; Psychological Resonance</span>
                     <span id="matchScoreText" style="font-size: 1.8rem; font-weight: 800; color: #fff;">0%</span>
                 </div>
                 <div class="match-meter"><div class="match-fill" id="matchMeterFill" style="width: 0%;"></div></div>
-                <p id="matchVerdictText" style="font-size: 0.92rem; color: #e5e7eb; margin-bottom: 1rem;"></p>
+                <p id="matchVerdictText" style="font-size: 0.93rem; color: #e5e7eb; margin-bottom: 1rem;"></p>
 
-                <h3>1. Role & Zodiac / Age Synergy</h3>
+                <h3>1. Zodiac, Life-Stage &amp; Power Polarity</h3>
                 <p id="matchAstroRoleText" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.85rem;"></p>
 
-                <h3>2. Shared High-Chemistry Kinks</h3>
+                <h3>2. Shared Psychological Triggers &amp; Kinks</h3>
                 <div id="sharedKinksBox" style="margin-bottom: 0.85rem;"></div>
 
-                <h3>3. Hard-Limit Conflicts & Caution Zones</h3>
+                <h3>3. Hard-Limit Mismatches &amp; Respect Zones</h3>
                 <div id="conflictKinksBox" style="margin-bottom: 0.85rem;"></div>
 
-                <h3>4. Best Co-Creation / Scene Concept Together</h3>
-                <p id="collabConceptText" style="font-size: 0.88rem; color: #e5e7eb; background: var(--bg-dark); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);"></p>
+                <h3>4. How Your Styles Complement Each Other</h3>
+                <p id="collabConceptText" style="font-size: 0.89rem; color: #e5e7eb; background: var(--bg-dark); padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border);"></p>
             </div>
         </div>
 
         <div class="step-footer">
-            <button class="btn btn-outline" onclick="goToStep(2)">← Back to Your Creator Results</button>
+            <button class="btn btn-outline" onclick="goToStep(2)">← Back to My Signature Niche</button>
             <button class="btn btn-cta" onclick="goToStep(4)">Continue to Monetization Tiers →</button>
         </div>
     </section>
@@ -620,16 +690,16 @@
     <!-- =================================================================== -->
     <section id="step-4" class="tab-content">
         <div class="card">
-            <span class="badge badge-accent">Step 4: Revenue Architecture</span>
-            <h2 id="tierHeaderTitle">Monetization Funnel</h2>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">Pricing tiers calibrated to your generated Creator Archetype, comfort boundaries, and kink niche.</p>
+            <span class="badge badge-accent">Step 4: Value &amp; Fan Experience</span>
+            <h2 id="tierHeaderTitle">Monetization Tiers</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Membership and custom tiers designed around your personal boundaries, emotional bandwidth, and unique niche.</p>
         </div>
 
         <div id="tiersGrid" class="grid-3"></div>
 
         <div class="step-footer">
-            <button class="btn btn-outline" onclick="goToStep(3)">← Back to Partner Compatibility</button>
-            <button class="btn btn-cta" onclick="goToStep(5)">Continue to Hard-Limit & Aftercare Builder →</button>
+            <button class="btn btn-outline" onclick="goToStep(3)">← Back to Partner Chemistry</button>
+            <button class="btn btn-cta" onclick="goToStep(5)">Continue to Hard-Limit &amp; Aftercare Builder →</button>
         </div>
     </section>
 
@@ -637,22 +707,22 @@
     <!-- STEP 5: HARD-LIMIT & AFTERCARE NEGOTIATION BUILDER                  -->
     <!-- =================================================================== -->
     <section id="step-5" class="tab-content">
-        <div class="card" style="border-left: 4px solid var(--warning); background: rgba(245, 158, 11, 0.08);">
-            <strong style="color: #fcd34d;">Auto-Populated From Your Quiz:</strong>
-            <span style="font-size: 0.9rem; color: #e5e7eb;">Any kink you rated <strong>"Hard No"</strong> in Step 1 is automatically pre-loaded into your Hard Limits below, and your preferred aftercare style is pre-selected.</span>
+        <div class="card" style="border-left: 4px solid var(--gold); background: rgba(245, 158, 11, 0.08);">
+            <strong style="color: #fcd34d;">Auto-Synced With Your Profile:</strong>
+            <span style="font-size: 0.9rem; color: #e5e7eb;">Any dynamic you marked <strong>"Hard No"</strong> in Step 1 is pre-loaded into your Hard Limits below so your boundaries are crystal clear before any scene or collaboration.</span>
         </div>
 
         <div class="grid-2">
             <div class="card">
-                <h2>Scene & Boundary Parameters</h2>
+                <h2>Scene &amp; Boundary Parameters</h2>
                 
                 <div class="form-group">
-                    <label>Participant / Collaborator Handle(s) & Scene Date</label>
-                    <input type="text" id="sceneMeta" placeholder="e.g., @Creator & @Partner — Dec 29, 2026" oninput="generateProtocol()">
+                    <label>Participants &amp; Date</label>
+                    <input type="text" id="sceneMeta" placeholder="e.g., Creator &amp; Partner — Dec 30, 2026" oninput="generateProtocol()">
                 </div>
 
                 <div class="form-group">
-                    <label>1. Extreme / Edge Play Elements Included</label>
+                    <label>1. Edge / High-Intensity Elements in Scope</label>
                     <div class="checkbox-grid" id="edgeItems">
                         <label class="checkbox-item"><input type="checkbox" value="Breath / Choking / Airway Restriction" onchange="generateProtocol()"> Breath / Airway Control</label>
                         <label class="checkbox-item"><input type="checkbox" value="Heavy Impact / Marks / Bruising" onchange="generateProtocol()"> Heavy Impact / Marks</label>
@@ -666,29 +736,29 @@
                 </div>
 
                 <div class="form-group">
-                    <label>2. Hard Limits (Absolute Non-Negotiables — Auto-Synced + Custom)</label>
+                    <label>2. Hard Limits (Absolute Non-Negotiables)</label>
                     <textarea id="hardLimits" rows="3" oninput="generateProtocol()"></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label>3. Safewords & Non-Verbal Signals</label>
+                    <label>3. Safewords &amp; Non-Verbal Stop Signals</label>
                     <input type="text" id="safewords" value="Verbal: RED (Full Stop) / YELLOW (Slow/Check-in) | Non-Verbal: 3 rapid taps on floor/body or dropping held object" oninput="generateProtocol()">
                 </div>
 
                 <div class="form-group">
-                    <label>4. Health, Medical & Filming Safety Checks</label>
-                    <textarea id="safetyNotes" rows="2" placeholder="e.g., EMT shears within arm's reach; circulation check every 3 mins; raw footage review before upload..." oninput="generateProtocol()"></textarea>
+                    <label>4. Health, Safety &amp; Privacy Agreements</label>
+                    <textarea id="safetyNotes" rows="2" placeholder="e.g., Safety shears within reach; circulation check every 3 mins; mutual review of footage before sharing..." oninput="generateProtocol()"></textarea>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 0;">
                     <label>5. Required Aftercare Protocol</label>
                     <div class="checkbox-grid" id="aftercareItems">
-                        <label class="checkbox-item"><input type="checkbox" id="ac_blanket" value="Immediate Warm Blanket & Hydration/Electrolytes" checked onchange="generateProtocol()"> Blanket & Electrolytes</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_blanket" value="Immediate Warm Blanket & Hydration/Electrolytes" checked onchange="generateProtocol()"> Blanket &amp; Electrolytes</label>
                         <label class="checkbox-item"><input type="checkbox" id="ac_quiet" value="15-Min Quiet Decompression (No Cameras/Phones)" checked onchange="generateProtocol()"> 15-Min Camera-Free Quiet</label>
-                        <label class="checkbox-item"><input type="checkbox" id="ac_firstaid" value="Physical Check-In & First Aid / Arnica / Ice" checked onchange="generateProtocol()"> Physical & First-Aid Check</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_firstaid" value="Physical Check-In & First Aid / Arnica / Ice" checked onchange="generateProtocol()"> Physical &amp; First-Aid Check</label>
                         <label class="checkbox-item"><input type="checkbox" id="ac_snack" value="High-Protein / Sugar Recovery Snack" onchange="generateProtocol()"> Recovery Snack / Meal</label>
-                        <label class="checkbox-item"><input type="checkbox" id="ac_verbal" value="Verbal Affirmation & Emotional Grounding" onchange="generateProtocol()"> Verbal Grounding</label>
-                        <label class="checkbox-item"><input type="checkbox" id="ac_drop" value="24-Hour & 72-Hour Sub-Drop Follow-Up Text" checked onchange="generateProtocol()"> 24h / 72h Drop Check-in</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_verbal" value="Verbal Affirmation & Emotional Grounding" checked onchange="generateProtocol()"> Verbal Grounding</label>
+                        <label class="checkbox-item"><input type="checkbox" id="ac_drop" value="24-Hour & 72-Hour Emotional Drop Check-In" checked onchange="generateProtocol()"> 24h / 72h Drop Check-in</label>
                     </div>
                 </div>
             </div>
@@ -707,130 +777,219 @@
 
         <div class="step-footer">
             <button class="btn btn-outline" onclick="goToStep(4)">← Back to Monetization Tiers</button>
-            <button class="btn btn-outline" onclick="goToStep(1)">↺ Return to Step 1 (Quiz)</button>
+            <button class="btn btn-outline" onclick="goToStep(1)">↺ Return to Step 1</button>
         </div>
     </section>
 </div>
 
 <script>
-    // 1. Kink Spectrum Items (Core + Edge)
+    // 1. Psychological & Non-Standard Kink Catalog (14 distinct psychological dynamics)
     const kinkCatalog = [
-        { id: "bondage", name: "Bondage & Rope Rigging", desc: "Shibari, cuffs, leather restraints, predicament ties", edge: true, defaultVal: 3 },
-        { id: "impact", name: "Impact Play (Spanking / Flogging / Paddles)", desc: "Thuddy or stingy impact, marking, rhythmic warm-ups", edge: true, defaultVal: 3 },
-        { id: "sensory", name: "Sensory Deprivation & Control", desc: "Blindfolds, hoods, noise-canceling headphones, ice/wax", edge: true, defaultVal: 4 },
-        { id: "breath", name: "Breath Play / Choking / Airway Edge", desc: "High-risk edge play requiring strict non-verbal signals", edge: true, defaultVal: 2 },
-        { id: "psych", name: "Psychological Dominance / Praise & Degradation", desc: "Mindgames, verbal humiliation, strict protocol, worship", edge: false, defaultVal: 4 },
-        { id: "cnc", name: "CNC / Primal Chase & Restraint", desc: "Consensual non-consent scenes, primal wrestling & capture", edge: true, defaultVal: 2 },
-        { id: "electro", name: "Electro / Violet Wand / Temp Play", desc: "E-stim, nerve stimulation, hot wax, cryo/ice play", edge: true, defaultVal: 2 },
-        { id: "service", name: "Service / Protocol / Domestic Training", desc: "Tasks, posture training, rituals, collar/leash dynamics", edge: false, defaultVal: 3 },
-        { id: "exhibition", name: "Exhibitionism / Voyeurism / Live Control", desc: "Being watched, tip-controlled toys, public-edge thrills", edge: false, defaultVal: 3 },
-        { id: "petplay", name: "Pet Play / Kitten / Pup / Pony Dynamics", desc: "Headspace immersion, gear, non-verbal vocalizations", edge: false, defaultVal: 1 },
-        { id: "orgasm", name: "Orgasm Control / Edging / Denial", desc: "Forced orgasm, ruined climax, chastity & endurance", edge: false, defaultVal: 4 },
-        { id: "suspension", name: "Partial / Full Suspension Rigging", desc: "Load-bearing hardpoints, circulation monitoring, safety shears", edge: true, defaultVal: 1 }
+        {
+            id: "somnophilia",
+            name: "Somnophilia / Drowsy Surrender & Wake-Up Play",
+            desc: "Being touched, teased, or claimed while half-asleep, passive, or completely motionless",
+            defaultVal: 2,
+            whyTemplate: "Appeals to people who carry high mental load during the day and crave total permission to let go without having to 'perform' or make decisions."
+        },
+        {
+            id: "voyeur_mirror",
+            name: "Mirror Worship & Self-Observation",
+            desc: "Watching yourself and your partner in a mirror during intimacy, posing, or losing control",
+            defaultVal: 3,
+            whyTemplate: "Connects strongly to self-awareness and visual appreciation—turning vulnerability into an empowering, cinematic experience."
+        },
+        {
+            id: "freeuse",
+            name: "Consensual 'Free-Use' / Casual Claiming",
+            desc: "Seamless, unannounced intimacy during everyday routines (cooking, reading, working) without ceremony",
+            defaultVal: 2,
+            whyTemplate: "Rooted in the desire to feel irresistibly wanted at all times—removing awkward buildup in favor of effortless, baseline chemistry."
+        },
+        {
+            id: "objectification",
+            name: "Consensual Objectification / Living Furniture & Display",
+            desc: "Being admired, posed, or used purely as a tactile art piece while remaining silent or still",
+            defaultVal: 2,
+            whyTemplate: "Frees overthinkers from conversational pressure; being valued purely for physical presence creates deep mental stillness."
+        },
+        {
+            id: "edging_ruined",
+            name: "Orgasm Denial, Forced Overstimulation & Ruined Climax",
+            desc: "Holding at the razor's edge for hours, or pushing right past peak sensitivity",
+            defaultVal: 4,
+            whyTemplate: "Aligns directly with your solo pacing habits—stretching anticipation turns physical arousal into an intense mental state."
+        },
+        {
+            id: "praise_worship",
+            name: "Intense Praise, Validation & Devotional Worship",
+            desc: "Deep verbal affirmation, being told how good you look/feel, or worshipping a partner's body",
+            defaultVal: 3,
+            whyTemplate: "Feeds emotional resonance and intimacy—proving that psychological intensity doesn't require harshness to feel overwhelming."
+        },
+        {
+            id: "degradation_exposure",
+            name: "Psychological Exposure & Humiliation Play",
+            desc: "Confessing secret fantasies out loud, stripping away social pride, or playful verbal teasing",
+            defaultVal: 2,
+            whyTemplate: "Offers a safe catharsis for people who normally maintain high composure in public—letting the mask drop completely."
+        },
+        {
+            id: "voice_hypno",
+            name: "Vocal Trance, Guided Breath & Erotic Hypnosis",
+            desc: "Surrendering focus to a calm, authoritative voice dictating your breathing, arousal, and pace",
+            defaultVal: 3,
+            whyTemplate: "Matches sensitivity to vocal tone and intimate atmosphere—bypassing over-analysis through rhythm and auditory focus."
+        },
+        {
+            id: "sensory_deprivation",
+            name: "Sensory Deprivation & Micro-Sensation Play",
+            desc: "Blindfolds, ear-covering, feather-light touch, ice, or warm wax where every millimeter feels amplified",
+            defaultVal: 4,
+            whyTemplate: "Heightens internal awareness by removing visual distractions, forcing total presence inside your own skin."
+        },
+        {
+            id: "primal_predator",
+            name: "Primal Chase, Wrestling & Instinctual Tension",
+            desc: "Biting, scratching, pinning, growling, and raw physical struggle without formal rules",
+            defaultVal: 2,
+            whyTemplate: "Channels pent-up physical energy and competitive wit into pure instinct—no polite small talk, just raw magnetism."
+        },
+        {
+            id: "remote_control",
+            name: "Public Edge & Remote-Control Teasing",
+            desc: "Wearing hidden app-controlled toys or following discreet text commands in public places",
+            defaultVal: 3,
+            whyTemplate: "Blends everyday composure with a secret private thrill—ideal if you love holding a hidden edge while appearing calm."
+        },
+        {
+            id: "protocol_ritual",
+            name: "Strict Etiquette, Posture & Ritual Training",
+            desc: "Specific rules for eye contact, kneeling, speech, or grooming that build psychological structure",
+            defaultVal: 2,
+            whyTemplate: "Appeals to structured minds that find comfort and arousal in clear expectations, predictability, and earned reward."
+        },
+        {
+            id: "cnc_ravishment",
+            name: "Consensual Ravishment / Overwhelmed Surrender",
+            desc: "Pre-negotiated scenes of being playfully overpowered or relentlessly pursued",
+            defaultVal: 2,
+            whyTemplate: "Allows high-responsibility personalities to temporarily hand over the steering wheel inside a 100% trusted container."
+        },
+        {
+            id: "cuckquean_voyeur",
+            name: "Third-Party Observation / Sharing & Compersion",
+            desc: "Watching your partner with someone else, or being watched together as a power couple",
+            defaultVal: 1,
+            whyTemplate: "Centers on psychological confidence, exhibitionist pride, and turning jealousy into shared electricity."
+        }
     ];
 
-    // 2. Archetype Blueprints
+    // 2. Personality-Driven Creator Archetypes (Less Techy, More Style & Allure Focused)
     const archetypeData = {
-        "dark-architect": {
-            title: "The Dark Aesthetic Architect",
-            niche: "Cinematic Alt-BDSM, Ritual Bondage & High-Contrast Visuals",
-            summary: "Your personality blends deliberate control, visual storytelling, and structured ritual. You thrive best when you control lighting, pacing, and mood—turning scenes into high-art cinema rather than rushed clips.",
+        "velvet-provocateur": {
+            title: "The Velvet Provocateur",
+            niche: "Slow-Burn Psychological Tension, Teasing Denial & Eye-Contact Storytelling",
+            differentiator: "Most creators rush straight to explicit action and lose all mystery. Your natural edge is lingering in the build-up—using composed self-restraint, sharp wit, and deliberate pacing so viewers feel genuine tension.",
+            summary: "You possess a magnetic, unhurried presence. You don't need loud theatrics or crowded rooms to hold attention—your power comes from restraint, knowing glances, and making the audience wait for every reveal.",
             contentIdeas: [
-                "<strong>The 'Before & After' Ritual Series:</strong> High-contrast monochrome setup showing meticulous preparation, gear layout, and post-scene decompression.",
-                "<strong>Shadow & Silhouette Studies:</strong> 4K 60fps slow-motion sequences using single-source rim lighting to highlight form, tension, and restraint.",
-                "<strong>Themed Mini-Episodes (3-Part Arcs):</strong> Story-driven 12-minute features with custom sound design, released weekly to drive retention.",
-                "<strong>Director's Cut Commentary Track:</strong> Picture-in-picture breakdown discussing lighting, scene psychology, and boundary negotiation."
+                "<strong>The 'Unspoken Rules' Solo Series:</strong> Slow, deliberate scenes where you set a timer or tease yourself at the edge while maintaining calm eye contact.",
+                "<strong>Late-Night Confessionals & Secret Desires:</strong> Candid, dimly lit storytelling where you talk openly about psychological fantasies, power shifts, and what actually turns you on.",
+                "<strong>Partial-Reveal & Silhouette Framing:</strong> Using shadows, mirrors, and strategic framing so your audience's imagination works overtime.",
+                "<strong>Interactive 'Permission & Denial' Polls:</strong> Letting your inner circle vote on whether you get release or have to wait another 24 hours."
             ],
             filmingSetup: [
-                "<strong>Primary Camera:</strong> Full-frame mirrorless (Sony A7S III / FX3) with 35mm f/1.4 prime lens for shallow depth of field.",
-                "<strong>Lighting Rig:</strong> 2x Bi-color COB LED lights (Amaran 200x) with softboxes + 1x RGB tube light for moody rim separation.",
-                "<strong>Audio Chain:</strong> Shotgun mic on boom arm just out of frame + hidden lavalier recorder for crisp breath/ambient detail.",
-                "<strong>Framing & Rigging:</strong> Overhead C-stand rig for top-down symmetry shots + heavy-duty fluid head tripod."
+                "<strong>Atmosphere Over Gear:</strong> A single warm bedside lamp or golden-hour window light with dark sheets creates way more allure than harsh studio lights.",
+                "<strong>Mirror & Reflection Angles:</strong> Prop a full-length mirror beside your bed or couch to capture two angles simultaneously with just your phone.",
+                "<strong>Close, Intimate Framing:</strong> Keep the camera close enough to catch subtle breathing, micro-expressions, and skin texture rather than wide sterile room shots.",
+                "<strong>Natural Room Sound:</strong> Turn off fans/TVs so quiet sighs, fabric rustling, and whispered thoughts come through clearly."
             ],
             tiers: [
-                { name: "Tier 1: The Gallery Pass", price: "$12", period: "/ month", badge: "Core Feed", perks: ["Weekly 4K photo sets & cinematic teasers", "Behind-the-scenes lighting & set breakdowns", "Community polls for upcoming aesthetic themes", "Standard DM priority"] },
-                { name: "Tier 2: The Director's Vault", price: "$35", period: "/ month", badge: "Most Popular", perks: ["Full-length unedited 10–20 min 4K episodes", "Director's commentary & raw audio tracks", "Monthly Q&A livestream & set walkthrough", "20% discount on custom commissions"] },
-                { name: "Tier 3: Executive Patron", price: "$120+", period: "/ custom", badge: "High-Ticket", perks: ["Bespoke 5–8 min scripted custom video", "Personalized wardrobe, lighting & pacing selection", "Signed physical Polaroid / print from set", "Direct 1-on-1 pre-production consultation"] }
+                { name: "Tier 1: After Hours Pass", price: "$14", period: "/ month", badge: "Inner Circle", perks: ["Weekly moody photo essays & slow-burn teasers", "Late-night voice notes & personal fantasy journals", "Voting rights on upcoming teasing/denial challenges", "Priority DM replies"] },
+                { name: "Tier 2: The Velvet Room", price: "$38", period: "/ month", badge: "Signature Experience", perks: ["Full-length unedited slow-burn & edging sessions", "Raw behind-the-scenes confessions & uncut reactions", "Monthly live late-night Q&A / chat", "20% off personalized custom requests"] },
+                { name: "Tier 3: Private Muse Commission", price: "$125+", period: "/ custom", badge: "Bespoke", perks: ["Custom 5–8 min video tailored to a specific psychological scenario", "Pre-scene tone & boundary check-in", "Personalized voice dedication", "48-hour priority delivery"] }
             ]
         },
-        "interactive-brat": {
-            title: "The Interactive Chaos Director",
-            niche: "Live Gamified Control, Brat/Primal Challenges & Tip-Driven Endurance",
-            summary: "You are quick-witted, spontaneous, and energized by real-time feedback. Rather than rigid scripts, your most comfortable style uses live audience polls, tip-activated mechanics, and playful power struggles.",
+        "intimate-confidant": {
+            title: "The Intimate Confidant",
+            niche: "Close-Up POV Immersion, Whispered ASMR & Unfiltered Solo Vulnerability",
+            differentiator: "Audiences are exhausted by fake, performative acting. Your superpower is making a viewer feel like they are lying right next to you—capturing real shivers, whispered thoughts, and unguarded pleasure.",
+            summary: "Your allure is deeply personal, warm, and immersive. Whether you are completely solo or sharing quiet intimacy with one trusted partner, people are drawn to your emotional honesty, voice, and sensory sensitivity.",
             contentIdeas: [
-                "<strong>Wheel of Escalation Livestreams:</strong> Audience tips spin a physical or digital wheel dictating intensity, timer extensions, or new props.",
-                "<strong>Endurance Timer Challenges:</strong> Viewer-funded countdowns where specific tip milestones add minutes or lock in stricter parameters.",
-                "<strong>'Chat Controls the Script' Sessions:</strong> Live polls every 5 minutes deciding between two escalating paths.",
-                "<strong>Highlight Vault & Meltdown Compilations:</strong> Tightly edited 8-minute supercuts of the best live reactions sold as PPV bundles."
+                "<strong>'In Bed With Me' Eye-Level POV:</strong> Camera resting on the pillow beside you, capturing real, unhurried solo exploration and genuine reactions.",
+                "<strong>Whispered Audio & Guided Breath Tracks:</strong> Close-mic late-night recordings guiding the listener through slow touch, breathwork, and praise.",
+                "<strong>Sensory Overload Experiments:</strong> Filming your real physical reactions to blindfolds, ice, silk, or remote-controlled sensations.",
+                "<strong>Post-Scene Pillow Talk & Aftercare Logs:</strong> Staying on camera for 3 minutes after climax—flushed, candid, and completely real."
             ],
             filmingSetup: [
-                "<strong>Multi-Cam Stream Rig:</strong> Dual-camera setup (wide room view + close-up reaction cam) routed through an ATEM Mini Pro switcher.",
-                "<strong>Interactive Overlay & Triggers:</strong> OBS Studio integrated with tip-vibe APIs, live countdown widgets, and automated sound alerts.",
-                "<strong>Lighting Setup:</strong> Dual diffused key lights + DMX-controlled RGB backlights that flash on big tips.",
-                "<strong>Audio:</strong> Cardioid condenser mic on a low-profile boom arm with noise-gate filter to prevent clipping."
+                "<strong>Pillow-Level Tripod:</strong> A small flexible phone stand on your nightstand or pillow creates effortless eye-level intimacy.",
+                "<strong>Soft Warm Glow:</strong> Warm fairy lights, candles, or a dim amber lamp flatter skin tones and feel like a real bedroom.",
+                "<strong>Voice-First Proximity:</strong> Keep your phone or a small clip-on mic within 12–18 inches so soft whispers and breath feel right next to the listener's ear.",
+                "<strong>Faceless or Partial-Face Friendly:</strong> Framing from the lips/collarbone down works brilliantly for this niche if you prefer keeping your identity private."
             ],
             tiers: [
-                { name: "Tier 1: Chaos Club", price: "$10", period: "/ month", badge: "Entry", perks: ["Access to stream VOD archive & highlight clips", "Voting rights on weekly stream challenge themes", "Custom chat badge & Discord role", "Weekly photo drops"] },
-                { name: "Tier 2: Control Room VIP", price: "$30", period: "/ month", badge: "Best Value", perks: ["Full uncut multi-angle stream recordings", "Free spin on the monthly VIP wheel", "Pre-stream private warm-up broadcast access", "Priority request queue during live shows"] },
-                { name: "Tier 3: Game Master", price: "$150+", period: "/ session", badge: "Interactive", perks: ["15-minute private 1-on-1 interactive control session", "Custom rule-set or endurance challenge design", "Dedicated shoutout & custom recorded aftermath clip", "Direct private messaging line"] }
+                { name: "Tier 1: Pillow Talk Club", price: "$15", period: "/ month", badge: "Cozy & Intimate", perks: ["Weekly whispered audio diaries & close-up photo sets", "Candid journal notes on what you're craving this week", "Early access to new POV releases", "Monthly listener scenario poll"] },
+                { name: "Tier 2: Unfiltered POV Vault", price: "$40", period: "/ month", badge: "Full Immersion", perks: ["Full-length unedited POV videos (zero paywalls)", "Extended audio-only sleep & sensory tracks", "Bi-weekly personal voice-note check-ins", "15% off custom name/scenario recordings"] },
+                { name: "Tier 3: Custom Whisper & POV", price: "$110+", period: "/ custom", badge: "1-on-1", perks: ["5-minute custom POV video or binaural audio using your name", "Pre-recording tone & praise/teasing calibration", "High-quality downloadable file", "Personal written thank-you note"] }
             ]
         },
-        "sensual-storyteller": {
-            title: "The Intimate Audio/Visual Storyteller",
-            niche: "Faceless/POV Immersion, Binaural ASMR & Psychological Praise/Degradation",
-            summary: "You excel at vocal tone, emotional atmosphere, and close-up sensory intimacy. You don't need loud theatrics—your strongest niche leverages binaural audio, eye-level POV, and slow psychological tension.",
+        "playful-catalyst": {
+            title: "The Playful Catalyst",
+            niche: "Spontaneous Dares, Bratty Power Struggles, Public-Edge Thrills & Live Chemistry",
+            differentiator: "While others rely on predictable routines, your quick wit, teasing energy, and willingness to play with unpredictability keep people hooked—because nobody ever knows what you're going to dare next.",
+            summary: "You radiate magnetic, rebellious energy. You thrive on banter, testing boundaries, playful power exchanges, and turning ordinary moments into charged, mischievous games—whether solo, with a partner, or live with fans.",
             contentIdeas: [
-                "<strong>Binaural Whisper & Boundary Check-Ins:</strong> Close-mic ASMR roleplays focusing on tension, praise/degradation, and guided breath.",
-                "<strong>First-Person POV Immersion:</strong> Eye-level camera work creating an intimate, unhurried 1-on-1 atmosphere.",
-                "<strong>Late-Night Audio Diaries:</strong> Audio-only 15-minute lossless WAV/MP3 tracks designed for headphones.",
-                "<strong>Textural Close-Ups:</strong> Macro lens focus on skin, fabric, leather, and subtle physical reactions."
+                "<strong>'Spin the Dare' & Escalation Games:</strong> Card draws, dice rolls, or viewer-voted dares that dictate your next task or endurance timer.",
+                "<strong>Secret Public-Edge Missions:</strong> Discreetly wearing remote-controlled toys or following hidden text prompts while keeping a straight face in public.",
+                "<strong>Playful Wrestling & Brat-Taming Duos:</strong> High-chemistry partner scenes full of teasing resistance, laughter, and eventual surrender.",
+                "<strong>Unscripted Blooper & Reaction Reels:</strong> Keeping the genuine laughs, gasps, and 'I can't believe we just did that' moments in the final cut."
             ],
             filmingSetup: [
-                "<strong>Binaural Audio Core:</strong> 3Dio FS XLR or dual matched small-diaphragm condensers positioned at ear width for 3D spatial sound.",
-                "<strong>Camera & Lens:</strong> Mirrorless body with 24mm f/1.4 lens on a weighted table tripod for natural eye-level POV.",
-                "<strong>Warm Practical Lighting:</strong> Warm tungsten Edison bulbs (2700K) + soft lantern diffuser for flattering skin tones.",
-                "<strong>Acoustic Treatment:</strong> Heavy blackout curtains and acoustic panels off-camera to eliminate room echo."
+                "<strong>Two-Angle Setup:</strong> One wide angle to capture full-body movement/playfulness + one close angle for reactions and banter.",
+                "<strong>Interactive Toy / App Sync (Optional):</strong> If you enjoy tech-assisted play, syncing an app-controlled toy lets a partner or live chat control intensity in real time.",
+                "<strong>Clean, Bright Accent Lighting:</strong> Colorful LED accent lights (purple, magenta, or warm sunset hues) match an energetic, modern vibe.",
+                "<strong>Hands-Free Audio:</strong> A wireless clip-on mic ensures banter and laughs stay crisp even when moving around the room."
             ],
             tiers: [
-                { name: "Tier 1: The Whisper Room", price: "$15", period: "/ month", badge: "Audio + Photo", perks: ["Weekly binaural audio tracks (downloadable)", "Intimate photo sets & personal journal notes", "Early access to new POV releases", "Monthly listener request poll"] },
-                { name: "Tier 2: Inner Circle POV", price: "$40", period: "/ month", badge: "Full Immersion", perks: ["Full-length 4K binaural POV videos (no PPV paywalls)", "Extended unedited ASMR & aftercare tracks", "Bi-weekly private voice-note updates", "15% off custom audio/video scripts"] },
-                { name: "Tier 3: Bespoke Muse", price: "$100+", period: "/ custom", badge: "Personalized", perks: ["Custom 5-minute binaural audio or POV video using your name/scenario", "Pre-scene script & tone alignment check", "High-bitrate lossless audio file included", "48-hour priority turnaround"] }
+                { name: "Tier 1: The Mischief Pass", price: "$12", period: "/ month", badge: "Fun & Candid", perks: ["Full access to weekly dare clips & photo drops", "Vote on weekly 'Spin the Dare' challenges", "Behind-the-scenes bloopers & outtakes", "Community chat access"] },
+                { name: "Tier 2: VIP Backstage", price: "$32", period: "/ month", badge: "Most Popular", perks: ["Full uncut partner & solo challenge videos", "Access to live interactive game nights", "Free entry into monthly custom dare raffles", "Priority DM banter"] },
+                { name: "Tier 3: Custom Dare / Control Session", price: "$140+", period: "/ session", badge: "Interactive", perks: ["15-minute live interactive control or custom dare video", "You pick the rules, outfit, or timer challenge", "Custom aftermath reaction clip included", "Direct pre-session planning chat"] }
             ]
         },
-        "technical-rigger": {
-            title: "The Technical Craft & Edge Specialist",
-            niche: "Skill-Driven Rigging, Impact Precision, Safety Tutorials & Documentary Edge Logs",
-            summary: "Your analytical, detail-oriented mindset makes technical execution your superpower. Audiences trust you for authentic skill, transparent consent negotiation, and high-intensity edge play done right.",
+        "sovereign-artisan": {
+            title: "The Sovereign Artisan",
+            niche: "Intentional Power Exchange, Ritual Protocol, Tactile Craft & Trusted Leadership",
+            differentiator: "Many people try to fake dominance or intensity and come across stiff. Your strength is genuine competence, calm authority, and deep attention to detail—making partners and viewers feel completely safe to surrender.",
+            summary: "You are grounded, observant, and intentional. Whether you are guiding a partner through sensory deprivation, crafting intricate restraint aesthetics, or demonstrating mastery over sensation, people trust your hands and your judgment.",
             contentIdeas: [
-                "<strong>Full Scene Breakdown (Negotiation → Execution → Aftercare):</strong> Documentary-style release showing real pre-scene checklists and post-scene care.",
-                "<strong>Gear & Rigging Tutorials:</strong> Step-by-step instructional videos on tension, hardware load ratings, and safe placement.",
-                "<strong>Edge Play Endurance Logs:</strong> Timestamped multi-angle documentation of high-intensity scenes with physiological safety notes.",
-                "<strong>Gear Reviews & Load-Testing:</strong> Honest stress-tests of cuffs, ropes, paddles, and specialty equipment."
+                "<strong>Full-Arc Scene Stories (Preparation → Intensity → Aftercare):</strong> Showing the real chemistry, boundary check-in, peak intensity, and genuine care afterward.",
+                "<strong>Sensory & Endurance Studies:</strong> Exploring how blindfolds, temperature, rhythm, and restraint transform a partner's reactions over 15 minutes.",
+                "<strong>'How I Read a Partner' Breakdowns:</strong> Voiceover commentary explaining micro-signals, pacing adjustments, and psychological control.",
+                "<strong>Collaborative Guest Chemistry Features:</strong> Partnering with complementary creators where your calm control brings out their deepest vulnerability."
             ],
             filmingSetup: [
-                "<strong>Multi-Angle Rig:</strong> 1x wide tripod cam (full body/rig geometry) + 1x handheld/gimbal cam for knot/impact detail.",
-                "<strong>Crisp Daylight Lighting:</strong> 5600K daylight-balanced LED panels with high CRI (96+) for clear visibility of skin color/circulation.",
-                "<strong>Audio:</strong> Dual wireless lavaliers (one on each participant) so verbal check-ins and safewords are 100% audible.",
-                "<strong>Safety On-Set Kit:</strong> Visible quick-release carabiners, EMT shears, pulse oximeter, and first-aid station."
+                "<strong>Clean Architectural Framing:</strong> Intentional camera placement with uncluttered backgrounds so the focus stays 100% on posture, touch, and form.",
+                "<strong>High-Contrast Directional Light:</strong> One strong side light to sculpt muscle, rope, or leather textures without washing out the room.",
+                "<strong>Dual Audio Capture:</strong> Capturing both your calm verbal direction and your partner's breath/reactions makes scenes feel electric.",
+                "<strong>Comfort & Care Station Nearby:</strong> Having warm blankets, water, and aftercare essentials ready reinforces your authentic leadership."
             ],
             tiers: [
-                { name: "Tier 1: The Workshop", price: "$18", period: "/ month", badge: "Learn & Watch", perks: ["Access to gear reviews, safety guides & edited clips", "Downloadable negotiation & rigging diagrams", "Community Q&A forum access", "Behind-the-scenes prep logs"] },
-                { name: "Tier 2: Full Lab Archive", price: "$45", period: "/ month", badge: "Uncut & Educational", perks: ["Full uncut scenes including pre-scene negotiation & aftercare", "Step-by-step technical tutorials & multi-angle views", "Monthly live workshop & Q&A", "Discounted 1-on-1 coaching/consults"] },
-                { name: "Tier 3: Private Consult / Custom", price: "$180+", period: "/ project", badge: "Pro Tier", perks: ["Custom technical demonstration or edge-play commission", "1-on-1 virtual rigging/safety setup review", "Full raw multi-angle download option", "Custom negotiation template review"] }
+                { name: "Tier 1: The Atelier", price: "$16", period: "/ month", badge: "Craft & Story", perks: ["Weekly high-contrast photo sets & scene previews", "Notes on scene psychology, gear & boundary craft", "Community Q&A access", "Early access to collab announcements"] },
+                { name: "Tier 2: The Inner Sanctum", price: "$42", period: "/ month", badge: "Full Features", perks: ["Full-length uncut scenes including pre-scene negotiation & aftercare", "Director's voiceover commentary tracks", "Monthly live discussion & Q&A", "20% off custom commissions or consultations"] },
+                { name: "Tier 3: Bespoke Scene / Private Consult", price: "$165+", period: "/ project", badge: "Signature", perks: ["Custom scripted demonstration or psychological scene", "1-on-1 private consultation on dynamic & scene design", "Full high-resolution download", "Direct pre-production alignment"] }
             ]
         }
     };
 
     let currentProfile = null;
 
-    // Build Kink Matrix & Partner Quick-Kinks on load
     function initForms() {
         const levels = [
             { val: 0, label: "Hard No" },
-            { val: 1, label: "Soft / Maybe" },
-            { val: 2, label: "Curious" },
+            { val: 1, label: "Not My Vibe" },
+            { val: 2, label: "Secretly Curious" },
             { val: 3, label: "Into It" },
-            { val: 4, label: "Core Kink" }
+            { val: 4, label: "Core Desire" }
         ];
 
         const matrixHTML = kinkCatalog.map(k => `
@@ -851,10 +1010,10 @@
         `).join('');
         document.getElementById('kinkMatrixContainer').innerHTML = matrixHTML;
 
-        const partnerQuickHTML = kinkCatalog.slice(0, 8).map(k => `
+        const partnerQuickHTML = kinkCatalog.slice(0, 10).map(k => `
             <label class="checkbox-item">
-                <input type="checkbox" class="partner-kink-cb" value="${k.id}" ${['bondage','impact','sensory','psych','orgasm'].includes(k.id) ? 'checked' : ''} onchange="runCompatibilityMatch()">
-                ${k.name.split('(')[0].trim()}
+                <input type="checkbox" class="partner-kink-cb" value="${k.id}" ${['mirror_worship','edging_ruined','praise_worship','sensory_deprivation','voice_hypno'].includes(k.id) ? 'checked' : ''} onchange="runCompatibilityMatch()">
+                ${k.name.split('/')[0].trim()}
             </label>
         `).join('');
         document.getElementById('partnerQuickKinks').innerHTML = partnerQuickHTML;
@@ -863,18 +1022,18 @@
     function getZodiac(month, day) {
         const m = parseInt(month, 10);
         const d = parseInt(day, 10);
-        if ((m == 3 && d >= 21) || (m == 4 && d <= 19)) return { sign: "Aries", element: "Fire", trait: "Bold, pioneering & high-voltage intensity" };
-        if ((m == 4 && d >= 20) || (m == 5 && d <= 20)) return { sign: "Taurus", element: "Earth", trait: "Sensual, tactile, patient & endurance-focused" };
-        if ((m == 5 && d >= 21) || (m == 6 && d <= 20)) return { sign: "Gemini", element: "Air", trait: "Playful, verbal, witty & dual-natured" };
-        if ((m == 6 && d >= 21) || (m == 7 && d <= 22)) return { sign: "Cancer", element: "Water", trait: "Intuitive, protective, deeply emotional & aftercare-rich" };
-        if ((m == 7 && d >= 23) || (m == 8 && d <= 22)) return { sign: "Leo", element: "Fire", trait: "Commanding, theatrical, confident & magnetic" };
-        if ((m == 8 && d >= 23) || (m == 9 && d <= 22)) return { sign: "Virgo", element: "Earth", trait: "Precision-driven, observant, service & craft-oriented" };
-        if ((m == 9 && d >= 23) || (m == 10 && d <= 22)) return { sign: "Libra", element: "Air", trait: "Aesthetic, balanced, seductive & visually curated" };
-        if ((m == 10 && d >= 23) || (m == 11 && d <= 21)) return { sign: "Scorpio", element: "Water", trait: "Magnetic, psychological, taboo-embracing & transformative" };
-        if ((m == 11 && d >= 22) || (m == 12 && d <= 21)) return { sign: "Sagittarius", element: "Fire", trait: "Adventurous, boundary-pushing, candid & uninhibited" };
-        if ((m == 12 && d >= 22) || (m == 1 && d <= 19)) return { sign: "Capricorn", element: "Earth", trait: "Authoritative, disciplined, structured & high-status" };
-        if ((m == 1 && d >= 20) || (m == 2 && d <= 18)) return { sign: "Aquarius", element: "Air", trait: "Experimental, unconventional, tech-savvy & avant-garde" };
-        return { sign: "Pisces", element: "Water", trait: "Immersive, fantasy-driven, hypnotic & empathetic" };
+        if ((m == 3 && d >= 21) || (m == 4 && d <= 19)) return { sign: "Aries", element: "Fire", trait: "unapologetic boldness, direct desire, and high-voltage sparks" };
+        if ((m == 4 && d >= 20) || (m == 5 && d <= 20)) return { sign: "Taurus", element: "Earth", trait: "deep sensuality, tactile patience, and slow-burn stamina" };
+        if ((m == 5 && d >= 21) || (m == 6 && d <= 20)) return { sign: "Gemini", element: "Air", trait: "quick verbal wit, curiosity, and irresistible dual energy" };
+        if ((m == 6 && d >= 21) || (m == 7 && d <= 22)) return { sign: "Cancer", element: "Water", trait: "emotional intuition, protective warmth, and deeply personal intimacy" };
+        if ((m == 7 && d >= 23) || (m == 8 && d <= 22)) return { sign: "Leo", element: "Fire", trait: "natural magnetism, generous passion, and commanding presence" };
+        if ((m == 8 && d >= 23) || (m == 9 && d <= 22)) return { sign: "Virgo", element: "Earth", trait: "razor-sharp observation, devotion to detail, and quiet intensity" };
+        if ((m == 9 && d >= 23) || (m == 10 && d <= 22)) return { sign: "Libra", element: "Air", trait: "effortless seduction, aesthetic harmony, and psychological charm" };
+        if ((m == 10 && d >= 23) || (m == 11 && d <= 21)) return { sign: "Scorpio", element: "Water", trait: "hypnotic depth, taboo curiosity, and transformative emotional power" };
+        if ((m == 11 && d >= 22) || (m == 12 && d <= 21)) return { sign: "Sagittarius", element: "Fire", trait: "uninhibited honesty, adventurous spirit, and infectious spontaneity" };
+        if ((m == 12 && d >= 22) || (m == 1 && d <= 19)) return { sign: "Capricorn", element: "Earth", trait: "composed authority, earned trust, and delicious private surrender" };
+        if ((m == 1 && d >= 20) || (m == 2 && d <= 18)) return { sign: "Aquarius", element: "Air", trait: "unconventional imagination, cool mystique, and inventive play" };
+        return { sign: "Pisces", element: "Water", trait: "dreamlike immersion, empathic connection, and intoxicating fantasy" };
     }
 
     function goToStep(stepNum) {
@@ -893,55 +1052,63 @@
         const zodiac = getZodiac(month, day);
 
         const role = document.querySelector('input[name="q_role"]:checked').value;
-        const camera = document.querySelector('input[name="q_camera"]:checked').value;
-        const recharge = document.querySelector('input[name="q_recharge"]:checked').value;
-        const pace = document.querySelector('input[name="q_pace"]:checked').value;
+        const social = document.querySelector('input[name="q_social"]:checked').value;
+        const allure = document.querySelector('input[name="q_allure"]:checked').value;
+        const solo = document.querySelector('input[name="q_solo"]:checked').value;
+        const watch = document.querySelector('input[name="q_watch"]:checked').value;
+        const creatorWant = document.querySelector('input[name="q_creator_want"]:checked').value;
+        const comfort = document.querySelector('input[name="q_comfort"]:checked').value;
 
         const kinks = {};
         const hardNos = [];
+        const curiousKinks = [];
         const coreKinks = [];
+
         kinkCatalog.forEach(k => {
             const val = parseInt(document.querySelector(`input[name="kink_${k.id}"]:checked`).value, 10);
             kinks[k.id] = val;
             if (val === 0) hardNos.push(k.name);
-            if (val >= 3) coreKinks.push(k.id);
+            if (val === 2) curiousKinks.push(k);
+            if (val >= 3) coreKinks.push(k);
         });
 
-        // Score the 4 Archetypes
+        // Score the 4 Personality-Based Archetypes
         const scores = {
-            "dark-architect": 0,
-            "interactive-brat": 0,
-            "sensual-storyteller": 0,
-            "technical-rigger": 0
+            "velvet-provocateur": 0,
+            "intimate-confidant": 0,
+            "playful-catalyst": 0,
+            "sovereign-artisan": 0
         };
 
-        // Camera & Pace weights
-        if (camera === "cinematic") scores["dark-architect"] += 4;
-        if (camera === "live") scores["interactive-brat"] += 4;
-        if (camera === "pov") scores["sensual-storyteller"] += 4;
-        if (camera === "educational") scores["technical-rigger"] += 4;
+        // Allure & Comfort weights
+        if (allure === "restraint" || comfort === "mysterious") scores["velvet-provocateur"] += 4;
+        if (allure === "vulnerability" || allure === "voice" || comfort === "conversational") scores["intimate-confidant"] += 4;
+        if (allure === "wit" || comfort === "interactive" || social === "audience") scores["playful-catalyst"] += 4;
+        if (allure === "competence" || comfort === "commanding") scores["sovereign-artisan"] += 4;
 
-        if (pace === "ritual") scores["dark-architect"] += 3;
-        if (pace === "chaos") scores["interactive-brat"] += 3;
-        if (pace === "intimate") scores["sensual-storyteller"] += 3;
-        if (pace === "technical") scores["technical-rigger"] += 3;
+        // Solo & Watching habits
+        if (solo === "edging" || watch === "moody_art" || creatorWant === "tension") scores["velvet-provocateur"] += 3;
+        if (solo === "sensory" || watch === "pov_voice" || watch === "authentic" || creatorWant === "intimacy") scores["intimate-confidant"] += 3;
+        if (solo === "watched" || watch === "power_play" || creatorWant === "playful") scores["playful-catalyst"] += 3;
+        if (solo === "scenario" || watch === "skill_edge" || creatorWant === "trust") scores["sovereign-artisan"] += 3;
 
-        // Kink weights
-        scores["dark-architect"] += (kinks.bondage || 0) + (kinks.service || 0);
-        scores["interactive-brat"] += (kinks.exhibition || 0) * 1.5 + (kinks.cnc || 0);
-        scores["sensual-storyteller"] += (kinks.psych || 0) * 1.5 + (kinks.sensory || 0) + (kinks.orgasm || 0);
-        scores["technical-rigger"] += (kinks.suspension || 0) * 1.5 + (kinks.impact || 0) + (kinks.electro || 0) + (kinks.breath || 0);
+        // Kink resonance
+        scores["velvet-provocateur"] += (kinks.edging_ruined || 0) + (kinks.voyeur_mirror || 0) + (kinks.degradation_exposure || 0);
+        scores["intimate-confidant"] += (kinks.voice_hypno || 0) + (kinks.somnophilia || 0) + (kinks.praise_worship || 0);
+        scores["playful-catalyst"] += (kinks.primal_predator || 0) + (kinks.remote_control || 0) + (kinks.freeuse || 0);
+        scores["sovereign-artisan"] += (kinks.protocol_ritual || 0) + (kinks.sensory_deprivation || 0) + (kinks.objectification || 0);
 
-        // Element nudge
-        if (zodiac.element === "Fire") scores["interactive-brat"] += 1;
-        if (zodiac.element === "Earth") scores["technical-rigger"] += 1;
-        if (zodiac.element === "Water") scores["sensual-storyteller"] += 1;
-        if (zodiac.element === "Air") scores["dark-architect"] += 1;
+        // Zodiac element nudge
+        if (zodiac.element === "Air") scores["velvet-provocateur"] += 1.5;
+        if (zodiac.element === "Water") scores["intimate-confidant"] += 1.5;
+        if (zodiac.element === "Fire") scores["playful-catalyst"] += 1.5;
+        if (zodiac.element === "Earth") scores["sovereign-artisan"] += 1.5;
 
         const bestArchetypeKey = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
 
         currentProfile = {
-            handle, month, day, year, zodiac, role, camera, recharge, pace, kinks, hardNos, coreKinks, archetypeKey: bestArchetypeKey
+            handle, month, day, year, zodiac, role, social, allure, solo, watch, creatorWant, comfort,
+            kinks, hardNos, curiousKinks, coreKinks, archetypeKey: bestArchetypeKey
         };
 
         renderResults();
@@ -954,23 +1121,75 @@
         goToStep(2);
     }
 
+    function buildPersonalJustification(kinkObj, p) {
+        const clues = [];
+        if (p.solo === "edging") clues.push("your solo preference for slow build-up and holding back at the edge");
+        if (p.solo === "scenario") clues.push("your imagination-driven solo fantasies and love of shifting power");
+        if (p.solo === "sensory") clues.push("how strongly you tune into textures, sounds, and subtle physical sensations when alone");
+        if (p.solo === "watched") clues.push("the thrill you get from imagining being observed or evaluated");
+        if (p.solo === "release") clues.push("your desire to let your mind go completely blank through overwhelming sensation");
+
+        if (p.allure === "restraint") clues.push("your attraction to quiet confidence and self-restraint");
+        if (p.allure === "vulnerability") clues.push("how magnetic you find raw, unguarded vulnerability");
+        if (p.allure === "wit") clues.push("your appreciation for teasing tension and sharp banter");
+        if (p.allure === "voice") clues.push("your sensitivity to vocal tone and intimate atmosphere");
+        if (p.allure === "competence") clues.push("how deeply you respect calm mastery and intentional control");
+
+        const clueSentence = clues.length
+            ? `Because of ${clues.slice(0, 2).join(" combined with ")}, this dynamic gives you a psychological outlet that standard routines miss.`
+            : "";
+
+        return `${kinkObj.whyTemplate} ${clueSentence}`;
+    }
+
     function renderResults() {
         const p = currentProfile;
         const arch = archetypeData[p.archetypeKey];
 
-        document.getElementById('resZodiacBadge').textContent = `${p.zodiac.sign} (${p.zodiac.element} Sign) • Born ${p.month}/${p.day}/${p.year}`;
-        document.getElementById('resArchetypeTitle').textContent = `${p.handle}: ${arch.title}`;
-        document.getElementById('resArchetypeSummary').textContent = `${arch.summary} With your ${p.zodiac.sign} energy (${p.zodiac.trait.toLowerCase()}), your natural edge comes from combining ${p.role} dynamics with a ${p.pace} pacing style.`;
-        document.getElementById('resComfortableNiche').textContent = arch.niche;
+        const allureLabels = {
+            restraint: "Quiet Confidence & Self-Restraint",
+            vulnerability: "Unfiltered Honesty & Raw Vulnerability",
+            wit: "Sharp Wit, Eye Contact & Teasing Tension",
+            voice: "Hypnotic Vocal Tone & Emotional Depth",
+            competence: "Calm Mastery & Intentional Leadership"
+        };
 
-        const topKinkNames = p.coreKinks.slice(0, 4).map(id => kinkCatalog.find(k => k.id === id).name.split('(')[0].trim());
-        document.getElementById('resRoleSummary').textContent = `Dynamic: ${p.role.toUpperCase()} | Top Kinks: ${topKinkNames.join(', ') || 'Custom Exploration'}`;
+        const socialLabels = {
+            solo: "Solo-First (Total Creative Autonomy)",
+            duo: "Intimate 1-on-1 Collaborations",
+            group: "Multi-Dynamic / Ensemble Energy",
+            audience: "Live Audience & Real-Time Feedback"
+        };
+
+        document.getElementById('resZodiacBadge').textContent = `${p.zodiac.sign} (${p.zodiac.element} Energy) • Born ${p.month}/${p.day}/${p.year}`;
+        document.getElementById('resArchetypeTitle').textContent = `${p.handle}: ${arch.title}`;
+        document.getElementById('resArchetypeSummary').textContent = `${arch.summary} Your ${p.zodiac.sign} nature brings ${p.zodiac.trait}, which makes ${socialLabels[p.social].toLowerCase()} feel completely natural rather than forced.`;
+        document.getElementById('resDifferentiator').textContent = arch.differentiator;
+        document.getElementById('resComfortableNiche').textContent = arch.niche;
+        document.getElementById('resMagneticTrait').textContent = `${allureLabels[p.allure]} (${p.role.toUpperCase()} energy)`;
+
+        // Build Hidden / Untapped Kink Discoveries (Prioritize Secretly Curious = 2, then Core = 3-4)
+        const discoveryPool = [...p.curiousKinks, ...p.coreKinks].slice(0, 4);
+        const discoveryHTML = discoveryPool.length ? discoveryPool.map(k => {
+            const statusTag = p.kinks[k.id] === 2
+                ? `<span class="badge badge-gold" style="margin-bottom: 0.35rem;">Untapped Curiosity — Worth Exploring</span>`
+                : `<span class="badge badge-accent" style="margin-bottom: 0.35rem;">Core Psychological Driver</span>`;
+            return `
+                <div class="discovery-card">
+                    ${statusTag}
+                    <div class="discovery-title">${k.name}</div>
+                    <div class="discovery-why"><strong>Why this fits your psyche:</strong> ${buildPersonalJustification(k, p)}</div>
+                </div>
+            `;
+        }).join('') : `<p style="color: var(--text-muted);">Rate at least one psychological kink as "Secretly Curious" or "Into It" in Step 1 to unlock personalized psychological insights.</p>`;
+
+        document.getElementById('hiddenKinksContainer').innerHTML = discoveryHTML;
 
         document.getElementById('resContentIdeas').innerHTML = arch.contentIdeas.map(i => `<li><span>${i}</span></li>`).join('');
         document.getElementById('resFilmingSetup').innerHTML = arch.filmingSetup.map(i => `<li><span>${i}</span></li>`).join('');
 
-        // Update Step 4 Tiers
-        document.getElementById('tierHeaderTitle').textContent = `Monetization Funnel: ${arch.title}`;
+        // Step 4 Tiers
+        document.getElementById('tierHeaderTitle').textContent = `Monetization Tiers: ${arch.title}`;
         document.getElementById('tiersGrid').innerHTML = arch.tiers.map(tier => `
             <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 0;">
                 <div>
@@ -984,10 +1203,10 @@
             </div>
         `).join('');
 
-        // Encode shareable profile code
+        // Shareable Profile Code
         const sharePayload = {
             h: p.handle, m: p.month, d: p.day, y: p.year,
-            r: p.role, a: p.archetypeKey, k: p.kinks
+            r: p.role, a: p.archetypeKey, al: p.allure, so: p.solo, k: p.kinks
         };
         document.getElementById('myProfileCodeBox').textContent = btoa(unescape(encodeURIComponent(JSON.stringify(sharePayload))));
     }
@@ -1010,13 +1229,13 @@
             if (decoded.y) document.getElementById('partnerYear').value = decoded.y;
             if (decoded.k) {
                 document.querySelectorAll('.partner-kink-cb').forEach(cb => {
-                    cb.checked = (decoded.k[cb.value] || 0) >= 3;
+                    cb.checked = (decoded.k[cb.value] || 0) >= 2;
                 });
                 window.importedPartnerKinks = decoded.k;
             }
             runCompatibilityMatch();
         } catch (e) {
-            // Wait until valid complete code is pasted
+            // Wait for complete Base64 string
         }
     }
 
@@ -1024,14 +1243,13 @@
         if (!currentProfile) evaluateQuiz();
         const p1 = currentProfile;
 
-        const p2Handle = document.getElementById('partnerHandle').value.trim() || "@Partner";
+        const p2Handle = document.getElementById('partnerHandle').value.trim() || "Partner";
         const p2Role = document.getElementById('partnerRole').value;
         const p2Month = parseInt(document.getElementById('partnerMonth').value, 10) || 1;
         const p2Day = parseInt(document.getElementById('partnerDay').value, 10) || 1;
         const p2Year = parseInt(document.getElementById('partnerYear').value, 10) || 1990;
         const p2Zodiac = getZodiac(p2Month, p2Day);
 
-        // Build partner kink map
         const p2Kinks = window.importedPartnerKinks ? { ...window.importedPartnerKinks } : {};
         if (!window.importedPartnerKinks) {
             kinkCatalog.forEach(k => p2Kinks[k.id] = 1);
@@ -1040,103 +1258,107 @@
             });
         }
 
-        // 1. Role Compatibility (max 35 pts)
-        let roleScore = 18;
-        let roleNote = "Flexible / exploratory dynamic.";
+        // 1. Relational Polarity (max 35 pts)
+        let roleScore = 20;
+        let roleNote = "Adaptable relational rhythm with room to trade the lead.";
         const pair = `${p1.role}-${p2Role}`;
         if (["dominant-submissive", "submissive-dominant", "brat-dominant", "dominant-brat", "primal-primal"].includes(pair)) {
             roleScore = 35;
-            roleNote = `High-polarity natural lock (${p1.role} + ${p2Role}).`;
+            roleNote = `Natural magnetic polarity (${p1.role} + ${p2Role}) — one naturally leads while the other deepens into surrender or playful resistance.`;
         } else if (p1.role === "switch" || p2Role === "switch") {
-            roleScore = 30;
-            roleNote = `Adaptable switch synergy allowing reciprocal scene switching.`;
+            roleScore = 31;
+            roleNote = `Fluid switch synergy — effortless role-trading depending on mood.`;
         } else if (p1.role === p2Role) {
-            roleScore = 16;
-            roleNote = `Same-pole dynamic (${p1.role} + ${p2Role}) — works best for co-topping a third or bratty power struggles.`;
+            roleScore = 18;
+            roleNote = `Matching energy poles (${p1.role} + ${p2Role}) — best for co-creating side-by-side or playful power struggles.`;
         }
 
-        // 2. Zodiac & Age Synergy (max 20 pts)
+        // 2. Zodiac & Life-Stage Resonance (max 20 pts)
         const compatibleElements = {
             "Fire": ["Fire", "Air"],
             "Air": ["Air", "Fire"],
             "Earth": ["Earth", "Water"],
             "Water": ["Water", "Earth"]
         };
-        let astroScore = compatibleElements[p1.zodiac.element].includes(p2Zodiac.element) ? 18 : 12;
+        let astroScore = compatibleElements[p1.zodiac.element].includes(p2Zodiac.element) ? 18 : 13;
         const ageDiff = Math.abs(p1.year - p2Year);
         const ageNote = ageDiff === 0 ? "Same birth year" : `${ageDiff} year${ageDiff === 1 ? '' : 's'} apart`;
 
-        // 3. Kink Alignment & Hard-Limit Conflicts (max 45 pts)
+        // 3. Psychological Kink Resonance (max 45 pts)
         let kinkScore = 20;
         const shared = [];
+        const mutualCurious = [];
         const conflicts = [];
 
         kinkCatalog.forEach(k => {
             const v1 = p1.kinks[k.id] || 0;
             const v2 = p2Kinks[k.id] || 0;
+            const shortName = k.name.split('/')[0].trim();
             if (v1 >= 3 && v2 >= 3) {
-                shared.push(k.name.split('(')[0].trim());
+                shared.push(shortName);
                 kinkScore += 5;
+            } else if (v1 >= 2 && v2 >= 2) {
+                mutualCurious.push(shortName);
+                kinkScore += 3;
             } else if ((v1 === 0 && v2 >= 3) || (v2 === 0 && v1 >= 3)) {
-                conflicts.push(k.name.split('(')[0].trim());
+                conflicts.push(shortName);
                 kinkScore -= 8;
             }
         });
 
-        const totalScore = Math.max(15, Math.min(99, roleScore + astroScore + kinkScore));
+        const totalScore = Math.max(18, Math.min(99, roleScore + astroScore + kinkScore));
 
         document.getElementById('matchHeaderTitle').textContent = `${p1.handle} × ${p2Handle}`;
         document.getElementById('matchScoreText').textContent = `${totalScore}%`;
         document.getElementById('matchMeterFill').style.width = `${totalScore}%`;
 
-        let verdict = "Strong creative & erotic synergy with clear overlap in pacing and kinks.";
-        if (totalScore >= 82) verdict = "Elite Match: High polarity, strong kink overlap, and natural on-camera chemistry.";
-        else if (totalScore < 55) verdict = "Proceed With Structured Negotiation: Divergent dynamic poles or hard-limit differences require clear scene boundaries.";
+        let verdict = "Strong psychological resonance with natural chemistry and shared pacing.";
+        if (totalScore >= 82) verdict = "Rare Psychological Lock: High emotional polarity, overlapping secret curiosities, and effortless chemistry.";
+        else if (totalScore < 55) verdict = "Exploratory Match: Different core appetites—lean into your shared curiosities and respect each other's hard boundaries.";
         document.getElementById('matchVerdictText').textContent = verdict;
 
         document.getElementById('matchAstroRoleText').textContent =
             `${p1.zodiac.sign} (${p1.zodiac.element}) + ${p2Zodiac.sign} (${p2Zodiac.element}) • ${ageNote}. ${roleNote}`;
 
-        document.getElementById('sharedKinksBox').innerHTML = shared.length
-            ? shared.map(s => `<span class="tag-pill tag-match">✓ ${s}</span>`).join('')
-            : `<span style="font-size: 0.85rem; color: var(--text-muted);">No overlapping Level 3–4 kinks selected yet.</span>`;
+        const allShared = [
+            ...shared.map(s => `<span class="tag-pill tag-match">✦ Shared Core: ${s}</span>`),
+            ...mutualCurious.map(c => `<span class="tag-pill tag-match" style="opacity:0.85;">★ Mutual Curiosity: ${c}</span>`)
+        ];
+        document.getElementById('sharedKinksBox').innerHTML = allShared.length
+            ? allShared.join('')
+            : `<span style="font-size: 0.85rem; color: var(--text-muted);">Check some of their core kinks on the left—or paste their Profile Code—to map shared desires.</span>`;
 
         document.getElementById('conflictKinksBox').innerHTML = conflicts.length
-            ? conflicts.map(c => `<span class="tag-pill tag-clash">⚠ Hard-Limit Mismatch: ${c}</span>`).join('')
-            : `<span class="tag-pill tag-match">Zero Hard-Limit Conflicts Detected</span>`;
+            ? conflicts.map(c => `<span class="tag-pill tag-clash">⚠ Hard-Limit Respect Zone: ${c}</span>`).join('')
+            : `<span class="tag-pill tag-match">Zero Hard-Limit Conflicts</span>`;
 
-        const topShared = shared.slice(0, 2).join(" & ") || "Sensory & Power Exchange";
+        const topShared = [...shared, ...mutualCurious].slice(0, 2).join(" & ") || "Slow-Burn Sensory & Psychological Tension";
         document.getElementById('collabConceptText').textContent =
-            `Recommended Collab Concept: A 2-part "${topShared}" feature blending ${p1.handle}'s ${archetypeData[p1.archetypeKey].title} framing with ${p2Handle}'s ${p2Role} energy—complete with a filmed pre-scene boundary check-in.`;
+            `Why You Work Together: Blending ${p1.handle}'s ${archetypeData[p1.archetypeKey].title} style with ${p2Handle}'s ${p2Role} energy creates an ideal container for "${topShared}"—especially when you start slow and let the psychological tension build before escalating.`;
     }
 
     function syncProtocolFromProfile() {
         const p = currentProfile;
         if (!p) return;
 
-        document.getElementById('sceneMeta').value = `${p.handle} & Collaborator — ${new Date().toLocaleDateString()}`;
+        document.getElementById('sceneMeta').value = `${p.handle} & Partner — ${new Date().toLocaleDateString()}`;
 
         const defaultHardText = p.hardNos.length > 0
-            ? `Hard No Kinks (from profile): ${p.hardNos.join(', ')}. Additional limits: No strikes to face/neck/joints; immediate stop on numbness.`
-            : `No strikes to face/neck/joints; no permanent scarring; immediate stop on numbness or circulation loss.`;
+            ? `Hard No Dynamics (from profile): ${p.hardNos.join(', ')}. Additional limits: No strikes to face/neck/joints; immediate stop on numbness or discomfort.`
+            : `No strikes to face/neck/joints; no permanent marks; immediate stop on numbness, circulation loss, or verbal/non-verbal signal.`;
         document.getElementById('hardLimits').value = defaultHardText;
-
-        // Pre-check aftercare based on recharge preference
-        document.getElementById('ac_quiet').checked = (p.recharge === "quiet" || p.recharge === "cuddles");
-        document.getElementById('ac_verbal').checked = (p.recharge === "cuddles" || p.recharge === "debrief");
-        document.getElementById('ac_snack').checked = (p.recharge === "banter");
 
         generateProtocol();
     }
 
     function generateProtocol() {
-        const meta = document.getElementById('sceneMeta').value.trim() || "[Enter Participant Handles & Date]";
+        const meta = document.getElementById('sceneMeta').value.trim() || "[Enter Participant Names & Date]";
         const hardLimits = document.getElementById('hardLimits').value.trim() || "[Specify absolute hard limits]";
         const safewords = document.getElementById('safewords').value.trim();
-        const safetyNotes = document.getElementById('safetyNotes').value.trim() || "[EMT shears within arm's reach; circulation check every 3 mins; raw footage review before upload]";
+        const safetyNotes = document.getElementById('safetyNotes').value.trim() || "[Safety shears within arm's reach; circulation check every 3 mins; mutual review before sharing]";
 
         const selectedEdge = Array.from(document.querySelectorAll('#edgeItems input:checked')).map(cb => `  [x] ${cb.value}`);
-        const edgeSection = selectedEdge.length > 0 ? selectedEdge.join('\n') : "  [ ] No extreme edge-play items checked above";
+        const edgeSection = selectedEdge.length > 0 ? selectedEdge.join('\n') : "  [ ] No high-intensity edge elements checked above";
 
         const selectedAftercare = Array.from(document.querySelectorAll('#aftercareItems input:checked')).map(cb => `  [x] ${cb.value}`);
         const aftercareSection = selectedAftercare.length > 0 ? selectedAftercare.join('\n') : "  [ ] No aftercare items checked above";
@@ -1144,12 +1366,12 @@
         const archTitle = currentProfile ? archetypeData[currentProfile.archetypeKey].title : "Creator Archetype";
 
         const docText = `====================================================================
-PRE-SCENE EXTREME / EDGE PLAY NEGOTIATION & AFTERCARE PROTOCOL
+PRE-SCENE BOUNDARY, EDGE PLAY & AFTERCARE AGREEMENT
 ====================================================================
 PARTICIPANTS & DATE: ${meta}
-CREATOR ARCHETYPE:   ${archTitle}
+CREATOR STYLE:       ${archTitle}
 
-1. AGREED EDGE / EXTREME PLAY ELEMENTS IN SCOPE:
+1. AGREED HIGH-INTENSITY / EDGE ELEMENTS IN SCOPE:
 ${edgeSection}
 
 2. HARD LIMITS (ABSOLUTE NON-NEGOTIABLES — ZERO TOLERANCE):
@@ -1157,17 +1379,17 @@ ${hardLimits}
 
 3. SAFEWORD & NON-VERBAL STOP SIGNALS:
 ${safewords}
-* Rule: Any participant (or camera operator) calling RED or giving the non-verbal stop signal halts all action and recording immediately without question.
+* Rule: Any participant calling RED or giving the non-verbal stop signal halts all action and recording immediately without question.
 
-4. HEALTH, SAFETY & CONTENT CONSENT PARAMETERS:
+4. HEALTH, SAFETY & PRIVACY CONSENT:
 ${safetyNotes}
-* Filming & Distribution Check: All participants retain the right to review raw edge-play footage prior to publication and request cuts if any boundary or unexpected reaction occurred.
+* Review Check: All participants retain the right to review footage prior to publication and remove anything that crossed an emotional or physical boundary.
 
 5. MANDATORY POST-SCENE AFTERCARE PLAN:
 ${aftercareSection}
 
 --------------------------------------------------------------------
-CONSENT ACKNOWLEDGMENT (Sign / Initial Before Filming):
+CONSENT ACKNOWLEDGMENT (Sign / Initial Before Starting):
 Participant 1: _______________________   Time: __________
 Participant 2: _______________________   Time: __________
 ====================================================================`;
@@ -1205,7 +1427,7 @@ Participant 2: _______________________   Time: __________
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Edge_Play_Negotiation_Aftercare_Protocol.txt';
+        a.download = 'Boundary_And_Aftercare_Agreement.txt';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
