@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creator Soul — Creator Style &amp; Compatibility Discovery Suite (v5)</title>
-    <meta name="description" content="Creator Soul is a private, browser-only discovery suite for adult creators: find your signature style, compare compatibility with a partner, plan monetization tiers, and build a boundary &amp; aftercare agreement. No servers, no tracking. 18+ only.">
+    <title>Creator Soul — Creator Style &amp; Compatibility Discovery Suite (v6)</title>
+    <meta name="description" content="Creator Soul is a private, browser-only discovery suite for adult creators: explore the psychology behind your desires, find your signature style, compare compatibility with a partner, plan monetization tiers, and build a boundary &amp; aftercare agreement. No servers, no tracking. 18+ only.">
     <meta name="theme-color" content="#0e1014">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Creator Soul — Creator Style &amp; Compatibility Discovery Suite">
@@ -367,6 +367,28 @@
         .platform-note { padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; }
         .platform-note:last-child { border-bottom: none; }
         .platform-note strong { color: #c4b5fd; }
+        /* v6: psychological drivers */
+        .psy-progress-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+        .psy-progress-track { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 999px; height: 14px; overflow: hidden; margin: 0.5rem 0; }
+        .psy-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent), var(--gold)); transition: width 0.45s ease; }
+        .psy-milestone { color: #f9a8d4; font-size: 0.9rem; font-weight: 600; }
+        .micro-reveal { display: none; margin-top: 0.8rem; background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.45); border-left: 4px solid var(--accent); border-radius: 10px; padding: 0.9rem 1.1rem; font-size: 0.92rem; }
+        .micro-reveal.show { display: block; animation: fadeIn 0.3s ease; }
+        .scenario-q { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 0.85rem; }
+        .scenario-q .scenario-label { font-weight: 700; color: #fff; margin-bottom: 0.55rem; font-size: 0.95rem; }
+        .driver-row { margin-bottom: 0.9rem; }
+        .driver-head { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; font-size: 0.92rem; }
+        .driver-name { font-weight: 700; color: #fff; }
+        .driver-pct { color: #f9a8d4; font-weight: 800; }
+        .driver-track { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 999px; height: 13px; overflow: hidden; margin: 0.3rem 0; }
+        .driver-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; transition: width 0.5s ease; }
+        .driver-why { font-size: 0.88rem; color: #d1d5db; }
+        .hidden-driver { background: rgba(245,158,11,0.09); border: 1px solid rgba(245,158,11,0.5); border-left: 4px solid var(--gold); border-radius: 10px; padding: 1rem 1.15rem; margin-top: 1rem; font-size: 0.92rem; }
+        .driver-fit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.8rem; margin: 0.7rem 0; }
+        .driver-fit-box { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.88rem; }
+        .driver-fit-box strong { color: #c4b5fd; }
+        .explore-prompt { background: rgba(139,92,246,0.12); border: 1px solid var(--primary); border-radius: 10px; padding: 1rem 1.15rem; font-size: 0.93rem; margin-top: 0.8rem; }
+        .fine-print { color: var(--text-muted); font-size: 0.78rem; margin-top: 0.9rem; }
         #printArea { display: none; }
         @media print {
             body { background: #fff; color: #111; padding: 0; }
@@ -411,8 +433,8 @@
             <span>🔒 100% Private &amp; Browser-Only — Zero Servers, Zero Tracking · Answers autosave only in your browser</span>
         </div>
         <h1>Creator Soul, Psychological Kink &amp; Niche Discovery Suite</h1>
-        <p class="subtitle">Uncover your natural allure, private solo triggers, untapped psychological kinks, and the exact creator style that sets you apart from everyone else.</p>
-        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Creator Soul v5 · Adults 18+ only</p>
+        <p class="subtitle">Explore the psychology behind your wants, desires, and kinks — solo or with a partner. Uncover your hidden drivers, your natural allure, and the exact creator style that sets you apart. About 5–7 minutes, half self-discovery, half chemistry.</p>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Creator Soul v6 · Adults 18+ only</p>
     </header>
 
     <div class="utility-bar">
@@ -463,6 +485,15 @@
     <!-- STEP 1: DEEP PSYCHOLOGICAL, SOLO HABIT & KINK PROFILER              -->
     <!-- =================================================================== -->
     <section id="step-1" class="tab-content active">
+        <div class="psy-progress-wrap" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+                <strong>🧠 Your Psychological Signature is forming…</strong>
+                <span id="psyProgressCount" style="color:var(--text-muted); font-size:0.85rem;">0 of 10 scenario questions answered</span>
+            </div>
+            <div class="psy-progress-track"><div class="psy-progress-fill" id="psyProgressFill"></div></div>
+            <div class="psy-milestone" id="psyMilestone">Start with the scenarios below — go with your gut, not your résumé. 😏</div>
+            <div class="micro-reveal" id="microReveal"></div>
+        </div>
         <!-- Section 1: Identity, Birthday & Core Energy -->
         <div class="grid-2">
             <div class="card">
@@ -579,9 +610,22 @@
             </div>
         </div>
 
+
+        <!-- Section 2.5: Psychological Driver Scenarios (v6) -->
+        <div class="card" style="border-color: var(--accent);">
+            <span class="badge badge-accent">Part 3: The Psychology Underneath</span>
+            <h2>Ten Little Scenarios, One Honest Pattern</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                No clinical labels, no right answers. Pick the option that pulls at you — even if you'd never say it out loud.
+                These ten choices map the <strong>drivers</strong> underneath your desires: why certain dynamics charge you, and why your kinks cluster the way they do.
+            </p>
+            <div id="psyQuestionsContainer"><!-- Populated by JS --></div>
+            <p class="fine-print">For self-exploration and entertainment — not therapy, diagnosis, or medical advice. Your answers never leave this browser.</p>
+        </div>
+
         <!-- Section 3: Non-Standard Psychological Kink Spectrum -->
         <div class="card">
-            <span class="badge badge-gold">Part 3: Psychological &amp; Unconventional Kink Spectrum</span>
+            <span class="badge badge-gold">Part 4: Psychological &amp; Unconventional Kink Spectrum</span>
             <h2>Beyond the Basics: Rate Your Curiosity Across Psychological &amp; Niche Dynamics</h2>
             <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1rem;">
                 Be honest with yourself—even <strong>"Secretly Curious"</strong> helps uncover psychological niches you haven't explored yet. Anything marked <strong>"Hard No"</strong> is automatically locked into your Step 5 boundaries.
@@ -624,6 +668,20 @@
                     <div id="resMagneticTrait" style="font-size: 0.9rem; color: #e5e7eb; margin-top: 0.2rem;"></div>
                 </div>
             </div>
+        </div>
+
+        <!-- Psychological Signature (v6) -->
+        <div class="card" style="border-color: var(--accent);">
+            <span class="badge badge-accent">Your Psychological Signature</span>
+            <h2>The Drivers Underneath Your Desires</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                Kinks are the surface. These seven drivers are the current running underneath — scored from your scenario choices,
+                your solo habits, what you find magnetic in others, and your curiosity ratings.
+            </p>
+            <div id="driverBarsContainer"></div>
+            <div id="signatureNarrative" style="margin-top:1rem; font-size:0.94rem;"></div>
+            <div id="hiddenDriverBox"></div>
+            <p class="fine-print">A mirror for self-exploration, not a diagnosis. If something here surprises you, that surprise is the interesting part.</p>
         </div>
 
         <!-- Untapped / Hidden Kinks With Psychological Justification -->
@@ -792,7 +850,11 @@
                 <h3>3. Hard-Limit Mismatches &amp; Respect Zones</h3>
                 <div id="conflictKinksBox" style="margin-bottom: 0.85rem;"></div>
 
-                <h3>4. How Your Styles Complement Each Other</h3>
+                <h3>4. Where Your Psychologies Interlock</h3>
+                <div id="driverFitBox"></div>
+                <div class="explore-prompt" id="explorePromptBox"></div>
+
+                <h3>5. How Your Styles Complement Each Other</h3>
                 <p id="collabConceptText" style="font-size: 0.89rem; color: #e5e7eb; background: var(--bg-dark); padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border);"></p>
             </div>
         </div>
@@ -1121,6 +1183,306 @@
     const LS_HISTORY = 'creatorSoul.v5.history';
     const LS_AGE = 'creatorSoul.ageConfirmed';
 
+    // ================= v6: Psychological driver layer =================
+    const driverData = {
+        power:        { name: "The Power Current",        short: "Power",        tagline: "Control, surrender, and who holds the reins",
+            why: "For you, desire has a steering wheel. Whether you're guiding or handing over control, the charge comes from the exchange itself — trust made tangible, decisions made delicious. That's why dynamics with clear roles, rules, or surrender keep pulling you back.",
+            creator: "Lead with polarity: scenes and series where the power dynamic is the story, not the backdrop.",
+            pairHigh: "You both feel the pull of power — with clear roles this is electricity; without them, it's a tug-of-war. Name who leads, and when it flips.",
+            prompt: "Trade the reins for one scene: whoever usually leads, surrenders — then talk about what surprised you both." },
+        seen:         { name: "The Spotlight Hunger",     short: "Being Seen",   tagline: "Being watched, admired, exposed — or deliciously hidden",
+            why: "Being perceived is your accelerant. Admiration, evaluation, a gaze that lingers a second too long — or the secret thrill of almost being caught. Your kinks cluster around visibility because attention itself is arousing to you.",
+            creator: "Mirrors, eye contact, reveal pacing, and audience interaction are your natural stagecraft.",
+            pairHigh: "You both run on being seen — take turns being the spectacle and the audience, and nobody has to shrink.",
+            prompt: "One of you performs, the other only watches and narrates what they see. Then switch. Notice which seat undid you more." },
+        tension:      { name: "The Slow Burn",            short: "Tension",      tagline: "Anticipation, denial, and the ache of almost",
+            why: "You don't chase release — you chase the build. Waiting, teasing, being made to earn it: anticipation stretches your arousal into something psychological. That's why edging, denial, and unresolved tension show up again and again in your answers.",
+            creator: "Serialised teasing, timers, polls, and cliffhangers turn your pacing into a subscription engine.",
+            pairHigh: "You both savour the ache — build rituals of delay together and the payoff will feel earned, not rushed.",
+            prompt: "Set a timer and a rule: no release until it rings, only teasing allowed. Debrief on when it got hardest to wait." },
+        devotion:     { name: "The Devotion Circuit",     short: "Devotion",     tagline: "Praise, worship, service, and being chosen",
+            why: "Words land on you like touch. Being praised, adored, served — or pouring that devotion into someone else — is where your desire lives. Your kinks cluster around affirmation because feeling chosen is the real turn-on.",
+            creator: "Praise-forward content, devotion rituals, and intimate fan rituals will feel effortless and genuine.",
+            pairHigh: "You both speak devotion fluently — say the appreciative things out loud, often; it is not extra, it is the main event.",
+            prompt: "Take turns: two minutes of uninterrupted praise and appreciation, no deflecting, no joking it away. Just receive it." },
+        transgression:{ name: "The Forbidden Spark",      short: "Forbidden",    tagline: "Taboo, secrecy, and the thrill of crossing a line (consensually)",
+            why: "The word 'shouldn't' is an aphrodisiac for you. Secrecy, taboo themes, and negotiated rule-breaking give your desire its voltage — the line itself is part of the pleasure, which is why forbidden scenarios keep surfacing in your answers.",
+            creator: "Secret-identity, hidden-life, and 'our little secret' framing fits your brand — keep it clearly consensual and fictional where needed.",
+            pairHigh: "You both love a shared secret — invent private rituals and code words; the conspiracy is half the chemistry.",
+            prompt: "Invent a secret signal only you two understand, and use it in an ordinary public moment this week. Feel the charge of nobody else knowing." },
+        intimacy:     { name: "The Deep End",             short: "Intimacy",     tagline: "Vulnerability, emotional exposure, and being truly known",
+            why: "For you, naked is emotional before it's physical. Confession, trembling honesty, being seen at your most unguarded — that's where your desire catches fire. Your kinks cluster around closeness because trust is your aphrodisiac.",
+            creator: "Confessionals, pillow talk, and unfiltered real-reaction content are your differentiator.",
+            pairHigh: "You both crave depth — protect time for the unguarded conversations; they are foreplay, not a prelude to skip.",
+            prompt: "Each confess one desire you've never said out loud. No acting on it required — just witness each other saying it." },
+        sensation:    { name: "The Body Takeover",        short: "Sensation",    tagline: "Texture, intensity, and being overwhelmed in your skin",
+            why: "Your body is the main character. Texture, temperature, rhythm, intensity — when sensation floods in, your mind finally goes quiet. That's why sensory and endurance dynamics keep calling to you: overwhelm is your reset button.",
+            creator: "Sensory experiments, close-mic sound, and reaction-focused content showcase your genuine responses.",
+            pairHigh: "You're both body-first — explore sensation slowly and narrate what you feel; your reactions feed each other.",
+            prompt: "Blindfold, three textures, slow pace. The receiver only describes sensations out loud. Then trade places." }
+    };
+    const driverKeys = Object.keys(driverData);
+
+    // 10 scenario questions; each option weights drivers (fun first, psychology underneath)
+    const psyQuestions = [
+        { id: "psy1", q: "Pick the scene that pulls you in fastest:", options: [
+            { t: "A calm voice saying, \"Don't move. I'll decide when.\"", w: { power: 3, tension: 2 } },
+            { t: "Being watched in a mirror, knowing exactly how good you look", w: { seen: 3, devotion: 1 } },
+            { t: "A whispered confession nobody else has ever heard", w: { intimacy: 3, transgression: 1 } },
+            { t: "Ice, silk, then fingernails — sensation stacking until thought stops", w: { sensation: 3, tension: 1 } } ] },
+        { id: "psy2", q: "Which compliment would undo you?", options: [
+            { t: "\"You're so good for me. Exactly like that.\"", w: { devotion: 3, power: 1 } },
+            { t: "\"I can't stop thinking about you. You're trouble.\"", w: { transgression: 2, seen: 2 } },
+            { t: "\"I trust you completely. Do what you want with me.\"", w: { power: 3, intimacy: 1 } },
+            { t: "\"Nobody gets to see this side of you but me.\"", w: { intimacy: 2, seen: 2 } } ] },
+        { id: "psy3", q: "It's been building all day. The hottest part is…", options: [
+            { t: "The waiting itself — every almost-touch, every delay", w: { tension: 3, power: 1 } },
+            { t: "Knowing it's a secret nobody around you suspects", w: { transgression: 3, seen: 1 } },
+            { t: "Finally being overwhelmed until your mind goes blank", w: { sensation: 3 } },
+            { t: "Feeling completely chosen, wanted, claimed", w: { devotion: 3, intimacy: 1 } } ] },
+        { id: "psy4", q: "Choose your poison:", options: [
+            { t: "Rules, rituals, and earning your reward", w: { power: 3, devotion: 1 } },
+            { t: "Breaking a rule you both agreed to break", w: { transgression: 3, power: 1 } },
+            { t: "Being displayed and admired like art", w: { seen: 3, devotion: 1 } },
+            { t: "Slow, close, eye-contact-heavy everything", w: { intimacy: 3, tension: 1 } } ] },
+        { id: "psy5", q: "Your fantasy replays one moment. It's…", options: [
+            { t: "The second control changed hands", w: { power: 3, tension: 1 } },
+            { t: "The look on their face watching you lose composure", w: { seen: 3, sensation: 1 } },
+            { t: "Being held at the edge, begging, denied again", w: { tension: 3, devotion: 1 } },
+            { t: "Hearing your name said like a prayer", w: { devotion: 3, intimacy: 1 } } ] },
+        { id: "psy6", q: "What makes a scene unforgettable?", options: [
+            { t: "It felt a little dangerous, a little forbidden", w: { transgression: 3, sensation: 1 } },
+            { t: "I felt completely known — no mask left", w: { intimacy: 3, seen: 1 } },
+            { t: "My body was pushed past what I thought I could take", w: { sensation: 3, power: 1 } },
+            { t: "The tension never fully resolved — it lingered for days", w: { tension: 3, transgression: 1 } } ] },
+        { id: "psy7", q: "Pick a power dynamic for the evening:", options: [
+            { t: "I lead. They melt. Simple as that.", w: { power: 3, devotion: 1 } },
+            { t: "I surrender. Decisions are someone else's problem tonight.", w: { power: 3, intimacy: 1 } },
+            { t: "We tease and wrestle for it — loser submits", w: { power: 2, tension: 2 } },
+            { t: "No roles — just two people reading each other", w: { intimacy: 3, sensation: 1 } } ] },
+        { id: "psy8", q: "Which secret would you most enjoy keeping?", options: [
+            { t: "A hidden toy / hidden instructions in a public place", w: { transgression: 2, seen: 2, power: 1 } },
+            { t: "A private ritual only the two of you understand", w: { intimacy: 2, devotion: 2 } },
+            { t: "How close to the edge you were all day", w: { tension: 3, seen: 1 } },
+            { t: "That the composed one is secretly the wild one", w: { seen: 2, transgression: 2 } } ] },
+        { id: "psy9", q: "Afterwards, what do you crave most?", options: [
+            { t: "Praise, reassurance, being told I was perfect", w: { devotion: 3, intimacy: 1 } },
+            { t: "Quiet closeness — skin, breath, no talking", w: { intimacy: 3, sensation: 1 } },
+            { t: "Already planning the next round of teasing", w: { tension: 2, transgression: 1, power: 1 } },
+            { t: "That floaty, wrung-out, body-buzzing calm", w: { sensation: 3 } } ] },
+        { id: "psy10", q: "Honestly? The thing you want that you rarely ask for:", options: [
+            { t: "To be wanted so much it overrides politeness", w: { devotion: 2, transgression: 2 } },
+            { t: "To let go completely and be taken care of", w: { power: 2, intimacy: 2 } },
+            { t: "To be seen — really seen — and still adored", w: { seen: 2, intimacy: 2 } },
+            { t: "To be kept wanting longer than feels fair", w: { tension: 3, power: 1 } } ] }
+    ];
+
+    // Which drivers each kink feeds (for deriving signal from curiosity ratings)
+    const kinkDriverMap = {
+        somnophilia: { power: 2, intimacy: 1 }, voyeur_mirror: { seen: 3 },
+        freeuse: { devotion: 2, transgression: 1 }, objectification: { seen: 2, power: 1 },
+        edging_ruined: { tension: 3, sensation: 1 }, praise_worship: { devotion: 3 },
+        degradation_exposure: { seen: 2, transgression: 2 }, voice_hypno: { power: 2, intimacy: 1 },
+        sensory_deprivation: { sensation: 3 }, primal_predator: { sensation: 2, power: 1 },
+        remote_control: { transgression: 2, seen: 1, power: 1 }, protocol_ritual: { power: 2, devotion: 1 },
+        cnc_ravishment: { power: 2, transgression: 1, sensation: 1 }, cuckquean_voyeur: { seen: 3, transgression: 1 }
+    };
+
+    function psyAnswers() {
+        const out = {};
+        psyQuestions.forEach(q => {
+            const el = document.querySelector(`input[name="${q.id}"]:checked`);
+            out[q.id] = el ? parseInt(el.value, 10) : null;
+        });
+        return out;
+    }
+
+    function scoreDrivers(p) {
+        const raw = {}; driverKeys.forEach(k => raw[k] = 0);
+        const add = (w, mult) => { if (!w) return; Object.entries(w).forEach(([k, v]) => { raw[k] += v * (mult || 1); }); };
+
+        // 1) Scenario choices (strongest signal)
+        const answers = (p && p.psy) ? p.psy : psyAnswers();
+        psyQuestions.forEach(q => {
+            const idx = answers[q.id];
+            if (idx != null && q.options[idx]) add(q.options[idx].w, 2);
+        });
+
+        // 2) Existing answers
+        if (p) {
+            if (p.role === 'dominant' || p.role === 'submissive') add({ power: 3 });
+            if (p.role === 'brat') add({ power: 2, tension: 2, transgression: 1 });
+            if (p.role === 'primal') add({ sensation: 3, power: 1 });
+            if (p.role === 'switch') add({ power: 2, intimacy: 1 });
+            if (p.social === 'audience') add({ seen: 3 });
+            if (p.social === 'duo') add({ intimacy: 2 });
+            if (p.social === 'group') add({ seen: 2, transgression: 1 });
+            if (p.allure === 'restraint') add({ tension: 2, power: 1 });
+            if (p.allure === 'vulnerability') add({ intimacy: 3 });
+            if (p.allure === 'wit') add({ tension: 2, transgression: 1 });
+            if (p.allure === 'voice') add({ intimacy: 2, power: 1 });
+            if (p.allure === 'competence') add({ power: 3 });
+            if (p.solo === 'edging') add({ tension: 3 });
+            if (p.solo === 'scenario') add({ transgression: 2, power: 1 });
+            if (p.solo === 'sensory') add({ sensation: 3 });
+            if (p.solo === 'watched') add({ seen: 3, power: 1 });
+            if (p.solo === 'release') add({ sensation: 3 });
+            if (p.watch === 'authentic') add({ intimacy: 2 });
+            if (p.watch === 'pov_voice') add({ intimacy: 2, devotion: 1 });
+            if (p.watch === 'moody_art') add({ tension: 2, seen: 1 });
+            if (p.watch === 'power_play') add({ power: 2, tension: 2 });
+            if (p.watch === 'skill_edge') add({ sensation: 2, power: 1 });
+            if (p.creatorWant === 'intimacy') add({ intimacy: 3 });
+            if (p.creatorWant === 'tension') add({ tension: 3 });
+            if (p.creatorWant === 'playful') add({ transgression: 2, tension: 1 });
+            if (p.creatorWant === 'trust') add({ devotion: 2, power: 1 });
+            if (p.comfort === 'mysterious') add({ seen: 2, tension: 1 });
+            if (p.comfort === 'conversational') add({ intimacy: 2, devotion: 1 });
+            if (p.comfort === 'commanding') add({ power: 3, seen: 1 });
+            if (p.comfort === 'interactive') add({ seen: 2, sensation: 1 });
+
+            // 3) Kink curiosity ratings (0-4; only positive curiosity counts)
+            Object.entries(p.kinks || {}).forEach(([id, val]) => {
+                if (val >= 2) add(kinkDriverMap[id], (val - 1) * 0.6);
+            });
+        }
+
+        // Normalize to 0-100 against a realistic ceiling
+        const scores = {};
+        driverKeys.forEach(k => { scores[k] = Math.max(4, Math.min(98, Math.round((raw[k] / 26) * 100))); });
+        const ranked = driverKeys.slice().sort((a, b) => scores[b] - scores[a]);
+        return { raw, scores, ranked, top: ranked.slice(0, 3) };
+    }
+
+    function hiddenDriverFor(p, drv) {
+        // A driver the choices betray but the kink ratings understate:
+        // ranked 3rd-5th, decent score, yet its mapped kinks average low.
+        for (const key of drv.ranked.slice(2, 5)) {
+            if (drv.scores[key] < 32) continue;
+            const mapped = Object.keys(kinkDriverMap).filter(id => kinkDriverMap[id][key]);
+            if (!mapped.length) continue;
+            const avg = mapped.reduce((a, id) => a + (p.kinks[id] || 0), 0) / mapped.length;
+            if (avg <= 2.1) return key;
+        }
+        return null;
+    }
+
+    function renderSignature() {
+        const p = currentProfile;
+        const box = document.getElementById('driverBarsContainer');
+        if (!p || !box || !p.drivers) return;
+        const drv = p.drivers;
+        box.innerHTML = drv.ranked.map(key => {
+            const d = driverData[key];
+            const isTop = drv.top.includes(key);
+            return `<div class="driver-row">
+                <div class="driver-head"><span class="driver-name">${isTop ? '✦ ' : ''}${d.name}</span><span class="driver-pct">${drv.scores[key]}%</span></div>
+                <div class="driver-track"><div class="driver-fill" style="width:${drv.scores[key]}%"></div></div>
+                <div class="driver-why"><em>${d.tagline}.</em>${isTop ? ' ' + d.why : ''}</div>
+            </div>`;
+        }).join('');
+
+        const [a, b] = drv.top;
+        document.getElementById('signatureNarrative').innerHTML =
+            `<p><strong>Your signature blend:</strong> ${driverData[a].name} leads, with ${driverData[b].name} close behind. ` +
+            `That pairing is why your desires cluster the way they do — and it's exactly what your creator style should be built on: ` +
+            `${driverData[a].creator} ${driverData[b].creator}</p>`;
+
+        const hidden = hiddenDriverFor(p, drv);
+        document.getElementById('hiddenDriverBox').innerHTML = hidden
+            ? `<div class="hidden-driver"><strong>👀 Your quiet driver: ${driverData[hidden].name}.</strong> ` +
+              `You rated its obvious kinks modestly, but your scenario choices keep pointing at it — ${driverData[hidden].tagline.toLowerCase()}. ` +
+              `Sometimes the thing we don't claim out loud is the thing quietly running the show. Worth exploring gently, solo or with a trusted partner.</div>`
+            : '';
+    }
+
+    function partnerDrivers(p2Kinks, p2Role, imported) {
+        if (imported && typeof imported === 'object' && driverKeys.some(k => typeof imported[k] === 'number')) {
+            const scores = {};
+            driverKeys.forEach(k => scores[k] = Math.max(4, Math.min(98, Math.round(imported[k] || 4))));
+            const ranked = driverKeys.slice().sort((x, y) => scores[y] - scores[x]);
+            return { scores, ranked, top: ranked.slice(0, 3), fromCode: true };
+        }
+        // Derive from manual partner inputs (role + checked kinks)
+        const raw = {}; driverKeys.forEach(k => raw[k] = 0);
+        if (p2Role === 'dominant' || p2Role === 'submissive') raw.power += 6;
+        if (p2Role === 'brat') { raw.power += 4; raw.tension += 4; }
+        if (p2Role === 'primal') raw.sensation += 6;
+        if (p2Role === 'switch') raw.power += 4;
+        Object.entries(p2Kinks || {}).forEach(([id, val]) => {
+            if (val >= 2 && kinkDriverMap[id]) {
+                Object.entries(kinkDriverMap[id]).forEach(([k, v]) => { raw[k] += v * (val - 1) * 0.9; });
+            }
+        });
+        const scores = {};
+        driverKeys.forEach(k => scores[k] = Math.max(4, Math.min(98, Math.round((raw[k] / 20) * 100))));
+        const ranked = driverKeys.slice().sort((x, y) => scores[y] - scores[x]);
+        return { scores, ranked, top: ranked.slice(0, 3), fromCode: false };
+    }
+
+    function renderDriverFit(p1, p2Handle, p2Drv) {
+        const box = document.getElementById('driverFitBox');
+        const promptBox = document.getElementById('explorePromptBox');
+        if (!box || !p1.drivers) return;
+        const s1 = p1.drivers.scores, s2 = p2Drv.scores;
+        const interlock = [], watch = [];
+        driverKeys.forEach(k => {
+            const d = driverData[k];
+            if (s1[k] >= 45 && s2[k] >= 45) interlock.push({ k, text: `<strong>${d.name}</strong> (${s1[k]}% × ${s2[k]}%) — ${d.pairHigh}` });
+            else if (Math.abs(s1[k] - s2[k]) >= 38 && Math.max(s1[k], s2[k]) >= 55) {
+                const who = s1[k] > s2[k] ? p1.handle : p2Handle;
+                watch.push({ k, text: `<strong>${d.name}</strong> (${s1[k]}% × ${s2[k]}%) — ${who} runs much hotter here. Not a dealbreaker: it's an invitation to negotiate pace, not a mismatch to fix.` });
+            }
+        });
+        const topShared = interlock[0] || null;
+        box.innerHTML = `<div class="driver-fit-grid">
+            <div class="driver-fit-box"><strong>✦ Where you interlock</strong><br>${interlock.length ? interlock.slice(0, 3).map(i => i.text).join('<br><br>') : 'No strongly shared driver yet — paste their Profile Code (or check more of their kinks) for a sharper read. Different drivers can still complement beautifully.'}</div>
+            <div class="driver-fit-box"><strong>◐ Where you differ</strong><br>${watch.length ? watch.slice(0, 3).map(i => i.text).join('<br><br>') : 'No big driver gaps — your psychologies run at a similar temperature. The work is keeping it interesting, not bridging a divide.'}</div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-muted);">${escapeHtml(p1.handle)}'s top drivers: ${p1.drivers.top.map(k => driverData[k].short).join(' · ')} &nbsp;|&nbsp; ${escapeHtml(p2Handle)}'s: ${p2Drv.top.map(k => driverData[k].short).join(' · ')}${p2Drv.fromCode ? '' : ' (estimated from manual inputs — their Profile Code gives the full signature)'}</p>`;
+
+        const promptKey = topShared ? topShared.k : p1.drivers.top[0];
+        promptBox.innerHTML = `<strong>💬 Explore together:</strong> ${driverData[promptKey].prompt}`;
+    }
+
+    // ---- Progress + mid-quiz micro-reveal ----
+    const psyMilestones = [
+        [0, "Start with the scenarios below — go with your gut, not your résumé. 😏"],
+        [1, "One down. Your pattern is already twitching…"],
+        [3, "Interesting. A shape is forming — keep going."],
+        [5, "Halfway. Your signature is starting to show its hand."],
+        [7, "Almost there — the last few choices sharpen the picture."],
+        [9, "One more. Then we name what you've been circling."],
+        [10, "All ten answered. Your Psychological Signature is ready below. 🔥"]
+    ];
+    function updatePsyProgress() {
+        const answers = psyAnswers();
+        const done = Object.values(answers).filter(v => v != null).length;
+        const fill = document.getElementById('psyProgressFill');
+        const count = document.getElementById('psyProgressCount');
+        const mile = document.getElementById('psyMilestone');
+        if (fill) fill.style.width = (done * 10) + '%';
+        if (count) count.textContent = `${done} of 10 scenario questions answered`;
+        if (mile) {
+            let text = psyMilestones[0][1];
+            psyMilestones.forEach(([n, t]) => { if (done >= n) text = t; });
+            mile.textContent = text;
+        }
+        const reveal = document.getElementById('microReveal');
+        if (reveal) {
+            if (done >= 5) {
+                const partial = scoreDrivers({ psy: answers, kinks: {} });
+                const topKey = partial.ranked[0];
+                reveal.innerHTML = `<strong>👀 A whisper from your answers so far:</strong> ${driverData[topKey].name} is leading — ${driverData[topKey].tagline.toLowerCase()}. ` +
+                    `Finish the scenarios and rate the spectrum below to see your full signature, including the driver you might not claim out loud.`;
+                reveal.classList.add('show');
+            } else {
+                reveal.classList.remove('show');
+            }
+        }
+    }
+
+
     function initForms() {
         const levels = [
             { val: 0, label: "Hard No" },
@@ -1155,6 +1517,15 @@
             </label>
         `).join('');
         document.getElementById('partnerQuickKinks').innerHTML = partnerQuickHTML;
+
+        document.getElementById('psyQuestionsContainer').innerHTML = psyQuestions.map((q, qi) => `
+            <div class="scenario-q">
+                <div class="scenario-label">${qi + 1}. ${q.q}</div>
+                <div class="pill-group">
+                    ${q.options.map((o, oi) => `<label class="pill-option"><input type="radio" name="${q.id}" value="${oi}" onchange="updatePsyProgress()"><span>${o.t}</span></label>`).join('')}
+                </div>
+            </div>
+        `).join('');
     }
 
     function getZodiac(month, day) {
@@ -1248,8 +1619,10 @@
 
         currentProfile = {
             handle, month, day, year, zodiac, role, social, allure, solo, watch, creatorWant, comfort,
-            kinks, hardNos, curiousKinks, coreKinks, archetypeKey: bestArchetypeKey
+            kinks, hardNos, curiousKinks, coreKinks, archetypeKey: bestArchetypeKey,
+            psy: psyAnswers()
         };
+        currentProfile.drivers = scoreDrivers(currentProfile);
 
         renderResults();
         syncProtocolFromProfile();
@@ -1344,10 +1717,13 @@
             </div>
         `).join('');
 
+        renderSignature();
+
         // Shareable Profile Code
         const sharePayload = {
             h: p.handle, m: p.month, d: p.day, y: p.year,
-            r: p.role, a: p.archetypeKey, al: p.allure, so: p.solo, k: p.kinks
+            r: p.role, a: p.archetypeKey, al: p.allure, so: p.solo, k: p.kinks,
+            dv: p.drivers ? p.drivers.scores : null, v: 6
         };
         document.getElementById('myProfileCodeBox').textContent = btoa(unescape(encodeURIComponent(JSON.stringify(sharePayload))));
         drawResultCard();
@@ -1376,6 +1752,7 @@
                 });
                 window.importedPartnerKinks = decoded.k;
             }
+            window.importedPartnerDrivers = decoded.dv || null;
             runCompatibilityMatch();
         } catch (e) {
             // Wait for complete Base64 string
@@ -1474,6 +1851,8 @@
         document.getElementById('conflictKinksBox').innerHTML = conflicts.length
             ? conflicts.map(c => `<span class="tag-pill tag-clash">⚠ Hard-Limit Respect Zone: ${c}</span>`).join('')
             : `<span class="tag-pill tag-match">Zero Hard-Limit Conflicts</span>`;
+
+        renderDriverFit(p1, p2Handle, partnerDrivers(p2Kinks, p2Role, window.importedPartnerDrivers));
 
         const topShared = [...shared, ...mutualCurious].slice(0, 2).join(" & ") || "Slow-Burn Sensory & Psychological Tension";
         document.getElementById('collabConceptText').textContent =
@@ -1638,6 +2017,7 @@ Participant 2: _______________________   Time: __________
                 step: currentStep,
                 protocolUserEdited: protocolUserEdited,
                 importedPartnerKinks: window.importedPartnerKinks || null,
+                importedPartnerDrivers: window.importedPartnerDrivers || null,
                 fields: fields
             };
             localStorage.setItem(LS_STATE, JSON.stringify(state));
@@ -1662,6 +2042,7 @@ Participant 2: _______________________   Time: __________
         });
         protocolUserEdited = !!state.protocolUserEdited;
         if (state.importedPartnerKinks) window.importedPartnerKinks = state.importedPartnerKinks;
+        if (state.importedPartnerDrivers) window.importedPartnerDrivers = state.importedPartnerDrivers;
         const status = document.getElementById('autosaveStatus');
         if (status && state.savedAt) {
             status.textContent = '✓ Restored your autosaved progress from ' + new Date(state.savedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (stored only in this browser).';
@@ -1763,11 +2144,13 @@ Participant 2: _______________________   Time: __________
             restraint: 'Quiet Confidence', vulnerability: 'Raw Honesty', wit: 'Sharp Wit & Teasing Tension',
             voice: 'Hypnotic Voice', competence: 'Calm Mastery'
         };
-        const traits = [
-            allureShort[p.allure] || 'Magnetic Presence',
-            p.zodiac.sign + ' · ' + p.zodiac.element + ' Energy',
-            p.role.charAt(0).toUpperCase() + p.role.slice(1) + ' Energy'
-        ];
+        const traits = (p.drivers && p.drivers.top)
+            ? p.drivers.top.slice(0, 2).map(k => driverData[k].name).concat([p.zodiac.sign + ' · ' + p.zodiac.element + ' Energy'])
+            : [
+                allureShort[p.allure] || 'Magnetic Presence',
+                p.zodiac.sign + ' · ' + p.zodiac.element + ' Energy',
+                p.role.charAt(0).toUpperCase() + p.role.slice(1) + ' Energy'
+            ];
         ctx.font = '600 26px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
         const pillY = Math.max(y + 26, H - 168);
         const widths = traits.map(t => ctx.measureText(t).width + 44);
@@ -1788,7 +2171,7 @@ Participant 2: _______________________   Time: __________
 
         ctx.fillStyle = '#9ca3af';
         ctx.font = '400 23px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-        ctx.fillText('Discover your signature creator style · Private & browser-only · 18+', W / 2, H - 72);
+        ctx.fillText('Discover the psychology behind your desires · Private & browser-only · 18+', W / 2, H - 72);
     }
 
     function downloadResultCard() {
@@ -1853,7 +2236,8 @@ Participant 2: _______________________   Time: __________
             niche: arch.niche,
             role: p.role,
             zodiac: p.zodiac.sign,
-            topKinks: topKinks
+            topKinks: topKinks,
+            topDrivers: p.drivers ? p.drivers.top.map(k => driverData[k].short) : []
         };
         const history = loadHistory();
         const last = history[history.length - 1];
@@ -1894,6 +2278,7 @@ Participant 2: _______________________   Time: __________
                 '<div class="history-title">' + escapeHtml(snap.handle) + ': ' + escapeHtml(snap.archetype) + '</div>' +
                 '<div class="history-detail">' + escapeHtml(snap.niche) + '<br>' +
                 escapeHtml(snap.zodiac) + ' · ' + escapeHtml(snap.role) + ' energy' +
+                ((snap.topDrivers && snap.topDrivers.length) ? ' · Signature: ' + escapeHtml(snap.topDrivers.join(' · ')) : '') +
                 ((snap.topKinks && snap.topKinks.length) ? ' · Top dynamics: ' + escapeHtml(snap.topKinks.join(', ')) : '') + '</div>' +
                 (change ? '<div class="history-change">↗ ' + change + '</div>' : '') +
                 '</div>';
@@ -1924,6 +2309,10 @@ Participant 2: _______________________   Time: __________
             '<p>' + escapeHtml(arch.summary) + '</p>' +
             '<p><strong>What separates you:</strong> ' + escapeHtml(arch.differentiator) + '</p>' +
             '<p><strong>Most comfortable niche:</strong> ' + escapeHtml(arch.niche) + '</p>' +
+            (p.drivers ? '<h2>Your Psychological Signature</h2>' +
+                p.drivers.ranked.map(k => '<p><strong>' + escapeHtml(driverData[k].name) + ' — ' + p.drivers.scores[k] + '%</strong> (' + escapeHtml(driverData[k].tagline) + ')' +
+                    (p.drivers.top.includes(k) ? '<br>' + escapeHtml(driverData[k].why) : '') + '</p>').join('') +
+                '<p class="print-meta">For self-exploration and entertainment — not therapy or diagnosis.</p>' : '') +
             '<h2>Signature Content Concepts</h2><ul>' + ideas + '</ul>' +
             '<h2>Monetization Tiers</h2><ul>' + tiers + '</ul>' +
             '<p class="print-meta">Platform reminder: adult tiers belong on adult platforms (e.g. OnlyFans/Fansly) with verified collaborators; Patreon restricts sexual content; Instagram/TikTok are safe-for-work funnels only; X requires adult-content labeling. Always check current platform Terms of Service.</p>' +
@@ -1941,6 +2330,7 @@ Participant 2: _______________________   Time: __________
     // Boot
     initForms();
     const restoredStep = restoreState();
+    updatePsyProgress();
     evaluateQuiz();
     renderHistory();
     const cameFromShareLink = applyPartnerCodeFromUrl();
