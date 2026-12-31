@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forged Desire — Discover the Psychology Beneath Your Desires (v6.3)</title>
-    <meta name="description" content="Forged Desire — discover the psychology beneath your desires. A private, browser-only exploration for adults: uncover what drives your wants solo, compare chemistry with a partner, and build a boundary &amp; aftercare agreement. No servers, no tracking. 18+ only.">
+    <title>Forged Desire — Discover the Psychology Beneath Your Desires (v6.4)</title>
+    <meta name="description" content="Forged Desire — discover the psychology beneath your desires. A private, browser-only exploration for adults: uncover what drives your wants solo, compare chemistry with a partner, and build a boundary &amp; aftercare agreement. Anonymous visit counting only — no cookies, and your answers never leave your device. 18+ only.">
     <meta name="theme-color" content="#0e1014">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Forged Desire — Discover the Psychology Beneath Your Desires">
@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://mtn0669.github.io/Creator-assessment/">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Forged Desire — Discover the Psychology Beneath Your Desires">
-    <meta name="twitter:description" content="Discover the psychology beneath your desires — solo or with a partner. Private, browser-only, no tracking. 18+ only.">
+    <meta name="twitter:description" content="Discover the psychology beneath your desires — solo or with a partner. Private and browser-only — anonymous visit counting, no cookies, answers never leave your device. 18+ only.">
     <style>
         :root {
             --bg-dark: #0e1014;
@@ -423,13 +423,38 @@
             #printArea .page-break { page-break-before: always; }
         }
     </style>
+    <!-- Analytics (v6.4): GoatCounter, anonymous visit counting only.
+         No cookies; no answers/profile data are ever sent. count.js always
+         includes location.search in its request, so the ?p= badge code is
+         captured into memory and stripped from the URL BEFORE count.js loads,
+         and the recorded path/referrer are reduced to pathname/origin only. -->
+    <script>
+        window.__fdBadgeCode = null;
+        try {
+            window.__fdBadgeCode = new URLSearchParams(location.search).get('p');
+            if (location.search) {
+                history.replaceState(null, '', location.pathname + location.hash);
+            }
+        } catch (e) { /* older browser: applyPartnerCodeFromUrl falls back to location.search */ }
+        window.goatcounter = {
+            no_events: true,
+            path: function () { return location.pathname; },
+            title: function () { return 'Forged Desire'; },
+            referrer: function () {
+                try { return document.referrer ? new URL(document.referrer).origin : ''; }
+                catch (e) { return ''; }
+            }
+        };
+    </script>
+    <script data-goatcounter="https://forgeddesire.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
     <div class="age-gate-box">
         <span class="badge badge-accent">Adults Only · 18+</span>
         <h2 id="ageGateTitle">Forged Desire</h2>
-        <p>Forged Desire explores the psychology beneath your desires — solo and with a partner — plus compatibility and boundary-setting. You must be at least 18 years old (or the age of majority where you live) to enter. Everything stays in your browser — no servers, no tracking.</p>
+        <p>Forged Desire explores the psychology beneath your desires — solo and with a partner — plus compatibility and boundary-setting. You must be at least 18 years old (or the age of majority where you live) to enter. Your answers stay in your browser and never leave your device. We count anonymous visits only — no cookies, and we don’t track you.</p>
         <div class="age-gate-actions">
             <button class="btn btn-cta" onclick="confirmAge()">I am 18 or older — Enter</button>
             <button class="btn btn-outline" id="ageGateExitBtn" onclick="declineAge()">I am under 18</button>
@@ -450,15 +475,15 @@
 <div class="container">
     <header>
         <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.75rem;">
-            <span>🔒 100% Private &amp; Browser-Only — Zero Servers, Zero Tracking · Answers autosave only in your browser</span>
+            <span>🔒 Private &amp; Browser-Only — Anonymous visit counting only, no cookies, and we don’t track you · Your answers never leave your device</span>
         </div>
         <h1>Forged Desire</h1>
         <p class="subtitle">Discover the psychology beneath your desires. Explore the wants, desires, and kinks that drive you — solo or with a partner — uncover your hidden drivers and natural allure, and see the style that sets you apart. About 5–7 minutes, half self-discovery, half chemistry.</p>
-        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Forged Desire v6.3 · Adults 18+ only · From the maker of Forged Timbers</p>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.45rem;">Forged Desire v6.4 · Adults 18+ only · From the maker of Forged Timbers</p>
     </header>
 
     <div class="utility-bar">
-        <span id="autosaveStatus">Progress autosaves in this browser only — refresh-safe, nothing leaves your device.</span>
+        <span id="autosaveStatus">Progress autosaves in this browser only — refresh-safe, your answers never leave your device.</span>
         <button class="btn btn-outline btn-small" onclick="resetAll()">↺ Reset / Start Over</button>
     </div>
 
@@ -1057,7 +1082,7 @@
     </section>
 </div>
 
-<footer style="text-align:center; color: var(--text-muted); font-size: 0.8rem; padding: 1.5rem 1rem 2rem;">Forged Desire — from the maker of Forged Timbers · Private &amp; browser-only · Adults 18+ only</footer>
+<footer style="text-align:center; color: var(--text-muted); font-size: 0.8rem; padding: 1.5rem 1rem 2rem;">Forged Desire — from the maker of Forged Timbers · Private &amp; browser-only · Anonymous visit counting only (no cookies) — your answers never leave your device · Adults 18+ only</footer>
 <div id="printArea" aria-hidden="true"></div>
 
 <script>
@@ -1715,6 +1740,7 @@
     }
 
     function calculateAndGoToResults() {
+        fdCountEvent('quiz-reveal', 'Quiz completed / results revealed');
         evaluateQuiz();
         recordHistorySnapshot();
         goToStep(2);
@@ -2136,7 +2162,7 @@ Participant 2: _______________________   Time: __________
             };
             localStorage.setItem(LS_STATE, JSON.stringify(state));
             const status = document.getElementById('autosaveStatus');
-            if (status) status.textContent = '✓ Autosaved in this browser at ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' — nothing leaves your device.';
+            if (status) status.textContent = '✓ Autosaved in this browser at ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' — your answers never leave your device.';
         } catch (e) { /* storage unavailable (private mode etc.) — page still works */ }
     }
 
@@ -2185,12 +2211,15 @@ Participant 2: _______________________   Time: __________
     }
 
     function copyShareLink() {
+        fdCountEvent('badge-share', 'Badge shared (link copied / card shared)');
         copyTextFallback(buildShareLink(), document.getElementById('copyShareLinkBtn'), 'Link Copied!');
     }
 
     function applyPartnerCodeFromUrl() {
-        let code = null;
-        try { code = new URLSearchParams(location.search).get('p'); } catch (e) {}
+        // ?p= was captured into memory and stripped from the URL in <head>
+        // before analytics loaded, so the profile code is never sent anywhere.
+        let code = window.__fdBadgeCode || null;
+        if (!code) { try { code = new URLSearchParams(location.search).get('p'); } catch (e) {} }
         if (!code) return false;
         document.getElementById('partnerCodeInput').value = code;
         loadPartnerFromCode();
@@ -2721,7 +2750,7 @@ Participant 2: _______________________   Time: __________
         }
     }
     // Test hooks (harmless in production)
-    window.__creatorSoulTest = { qrEncodeText, buildCompactProfileCode, buildSummaryProfileCode, parseProfileCode, extractProfileCode, handleScannedText, buildShareLink, getShareMode, setShareMode };
+    window.__creatorSoulTest = { fdCountEvent, qrEncodeText, buildCompactProfileCode, buildSummaryProfileCode, parseProfileCode, extractProfileCode, handleScannedText, buildShareLink, getShareMode, setShareMode };
 
     // ---- 2. Shareable result card (canvas, no explicit details) ----
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
@@ -2845,6 +2874,7 @@ Participant 2: _______________________   Time: __________
     function downloadResultCard() {
         const canvas = document.getElementById('resultCardCanvas');
         if (!canvas) return;
+        fdCountEvent('badge-share', 'Badge shared (link copied / card shared)');
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
         a.download = 'forged-desire-card.png';
@@ -2858,6 +2888,7 @@ Participant 2: _______________________   Time: __________
         const btn = document.getElementById('shareCardBtn');
         if (!canvas) return;
         if (canvas.toBlob && navigator.share) {
+            fdCountEvent('badge-share', 'Badge shared (link copied / card shared)');
             canvas.toBlob(blob => {
                 if (!blob) { downloadResultCard(); return; }
                 const file = new File([blob], 'forged-desire-card.png', { type: 'image/png' });
@@ -2995,6 +3026,22 @@ Participant 2: _______________________   Time: __________
         window.print();
     }
 
+
+    // ---- v6.4: anonymous analytics events (GoatCounter) ----
+    // Counts only — never sends answers, profile codes, or any user data.
+    // Queues safely until the async count.js has loaded (documented pattern).
+    function fdCountEvent(path, title) {
+        let tries = 0;
+        const t = setInterval(() => {
+            if (window.goatcounter && window.goatcounter.count) {
+                clearInterval(t);
+                try { window.goatcounter.count({ path: path, title: title, event: true, no_session: true }); } catch (e) {}
+            } else if (++tries > 100) {
+                clearInterval(t); // analytics blocked/unavailable — never break the quiz
+            }
+        }, 100);
+    }
+
     // Boot
     initForms();
     const restoredStep = restoreState();
@@ -3003,6 +3050,7 @@ Participant 2: _______________________   Time: __________
     evaluateQuiz();
     renderHistory();
     const cameFromShareLink = applyPartnerCodeFromUrl();
+    if (cameFromShareLink) fdCountEvent('badge-scan', 'Badge scan / share landing');
     isBooting = false;
     goToStep(cameFromShareLink ? 3 : restoredStep);
     window.scrollTo({ top: 0 });
